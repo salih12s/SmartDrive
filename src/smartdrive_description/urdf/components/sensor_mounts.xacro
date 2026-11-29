@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_sensor_mount_components">
+  <xacro:macro name="smartdrive_sensor_mounts">
+    <!-- Reserved LiDAR mounting location. No LiDAR device, plugin, or collision is defined. -->
+    <link name="lidar_mount_link">
+      <visual name="lidar_mount_base_plate">
+        <origin xyz="0 0 0.006"/>
+        <geometry><cylinder radius="0.052" length="0.012"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+      <visual name="lidar_mount_post">
+        <origin xyz="0 0 0.045"/>
+        <geometry><cylinder radius="0.020" length="0.070"/></geometry>
+        <material name="machined_metal"/>
+      </visual>
+      <visual name="lidar_mount_top_plate">
+        <origin xyz="0 0 0.083"/>
+        <geometry><cylinder radius="0.046" length="0.008"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="lidar_mount_fastener_left">
+        <origin xyz="0 0.031 0.089"/>
+        <geometry><cylinder radius="0.003" length="0.002"/></geometry>
+        <material name="fastener_metal"/>
+      </visual>
+      <visual name="lidar_mount_fastener_right">
+        <origin xyz="0 -0.031 0.089"/>
+        <geometry><cylinder radius="0.003" length="0.002"/></geometry>
+        <material name="fastener_metal"/>
+      </visual>
+    </link>
+    <joint name="lidar_mount_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_mount_link"/>
+      <origin xyz="-0.225 0 0.080" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Reserved forward camera bracket. It is a mounting feature, not an active camera. -->
+    <link name="camera_mount_link">
+      <visual name="camera_mount_foot">
+        <origin xyz="0.025 0 0"/>
+        <geometry><box size="0.090 0.082 0.012"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+      <visual name="camera_mount_upright">
+        <origin xyz="0.055 0 0.062"/>
+        <geometry><box size="0.018 0.064 0.112"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="camera_mount_plate">
+        <origin xyz="0.063 0 0.122"/>
+        <geometry><box size="0.072 0.074 0.012"/></geometry>
+        <material name="machined_metal"/>
+      </visual>
+      <visual name="camera_mount_bolt_left">
+        <origin xyz="0.063 0.025 0.130"/>
+        <geometry><cylinder radius="0.003" length="0.002"/></geometry>
+        <material name="fastener_metal"/>
+      </visual>
+      <visual name="camera_mount_bolt_right">
+        <origin xyz="0.063 -0.025 0.130"/>
+        <geometry><cylinder radius="0.003" length="0.002"/></geometry>
+        <material name="fastener_metal"/>
+      </visual>
+    </link>
+    <joint name="camera_mount_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="camera_mount_link"/>
+      <origin xyz="0.245 0 0.028" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>

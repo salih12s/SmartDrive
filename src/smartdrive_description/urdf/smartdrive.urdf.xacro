@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive">
+  <!-- Coordinates follow REP 103: +X forward, +Y left, +Z up. -->
+  <xacro:property name="body_length" value="0.60"/>
+  <xacro:property name="body_width" value="0.40"/>
+  <xacro:property name="wheel_radius" value="0.080"/>
+  <xacro:property name="wheel_width" value="0.035"/>
+  <xacro:property name="wheel_track" value="0.420"/>
+  <xacro:property name="wheel_x" value="0.010"/>
+  <xacro:property name="wheel_z" value="-0.095"/>
+  <xacro:property name="support_radius" value="0.033"/>
+  <xacro:property name="support_x" value="-0.245"/>
+  <xacro:property name="support_z" value="${wheel_z - wheel_radius + support_radius}"/>
+  <xacro:property name="base_link_spawn_z" value="${-wheel_z + wheel_radius}"/>
+
+  <xacro:include filename="materials.xacro"/>
+  <xacro:include filename="components/chassis.xacro"/>
+  <xacro:include filename="components/wheel.xacro"/>
+  <xacro:include filename="components/support_ball.xacro"/>
+  <xacro:include filename="components/sensor_mounts.xacro"/>
+
+  <xacro:smartdrive_chassis/>
+
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_footprint"/>
+    <origin xyz="0 0 ${-base_link_spawn_z}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:drive_wheel name="left" y="${wheel_track / 2}"/>
+  <xacro:drive_wheel name="right" y="${-wheel_track / 2}"/>
+  <xacro:support_ball/>
+  <xacro:smartdrive_sensor_mounts/>
+</robot>

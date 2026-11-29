@@ -1,0 +1,17 @@
+/build/
+/install/
+/log/
+/backups/
+__pycache__/
+*.py[cod]
+*.swp
+*.tmp
+*~
+.vscode/
+.idea/
+.env*
+*.pem
+*.key
+*.p12
+credentials.*
+secrets.*

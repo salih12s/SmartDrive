@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_chassis_component">
+  <xacro:macro name="smartdrive_chassis">
+    <link name="base_link">
+      <!-- Approximate mass includes the chassis, drive motors, batteries, and empty deck. -->
+      <inertial>
+        <origin xyz="0 0 0.015" rpy="0 0 0"/>
+        <mass value="20.0"/>
+        <inertia ixx="0.249" ixy="0" ixz="0" iyy="0.555" iyz="0" izz="0.739"/>
+      </inertial>
+
+      <!-- Smooth outer panels are visual only; the collision boxes below are simplified. -->
+      <visual name="main_shell">
+        <geometry><box size="0.60 0.40 0.16"/></geometry>
+        <material name="anthracite"/>
+      </visual>
+      <visual name="upper_bezel">
+        <origin xyz="0 0 0.073"/>
+        <geometry><box size="0.55 0.365 0.014"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+      <visual name="cargo_platform">
+        <origin xyz="0.025 0 0.090"/>
+        <geometry><box size="0.42 0.32 0.012"/></geometry>
+        <material name="deck_grip"/>
+      </visual>
+      <visual name="platform_front_edge">
+        <origin xyz="0.235 0 0.098"/>
+        <geometry><box size="0.008 0.32 0.004"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="platform_rear_edge">
+        <origin xyz="-0.185 0 0.098"/>
+        <geometry><box size="0.008 0.32 0.004"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="left_platform_edge">
+        <origin xyz="0.025 0.156 0.098"/>
+        <geometry><box size="0.42 0.008 0.004"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="right_platform_edge">
+        <origin xyz="0.025 -0.156 0.098"/>
+        <geometry><box size="0.42 0.008 0.004"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="lower_skid_panel">
+        <origin xyz="0 0 -0.061"/>
+        <geometry><box size="0.54 0.34 0.018"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+
+      <!-- Front and rear impact bars. Lens blocks are appearance only, not active lights. -->
+      <visual name="front_bumper">
+        <origin xyz="0.299 0 -0.026"/>
+        <geometry><box size="0.026 0.382 0.052"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="rear_bumper">
+        <origin xyz="-0.299 0 -0.026"/>
+        <geometry><box size="0.026 0.382 0.052"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+      <visual name="front_lamp_left">
+        <origin xyz="0.313 0.125 -0.016"/>
+        <geometry><box size="0.004 0.038 0.016"/></geometry>
+        <material name="front_lens"/>
+      </visual>
+      <visual name="front_lamp_right">
+        <origin xyz="0.313 -0.125 -0.016"/>
+        <geometry><box size="0.004 0.038 0.016"/></geometry>
+        <material name="front_lens"/>
+      </visual>
+      <visual name="rear_lamp_left">
+        <origin xyz="-0.313 0.125 -0.016"/>
+        <geometry><box size="0.004 0.038 0.016"/></geometry>
+        <material name="rear_lens"/>
+      </visual>
+      <visual name="rear_lamp_right">
+        <origin xyz="-0.313 -0.125 -0.016"/>
+        <geometry><box size="0.004 0.038 0.016"/></geometry>
+        <material name="rear_lens"/>
+      </visual>
+      <visual name="left_status_lens">
+        <origin xyz="0.105 0.202 0.038"/>
+        <geometry><box size="0.032 0.004 0.012"/></geometry>
+        <material name="status_lens"/>
+      </visual>
+      <visual name="right_status_lens">
+        <origin xyz="0.105 -0.202 0.038"/>
+        <geometry><box size="0.032 0.004 0.012"/></geometry>
+        <material name="status_lens"/>
+      </visual>
+
+      <!-- A visible support-ball bracket joins the shell to the third contact point. -->
+      <visual name="support_ball_mount_plate">
+        <origin xyz="-0.245 0 -0.077"/>
+        <geometry><box size="0.082 0.082 0.014"/></geometry>
+        <material name="machined_metal"/>
+      </visual>
+      <visual name="support_ball_mount_stem">
+        <origin xyz="-0.245 0 -0.099" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.018" length="0.040"/></geometry>
+        <material name="anthracite_light"/>
+      </visual>
+
+      <!-- Simplified rigid collision model, including the load-bearing top surface. -->
+      <collision name="chassis_hull_collision">
+        <origin xyz="0 0 -0.005"/>
+        <geometry><box size="0.56 0.36 0.12"/></geometry>
+      </collision>
+      <collision name="cargo_platform_collision">
+        <origin xyz="0.025 0 0.090"/>
+        <geometry><box size="0.42 0.32 0.012"/></geometry>
+      </collision>
+      <collision name="front_bumper_collision">
+        <origin xyz="0.299 0 -0.026"/>
+        <geometry><box size="0.026 0.382 0.052"/></geometry>
+      </collision>
+      <collision name="rear_bumper_collision">
+        <origin xyz="-0.299 0 -0.026"/>
+        <geometry><box size="0.026 0.382 0.052"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>

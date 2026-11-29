@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_wheel_component">
+  <xacro:macro name="wheel_bolt" params="name x y z">
+    <visual name="${name}">
+      <origin xyz="${x} ${y} ${z}" rpy="${pi / 2} 0 0"/>
+      <geometry><cylinder radius="0.0025" length="0.001"/></geometry>
+      <material name="fastener_metal"/>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="drive_wheel" params="name y">
+    <link name="${name}_wheel_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1.20"/>
+        <!-- Solid-cylinder estimate: cylinder axis is link Y. -->
+        <inertia ixx="0.002043" ixy="0" ixz="0" iyy="0.003840" iyz="0" izz="0.002043"/>
+      </inertial>
+
+      <!-- Tread and machined hubs are visual detail; one cylinder is used for contact. -->
+      <visual name="tire">
+        <origin rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        <material name="rubber"/>
+      </visual>
+      <visual name="outer_tread_band">
+        <origin xyz="0 0.010 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.0795" length="0.006"/></geometry>
+        <material name="rubber_detail"/>
+      </visual>
+      <visual name="inner_tread_band">
+        <origin xyz="0 -0.010 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.0795" length="0.006"/></geometry>
+        <material name="rubber_detail"/>
+      </visual>
+      <visual name="left_rim">
+        <origin xyz="0 ${wheel_width / 2} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.047" length="0.003"/></geometry>
+        <material name="machined_metal"/>
+      </visual>
+      <visual name="right_rim">
+        <origin xyz="0 ${-wheel_width / 2} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.047" length="0.003"/></geometry>
+        <material name="machined_metal"/>
+      </visual>
+      <visual name="left_hub_cap">
+        <origin xyz="0 ${wheel_width / 2 + 0.002} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.024" length="0.003"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <visual name="right_hub_cap">
+        <origin xyz="0 ${-wheel_width / 2 - 0.002} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.024" length="0.003"/></geometry>
+        <material name="petrol_green"/>
+      </visual>
+      <xacro:wheel_bolt name="left_hub_bolt_0" x="0.035" y="${wheel_width / 2 + 0.003}" z="0"/>
+      <xacro:wheel_bolt name="left_hub_bolt_1" x="0.02475" y="${wheel_width / 2 + 0.003}" z="0.02475"/>
+      <xacro:wheel_bolt name="left_hub_bolt_2" x="0" y="${wheel_width / 2 + 0.003}" z="0.035"/>
+      <xacro:wheel_bolt name="left_hub_bolt_3" x="-0.02475" y="${wheel_width / 2 + 0.003}" z="0.02475"/>
+      <xacro:wheel_bolt name="left_hub_bolt_4" x="-0.035" y="${wheel_width / 2 + 0.003}" z="0"/>
+      <xacro:wheel_bolt name="left_hub_bolt_5" x="-0.02475" y="${wheel_width / 2 + 0.003}" z="-0.02475"/>
+      <xacro:wheel_bolt name="left_hub_bolt_6" x="0" y="${wheel_width / 2 + 0.003}" z="-0.035"/>
+      <xacro:wheel_bolt name="left_hub_bolt_7" x="0.02475" y="${wheel_width / 2 + 0.003}" z="-0.02475"/>
+      <xacro:wheel_bolt name="right_hub_bolt_0" x="0.035" y="${-wheel_width / 2 - 0.003}" z="0"/>
+      <xacro:wheel_bolt name="right_hub_bolt_1" x="0.02475" y="${-wheel_width / 2 - 0.003}" z="0.02475"/>
+      <xacro:wheel_bolt name="right_hub_bolt_2" x="0" y="${-wheel_width / 2 - 0.003}" z="0.035"/>
+      <xacro:wheel_bolt name="right_hub_bolt_3" x="-0.02475" y="${-wheel_width / 2 - 0.003}" z="0.02475"/>
+      <xacro:wheel_bolt name="right_hub_bolt_4" x="-0.035" y="${-wheel_width / 2 - 0.003}" z="0"/>
+      <xacro:wheel_bolt name="right_hub_bolt_5" x="-0.02475" y="${-wheel_width / 2 - 0.003}" z="-0.02475"/>
+      <xacro:wheel_bolt name="right_hub_bolt_6" x="0" y="${-wheel_width / 2 - 0.003}" z="-0.035"/>
+      <xacro:wheel_bolt name="right_hub_bolt_7" x="0.02475" y="${-wheel_width / 2 - 0.003}" z="-0.02475"/>
+
+      <collision>
+        <origin rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${name}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_wheel_link"/>
+      <origin xyz="${wheel_x} ${y} ${wheel_z}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.04" friction="0.001"/>
+    </joint>
+
+    <!-- URDF-to-SDF friction values used by Gazebo Sim; no Classic plugin is loaded. -->
+    <gazebo reference="${name}_wheel_link">
+      <mu1>1.2</mu1>
+      <mu2>1.2</mu2>
+    </gazebo>
+  </xacro:macro>
+</robot>

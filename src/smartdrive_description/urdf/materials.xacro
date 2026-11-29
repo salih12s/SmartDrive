@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_materials">
+  <material name="anthracite">
+    <color rgba="0.105 0.130 0.150 1"/>
+  </material>
+  <material name="anthracite_light">
+    <color rgba="0.180 0.215 0.230 1"/>
+  </material>
+  <material name="petrol_green">
+    <color rgba="0.025 0.390 0.335 1"/>
+  </material>
+  <material name="deck_grip">
+    <color rgba="0.240 0.275 0.285 1"/>
+  </material>
+  <material name="rubber">
+    <color rgba="0.025 0.032 0.035 1"/>
+  </material>
+  <material name="rubber_detail">
+    <color rgba="0.075 0.090 0.095 1"/>
+  </material>
+  <material name="machined_metal">
+    <color rgba="0.480 0.535 0.540 1"/>
+  </material>
+  <material name="fastener_metal">
+    <color rgba="0.720 0.750 0.735 1"/>
+  </material>
+  <material name="front_lens">
+    <color rgba="0.950 0.730 0.360 1"/>
+  </material>
+  <material name="rear_lens">
+    <color rgba="0.720 0.075 0.055 1"/>
+  </material>
+  <material name="status_lens">
+    <color rgba="0.080 0.780 0.650 1"/>
+  </material>
+</robot>
