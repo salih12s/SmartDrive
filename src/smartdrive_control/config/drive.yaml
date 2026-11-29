@@ -1,0 +1,28 @@
+drive:
+  ros__parameters:
+    use_sim_time: true
+    left_wheel_names: [left_wheel_joint]
+    right_wheel_names: [right_wheel_joint]
+    open_loop: false
+    position_feedback: true
+    enable_odom_tf: true
+    tf_frame_prefix_enable: false
+    odom_frame_id: odom
+    base_frame_id: base_link
+    publish_rate: 50.0
+    cmd_vel_timeout: 0.5
+    publish_limited_velocity: true
+    linear.x:
+      max_velocity: 0.5
+      min_velocity: -0.5
+      max_acceleration: 0.5
+      max_deceleration: -0.5
+      max_acceleration_reverse: -0.5
+      max_deceleration_reverse: 0.5
+    angular.z:
+      max_velocity: 1.0
+      min_velocity: -1.0
+      max_acceleration: 1.0
+      max_deceleration: -1.0
+      max_acceleration_reverse: -1.0
+      max_deceleration_reverse: 1.0

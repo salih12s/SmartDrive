@@ -3,9 +3,10 @@
   <!-- Coordinates follow REP 103: +X forward, +Y left, +Z up. -->
   <xacro:property name="body_length" value="0.60"/>
   <xacro:property name="body_width" value="0.40"/>
-  <xacro:property name="wheel_radius" value="0.080"/>
+  <xacro:property name="geometry_params" lazy_eval="false" value="${xacro.load_yaml('../config/wheel_geometry.yaml')['drive']['ros__parameters']}"/>
+  <xacro:property name="wheel_radius" value="${geometry_params.wheel_radius}"/>
   <xacro:property name="wheel_width" value="0.035"/>
-  <xacro:property name="wheel_track" value="0.420"/>
+  <xacro:property name="wheel_track" value="${geometry_params.wheel_separation}"/>
   <xacro:property name="wheel_x" value="0.010"/>
   <xacro:property name="wheel_z" value="-0.095"/>
   <xacro:property name="support_radius" value="0.033"/>
