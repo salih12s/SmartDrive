@@ -2,9 +2,25 @@
 
 SmartDrive is an educational differential drive autonomous mobile robot (AMR) project for ROS 2 Jazzy and Gazebo Harmonic. Milestone 2 adds keyboard driving, simulated wheel feedback, and wheel odometry. The model has a 600 × 400 × 160 mm chassis, two drive wheels, a rear support ball, and a simulated mass of 22.65 kg.
 
-## Setup
+## Embedded C motor control lab
 
-Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, and RViz 2. Install any missing control packages on your machine.
+Milestone 2B adds a standalone C11 laboratory for two simulated motors. The portable controller lives in `firmware/core`. The host program runs six experiments with a first-order motor model and writes CSV telemetry. It builds with GCC and CMake and has no ROS or Gazebo runtime dependency. Plotting uses Python 3 and Matplotlib 3.6 or later.
+
+```bash
+cmake -S firmware -B build/embedded-lab -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release
+cmake --build build/embedded-lab
+ctest --test-dir build/embedded-lab --output-on-failure
+mkdir -p build/embedded-lab/telemetry
+build/embedded-lab/smartdrive_lab build/embedded-lab/telemetry
+MPLBACKEND=Agg python3 firmware/host_lab/plot_telemetry.py \
+  build/embedded-lab/telemetry build/embedded-lab/figures
+```
+
+Use a separate build directory with `-DSMARTDRIVE_SANITIZERS=ON` for AddressSanitizer and UndefinedBehaviorSanitizer, or configure `-DSMARTDRIVE_HOST_LAB=OFF` to build just the core. CTest stores raw logs in the build directory under `Testing/Temporary`. Plots share a time axis for speed and signed PWM. [Learning guide and plots (Turkish)](docs/learning/milestone-02b-embedded-control.md)
+
+## ROS 2 and Gazebo setup
+
+Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, and RViz 2. A clean clone has no `build/m2` directory or local dependency overlay. Install the missing Jazzy packages explicitly before running the motion simulation.
 
 ```bash
 sudo apt install ros-jazzy-gz-ros2-control ros-jazzy-diff-drive-controller \

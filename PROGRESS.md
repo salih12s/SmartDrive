@@ -84,3 +84,48 @@ Gazebo'nun 1 ms fizik adımına karşılık kontrolcü 100 Hz çalışır ve ekl
 ### Performans
 
 Grafik arayüzsüz hareket ölçümünde simülasyon/gerçek süre oranı yaklaşık 0,85 oldu. Milestone 1'de arayüz açıkken ölçülen yaklaşık 0,80 değerini aynı modda değerlendirmek için Gazebo GUI ile 5,962 s gerçek sürede 4,463 s simülasyon zamanı ölçüldü. RTF yaklaşık 0,75 oldu. Ölçüm pencereleri ve WSL2'deki diğer süreç yükleri değiştiği için sonuçlar kontrollü performans karşılaştırması değildir.
+
+## Milestone 2B · Embedded C motor kontrol laboratuvarı
+
+Başlangıç `0d8607b322b0a8fec7207ddab59f860560c46024`. `src/` altındaki ROS 2 ve Gazebo kodu bu aşamada değişmedi. C11 çekirdeği `firmware/core` altında, sanal motor ve deneyler `firmware/host_lab` altında derleniyor.
+
+### Derleme ve test
+
+| Kontrol | Gerçek sonuç |
+| --- | --- |
+| GCC 13.3.0, C11, Release | Derleme `-Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror` ile geçti. |
+| Yalnız kontrol çekirdeği | `SMARTDRIVE_HOST_LAB=OFF` ile statik kütüphane derlendi. Çekirdek derlemesine motor modeli dahil edilmedi. |
+| CTest | 10/10 geçti. P/PI/PID, anti-windup, iki yönde encoder sarma, geçersiz hedef ve zaman adımı, bağımsız motorlar, yön değişimi, timeout ve reset kapsandı. |
+| ASan ve UBSan | Debug GCC derlemesinde aynı 10/10 test geçti. Sanitizer hatası raporlanmadı. |
+| Determinizm | Aynı ikiliyle yapılan iki çalıştırmada altı deneyin CSV dosyaları bayt düzeyinde eşleşti. |
+| STM32 | NUCLEO-C031C6 ve CubeIDE için adaptör planı belgelendi. ARM derlemesi, kart ve fiziksel motor testi yapılmadı. |
+
+### Deney sonuçları
+
+Artış süreleri model hızının 5 RPM'den 45 RPM'ye ulaşması üzerinden ölçüldü. Kalıcı hata, 50 RPM hedefi eksi pencere sonundaki ortalama model hızıdır.
+
+| 50 RPM adımı | Yükselme | Aşım | Geç dönem hatası |
+| --- | ---: | ---: | ---: |
+| Açık çevrim, yük öncesi | 0,55 s | 0,00 RPM | +0,01 RPM |
+| P | 45 RPM'ye ulaşmadı | 0,00 RPM | +11,11 RPM |
+| PI | 0,17 s | 0,31 RPM | −0,01 RPM |
+| PID | 0,20 s | 2,04 RPM | ≈0,00 RPM |
+
+- **Yük adımı.** 3,00 s'deki yükten sonra açık çevrim 30,00 RPM, PI 49,99 RPM ortalama model hızına geldi.
+- **Yön değişimi.** Sol motor 2,50 s'de ters hedefe geçti. Encoder hızı eşik altına inene kadar PWM sıfır kaldı. Negatif PWM 3,09 s'de başladı. Sağ motor yaklaşık −40 RPM'de kaldı.
+- **Doyum.** Yüklü 80 RPM isteğinde tam PWM toplam 1,55 s uygulandı. Yük kaldırılıp hedef 30 RPM yapılınca model hızı hedefe yaklaştı.
+- **Güvenli çıkış.** Encoder arızasında 2,00 s'de PWM sıfırlandı. Timeout testinde 1,90 s'deki son komuttan tam 0,50 s sonra sıfırlandı. Her iki deneyde model hızının 1 RPM altına düşmesi 0,98 s daha sürdü. Reset ve enable tek başına hareket üretmedi. İlk yeni komut 3,70 s'de tekrar PWM üretti.
+
+CSV'ler ile CTest ham kayıtları README komutlarıyla `build/embedded-lab` altında üretilir. Grafikleri ve model varsayımlarını eğitim belgesinde bulabilirsin. [Milestone 2B eğitim ve deneyler](docs/learning/milestone-02b-embedded-control.md)
+
+### Milestone 2 ivme ölçümünün incelenmesi
+
+İlk rapordaki 0,57 m/s² ve 1,14 rad/s², komut çıkışının ardışık `TwistStamped.header.stamp` değerleri ile hesaplanan `|Δv|/Δt` ve `|Δω|/Δt` değerleriydi. Gövde ivmesi ya da kontrolcünün kullandığı iç periyot doğrudan ölçülmemişti.
+
+Aynı Gazebo ve Jazzy sürümleriyle ayrı oturumda ileri, geri ve iki dönüş rampasını yeniden örnekledim. En büyük ölçülen eğimler **0,556 m/s²** ve **1,111 rad/s²** oldu. İkisi de damga farkı **9 ms** iken görüldü. Hız farkları 0,005 m/s ve 0,010 rad/s idi. Bu farkları 10 ms'ye böldüğümüzde sırasıyla 0,5 m/s² ve 1,0 rad/s² elde edilir. Yeniden ölçümde 801 doğrusal hız değişiminin 1'i ve 800 açısal hız değişiminin 4'ü sınırı 0,005 birimden fazla geçti. Bağlam için kullanılan yerel örnekler `build/m2/m2b-timing.csv` altında.
+
+Controller Manager 4.50.0, kontrolcünün güncelleme periyodunu hesaplarken tetik saatini okur. Güncellemeye iletilen zaman damgası ayrı bir saat okumasından gelir. Diff Drive 4.43.1, hız limitine güncelleme periyodunu verir ve mesajın başlığına iletilen zaman damgasını yazar. Bu iki sürenin farklı ölçülmesi, 9 ms üzerinden görülen tepeyi açıklayabilecek bir mekanizmadır. İç periyot örnekleri kaydedilmedi. İlk rapordaki 0,57 ve 1,14 değerlerinin kesin nedeni doğrulanamadı. [Controller Manager 4.50.0](https://github.com/ros-controls/ros2_control/blob/4.50.0/controller_manager/src/controller_manager.cpp#L3457-L3489) · [Diff Drive 4.43.1](https://github.com/ros-controls/ros2_controllers/blob/4.43.1/diff_drive_controller/src/diff_drive_controller.cpp#L156-L180)
+
+KDL, inertia taşıyan kök `base_link` için uyarı veriyor. Robot State Publisher ve Gazebo test oturumunda çalıştı. Gazebo'nun 1 ms fizik adımı ile kontrolcünün nominal 10 ms güncelleme aralığı farklıdır. Eklentinin periyot uyarısı bu farkı bildirir. Fark tek başına ivme tepesinin nedeni olarak doğrulanmadı.
+
+Temiz klonda `build/m2` ikilileri bulunmaz. Gazebo hareket denemeleri için Jazzy bağımlılıklarının kullanıcı tarafından kurulması gerekir. Yerel Embedded C derlemesi bu paketlere ihtiyaç duymaz.

@@ -1,0 +1,44 @@
+cmake_minimum_required(VERSION 3.16)
+project(smartdrive_embedded_lab LANGUAGES C)
+
+include(CTest)
+option(SMARTDRIVE_SANITIZERS "Enable ASan and UBSan for native tests" OFF)
+option(SMARTDRIVE_HOST_LAB "Build the simulation and native tests" ON)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+    if(SMARTDRIVE_SANITIZERS)
+        add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+        add_link_options(-fsanitize=address,undefined)
+    endif()
+endif()
+
+add_library(smartdrive_motor STATIC
+    core/pid.c core/motor_control.c core/encoder.c core/state_machine.c core/fault_manager.c)
+target_include_directories(smartdrive_motor PUBLIC core)
+target_link_libraries(smartdrive_motor PUBLIC m)
+
+if(SMARTDRIVE_HOST_LAB)
+    add_library(smartdrive_motor_model STATIC host_lab/motor_model.c)
+    target_include_directories(smartdrive_motor_model PUBLIC host_lab)
+    target_link_libraries(smartdrive_motor_model PUBLIC m)
+
+    add_executable(smartdrive_lab host_lab/main.c)
+    target_link_libraries(smartdrive_lab PRIVATE smartdrive_motor smartdrive_motor_model)
+
+    if(BUILD_TESTING)
+        add_executable(motor_tests tests/test_motor.c)
+        target_link_libraries(motor_tests PRIVATE smartdrive_motor smartdrive_motor_model)
+        foreach(test pid encoder state inputs timeout recovery independent reversal model)
+            add_test(NAME ${test} COMMAND motor_tests ${test})
+        endforeach()
+        add_test(NAME deterministic_lab
+                 COMMAND ${CMAKE_COMMAND} -DLAB=$<TARGET_FILE:smartdrive_lab>
+                         -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/test-telemetry
+                         -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/determinism.cmake)
+    endif()
+endif()
