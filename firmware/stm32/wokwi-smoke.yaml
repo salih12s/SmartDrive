@@ -1,0 +1,42 @@
+name: SmartDrive synthetic encoder and common timeout
+version: 1
+author: SmartDrive
+steps:
+  - wait-serial: "SMARTDRIVE synthetic-encoder iwdg-off"
+  - delay: 100ms
+  - write-serial: "STATUS\n"
+  - wait-serial: "armed=0 fault=0"
+  - write-serial: "RPM 81 0\n"
+  - wait-serial: "ERR command"
+  - write-serial: "ENABLE\n"
+  - wait-serial: "OK"
+  - write-serial: "RPM 25 -25\n"
+  - wait-serial: "OK"
+  - delay: 100ms
+  - expect-pin:
+      part-id: nucleo
+      name: PB0.1
+      value: 1
+  - expect-pin:
+      part-id: nucleo
+      name: PB1
+      value: 1
+  - delay: 450ms
+  - write-serial: "STATUS\n"
+  - wait-serial: "armed=0 fault=3 lf=16 rf=16"
+  - expect-pin:
+      part-id: nucleo
+      name: PB0.1
+      value: 0
+  - expect-pin:
+      part-id: nucleo
+      name: PB1
+      value: 0
+  - write-serial: "ENABLE\n"
+  - wait-serial: "ERR state"
+  - write-serial: "RESET\n"
+  - wait-serial: "OK"
+  - write-serial: "ENABLE\n"
+  - wait-serial: "OK"
+  - write-serial: "STATUS\n"
+  - wait-serial: "pwm1000L=0 pwm1000R=0"

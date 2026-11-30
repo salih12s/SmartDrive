@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "SmartDrive",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": 50,
+      "left": 390,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "nucleo:PA5", "logic:D0", "green", [] ],
+    [ "nucleo:PA6", "logic:D1", "blue", [] ],
+    [ "nucleo:PA7", "logic:D2", "blue", [] ],
+    [ "nucleo:PB0.1", "logic:D3", "orange", [] ],
+    [ "nucleo:PB1", "logic:D4", "orange", [] ],
+    [ "nucleo:PA0", "logic:D5", "purple", [] ],
+    [ "nucleo:PA1", "logic:D6", "purple", [] ],
+    [ "nucleo:PA2", "logic:D7", "gray", [] ],
+    [ "nucleo:GND.1", "logic:GND", "black", [] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" }
+}

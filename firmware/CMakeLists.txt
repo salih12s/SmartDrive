@@ -36,6 +36,12 @@ if(SMARTDRIVE_HOST_LAB)
         foreach(test pid encoder state inputs timeout recovery independent reversal model)
             add_test(NAME ${test} COMMAND motor_tests ${test})
         endforeach()
+        add_executable(robot_safety_tests
+            tests/test_robot_safety.c stm32/robot_safety.c stm32/command_uart.c stm32/encoder_hal.c)
+        target_compile_definitions(robot_safety_tests PRIVATE SMARTDRIVE_SYNTHETIC_ENCODER=1)
+        target_include_directories(robot_safety_tests PRIVATE stm32)
+        target_link_libraries(robot_safety_tests PRIVATE smartdrive_motor)
+        add_test(NAME robot_safety COMMAND robot_safety_tests)
         add_test(NAME deterministic_lab
                  COMMAND ${CMAKE_COMMAND} -DLAB=$<TARGET_FILE:smartdrive_lab>
                          -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/test-telemetry

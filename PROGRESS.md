@@ -129,3 +129,37 @@ Controller Manager 4.50.0, kontrolcünün güncelleme periyodunu hesaplarken tet
 KDL, inertia taşıyan kök `base_link` için uyarı veriyor. Robot State Publisher ve Gazebo test oturumunda çalıştı. Gazebo'nun 1 ms fizik adımı ile kontrolcünün nominal 10 ms güncelleme aralığı farklıdır. Eklentinin periyot uyarısı bu farkı bildirir. Fark tek başına ivme tepesinin nedeni olarak doğrulanmadı.
 
 Temiz klonda `build/m2` ikilileri bulunmaz. Gazebo hareket denemeleri için Jazzy bağımlılıklarının kullanıcı tarafından kurulması gerekir. Yerel Embedded C derlemesi bu paketlere ihtiyaç duymaz.
+
+## Milestone 2C · STM32 embedded firmware
+
+Başlangıç `a61fba6549d837e57fe0cbe8da9a9ab9a50f013b`. ROS 2/Gazebo paketleri ve C11 motor çekirdeği başlangıç sürümüyle birebir aynı. Yeni firmware iki motorun bağımsız durumlarını bir robot seviyesi çıkış kilidiyle birleştiriyor. ST tabloları TIM1/TIM3 encoder, TIM16/TIM17 PWM, TIM14 kontrol kesmesi ve USART2 için çakışmasız pinleri gösteriyor. [Pin tablosu ve eğitim](docs/learning/milestone-02c-stm32.md)
+
+### Çalıştırılan kontroller
+
+| Kontrol | Sonuç |
+| --- | --- |
+| PC GCC ve CTest | GCC 13.3.0 ile `-Werror` derlemesi ve **11/11 CTest** geçti. Milestone 2B'nin 10 testi ve yeni `robot_safety` testi çalıştı. |
+| Ortak hata yönetimi | Sol ve sağ encoder arızaları ayrı ayrı enjekte edildi. Her durumda iki PWM kapandı. Timeout, timing fault ve geçersiz hedef de ortak kilidi tetikledi. Reset ve enable, eski hedefi geri yüklemedi. |
+| UART ve zaman hesabı host testi | Geçersiz karakterler, taşan satırlar, ±80 sınırı ve satırın yeniden eşitlenmesi sınandı. 24 bit sayaç sarması ve 20 ms aralığın reddi doğrulandı. Bunlar host kodu testleridir. |
+| Sentetik encoder host testi | İki kanal +25/−25 RPM hedefleriyle birim hız çözünürlüğü içinde yakınsadı. Komutlar kesilince iki PWM de sıfırlandı. |
+| ARM GCC | Kurulu Windows CubeIDE ARM GCC **14.3.1** ve STM32CubeC0 **1.4.1** ile iki ELF derlendi. GCC mevcut `pid.c` içindeki enum alt sınırı için bir `-Wtype-limits` uyarısı verdi. Derleme yalnızca bu uyarı sınıfını `-Werror` dışında tutar. |
+| ELF incelemesi | İki ELF de ARM EABI5, ARMv6S-M ve Thumb-1. Reset, HardFault, TIM14 ve USART2 vektörleri ilgili adresleri gösterdi. İlk stack adresi `0x20003000`. Heap ayırma sembolleri yok. |
+| Wokwi devre kontrolü | Wokwi CLI 0.29.1 ile `lint` geçti. Simülasyon çağrısı `WOKWI_CLI_TOKEN` bulunmadığından başlamadı. UART, gerçek kesme süresi ve PWM dalga şekli ölçülemedi. |
+| Kart ve watchdog | Fiziksel kart yüklemesi, encoder ve sürücü testi yapılmadı. Wokwi IWDG desteklemediği için watchdog reset testi yapılmadı. |
+
+### Bellek ölçümü
+
+ARM linker bölge raporu ve `size` ile ölçüldü. Flash programı ve RAM'e kopyalanacak 4 bayt başlangıç verisini içerir.
+
+| Profil | Flash / 32 KiB | Statik RAM / 12 KiB | Statik RAM ve stack rezervi |
+| --- | ---: | ---: | ---: |
+| `board` · timer encoder + IWDG | 11.684 B (%35,66) | 700 B (%5,70) | 2.748 B |
+| `wokwi` · sentetik encoder | 11.568 B (%35,30) | 716 B (%5,83) | 2.764 B |
+
+Linker en az 2.048 B stack alanı bırakır. Bu değer ölçülmüş çalışma zamanı stack tepesi değildir. ELF, BIN, MAP ve ham derleme çıktıları `build/stm32` altında yerel olarak oluşur.
+
+### Teknik sınırlar
+
+- TIM14 ve PWM hedefleri nominal 100 Hz ve 20 kHz. SysTick kesme aralığını ölçen kod ve PA5 analizör çıkışı hazır. Hedef üzerinde ölçüm, VCD kaydı ve IWDG davranış testi açık.
+- 2048 sayım/tur ve 10 ms pencerede encoder çözünürlüğü yaklaşık 2,93 RPM. Sabit sayım kendi başına encoder donmasını tanılamaz.
+- Firmware kanal başına ±80 RPM kabul eder. Gazebo'da doğrusal ve açısal limitler aynı anda istendiğinde hızlı tekerleğin ideal hızı yaklaşık 84,75 RPM olabilir. ROS kontrolcü davranışı değiştirilmedi.

@@ -18,6 +18,23 @@ MPLBACKEND=Agg python3 firmware/host_lab/plot_telemetry.py \
 
 Use a separate build directory with `-DSMARTDRIVE_SANITIZERS=ON` for AddressSanitizer and UndefinedBehaviorSanitizer, or configure `-DSMARTDRIVE_HOST_LAB=OFF` to build just the core. CTest stores raw logs in the build directory under `Testing/Temporary`. Plots share a time axis for speed and signed PWM. [Learning guide and plots (Turkish)](docs/learning/milestone-02b-embedded-control.md)
 
+## STM32 firmware for NUCLEO-C031C6
+
+Milestone 2C builds two Cortex-M0+ ELF profiles from the same C11 motor core. The board profile configures quadrature timers and an independent watchdog. The Wokwi profile uses synthetic encoder feedback and exposes PWM, direction, enable, and a timer marker to a logic analyzer.
+
+Build with Python 3, an existing STM32CubeC0 SDK, and ARM GCC. The script accepts the Windows CubeIDE compiler from WSL. Point these variables at your existing installation.
+
+```bash
+stm32_sdk=/path/to/STM32Cube_FW_C0_V1.4.1
+stm32_gcc=/path/to/arm-none-eabi-gcc
+python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile board
+python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile wokwi
+```
+
+Outputs are in `build/stm32/board` and `build/stm32/wokwi`. The root `wokwi.toml` selects the Wokwi ELF. Use `STATUS` to inspect the state over USART2, `ENABLE` to arm, `RPM 25 -25` to send targets, and `DISABLE` to shut both outputs off. A fault requires `RESET`, `ENABLE`, and a new target.
+
+[Pin assignments, CubeIDE and Wokwi exercises (Turkish)](docs/learning/milestone-02c-stm32.md)
+
 ## ROS 2 and Gazebo setup
 
 Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, and RViz 2. A clean clone has no `build/m2` directory or local dependency overlay. Install the missing Jazzy packages explicitly before running the motion simulation.
