@@ -187,3 +187,43 @@ Flash toplamı RAM’e yüklenecek 4 bayt başlangıç verisini de içerir. Link
 - `build/stm32/validation/` içindeki `ctest.log`, `ctest-sanitizers.log`, `board-build.log`, `wokwi-build.log`, `wokwi-lint.log` ve `wokwi-cli.log` araç çıktılarıdır. `build/` yerel üretilen dosyaları tutar.
 
 **Milestone 2C durumu.** Firmware doğrulaması Wokwi ve host kapsamında tamamlandı. Fiziksel NUCLEO-C031C6 doğrulaması açık.
+
+Kapanışta CTest 16/16 ve ASan/UBSan/LeakSanitizer 16/16 tekrar geçti. İki ARM profili yeniden derlendi ve bellek değerleri aynı çıktı. Kaydedilmiş iki UART koşusunun 12’şer kontrolü ve yeniden çalıştırılan VCD analizinin 15 kontrolü geçti. 2C, `1b5cb4d` commit’iyle GitHub’daki `feature/stm32-firmware` dalına gönderildi. [2C kapanış commit’i](https://github.com/salih12s/SmartDrive/commit/1b5cb4dbb035518689465b8fc376b0aac65d4e31)
+
+## Milestone 3A · Mechanical & electronic system design
+
+Başlangıç `feature/mechatronics-design` dalında `1b5cb4d`. Mekanik tasarım 600 × 400 × 160 mm gövde, Ø160 × 35 mm tahrik tekerleri, 420 mm iz ve üç temas noktası kullanıyor. 10 kg yük, 0,50 m/s ve 22,65 kg boş kütle üzerinden model hedefi. URDF, ROS 2/Gazebo yapılandırması ve firmware parametreleri kaynak karşılaştırmasında aynı kaldı. [Eğitim ve tasarım kılavuzu](docs/learning/milestone-03a-mechatronics.md)
+
+| Tasarım kararı | Sonuç |
+| --- | --- |
+| İki bağımsız tahrik mili ve 1:1 aktarım | Tekerlek cebi ve yataklar mekanik zarfın parçası. Tasarım CoM’u yer ölçümüyle doğrulanacak. Öne/yana kaymış yükte model arka temas kaybı gösterdi. |
+| Kuvvet, tork ve hız | 10 kg, 5° ve 0,35 m/s² için 47,31 N ve 1,50 payla tekerlek başına 2,84 N·m. Düz 0,50 m/s, 59,68 RPM gerektiriyor. Birleşik 0,50 m/s + 1 rad/s isteğinin dış tekeri 84,75 RPM istedi. 80 RPM’ye orantılı sınırlama araca eklendi ve 75 RPM varsayılan yüklü zarf ayrıca denetlendi. |
+| Batarya ve dağıtım | 25,6 V/10 Ah LiFePO₄ adayında 184,32 Wh kullanılabilir enerji varsayımıyla düz seyir 5,04 saat, 5° rampa seyri 2,86 saat. Üç saatlik rampa için 10,50 Ah model gereksinimi. İki motor anma noktasındaki 10,10 A paket hesabı standart 10 A değerini aşıyor. 24 V regüle tahrik rayı ve ayrı 5 V/24 V yardımcı raylar tasarlandı. |
+| Emniyet yolu | Çift NC acil durdurma, izlenen manuel reset, seri DC kontaktörler, bağımsız sürücü inhibit’i, yeniden hareket kilidi ve rejeneratif enerji emişi için arayüzler tanımlandı. 15 FMEA maddesinin fiziksel kapanışı açık. |
+
+| Doğrulama | Sonuç |
+| --- | --- |
+| Bağımsız Python aracı | **PASS 15/15**. Yedi hesap senaryosu, beklendiği gibi sınırı aşan örnekler dahil, JSON ve CSV olarak üretildi. Repo geometrisi ve firmware sabitleri karşılaştırıldı. |
+| ROS 2 / URDF | **PASS**. Üç paket derlendi, dört benzersiz lint testi ve `check_urdf` geçti. Doğrudan HTTP şema erişimi başarısız oldu. Lint, resmî REP-149 şemasını yerel XML kataloğundan kullanarak tekrar geçti. |
+| Gazebo başsız hareket | **PASS**. Mevcut yerel Jazzy bağımlılık katmanıyla iki kontrolcü `active`. 0,20 m/s komutla 1,500 simülasyon saniyesinde `/odom` boyunca +0,2570 m ilerleme gözlendi. |
+| CAD ve diyagramlar | **PASS**. OpenSCAD 2021.01, düzenlenebilir paketleme modelini CSG’ye aktardı. Dört SVG, XML olarak doğrulandı. |
+| Fiziksel donanım | **AÇIK**. Parça seçimi, tork-devir eğrisi, gövde/CoM, encoder, IWDG, akım/ısı, fren, duruş mesafesi ve güvenlik doğrulaması bekliyor. Adaylar satın alınmadı ve sertifikasyon yapılmadı. |
+
+Hesap raporları ve doğrulama kayıtları `build/mechatronics/` ve `build/stm32/validation/closure/` altında. Kaynaklar `engineering/mechatronics/` içinde, şekiller eğitim belgesinde. [BOM](engineering/mechatronics/design/bom.csv) · [FMEA](engineering/mechatronics/design/fmea.csv) · [Kablo bağlantıları](engineering/mechatronics/design/wiring.csv)
+
+**Milestone 3A durumu.** Sistem tasarımı, hesaplama aracı, yerleşim ve doğrulama dosyaları hazır. Fiziksel kabul ve detaylı üretim tasarımı açık.
+
+### 3A kapanışı ve açık mühendislik görevleri
+
+Kapanış tekrarında Python 15/15, CTest 16/16, ASan/UBSan/LeakSanitizer 16/16, ROS 2 lint ve URDF kontrolleri geçti. OpenSCAD modelinin CSG dışa aktarımı ve dört SVG yeniden doğrulandı.
+
+Gazebo tekrarında `/odom` **0,25701 m**, `/clock` penceresi **1,500 s** ve odometri damgaları arasındaki pencere **1,490 s** idi. Başlangıç bildirimi yaklaşık sıfır hızdaydı. Sabit 0,20 m/s varsayımı 0,300 m verir. Mevcut 0,50 m/s² ivme sınırı 0,40 s hızlanma ve aynı 1,500 s içinde **0,260 m** verir. 1,490 s örnek penceresine aynı ideal rampa uygulanınca **0,258 m** çıkar. Geriye yaklaşık **1 mm** fark kalır. Komut alma ve kontrol adımı fazları bu mertebeyi açıklayabilir. İlk komutun kontrolcüye ulaştığı an ayrı ölçülmedi. Odom başlangıcı ve sonu son alınan mesajlardan seçildi. [Sürüş limitleri](src/smartdrive_control/config/drive.yaml)
+
+| Açık görev | Çıkış ölçütü |
+| --- | --- |
+| 3A-01 · Batarya sürekli akımı | 22,4 V’ta iki anma noktası hesabı **10,10 A**, adayın standart sürekli çalışma değeri 10 A. Motor eğrilerini ve iki motor eşzamanlı akımını sıcak/soğuk koşullarda ölç. BMS ve konvertörün akım payını, kalkışı ve kablo/sigorta koordinasyonunu doğrula. |
+| 3A-02 · Üç saatlik rampa görevi | 5° seyirde model **2,86 saat** ve üç saat için **10,50 Ah** veriyor. Gerçek görev çevrimi ve kapasiteyi ölç. Paket değişirse kütle, CoM ve tüketim hesabını tekrar yap. |
+| 3A-03 · CoM ve yük yerleşimi | Öne/yana kaymış 10 kg yükte model arka temas kaybı veriyor. Üç temas noktasını tart, CoM zarfı ve yük ankrajını ölç, eğim ve frenleme için kabulü göster. |
+| 3A-04 · 24 V rejeneratif enerji | Doğrulanmadı. Konvertörün ters enerji davranışı, yerel dump/clamp boyutlandırması ve BMS açıkken 24 V ray gerilimi tekrarlı frenlemede ölçülecek. |
+
+Fiziksel üretim, NUCLEO elektriksel doğrulaması, acil duruş ölçümü ve güvenlik kabulü açıktır. Odometri tekrarının CSV ve log dosyaları `build/mechatronics/closure/` altında.

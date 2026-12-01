@@ -1,0 +1,28 @@
+digraph power {
+    graph [rankdir=TB, bgcolor="white", pad=.23, nodesep=.30, ranksep=.42,
+           fontname="DejaVu Sans", labelloc=t, label="SmartDrive · Güç dağıtımı ve enerji kesimi"];
+    node [shape=box, style="rounded,filled", fillcolor="#f1f4f9", color="#606e81",
+          fontname="DejaVu Sans", fontsize=10, margin=".13,.09"];
+    edge [fontname="DejaVu Sans", fontsize=8, color="#566078", arrowsize=.62];
+    pack [label="8S LiFePO₄ + BMS\n25,6 V nominal", fillcolor="#dff1ee"];
+    disconnect [label="F_MAIN + servis ayırıcı"];
+    pdb [label="Dağıtım noktası\nVBAT / yıldız dönüş"];
+    charge [label="F_CHG + anahtarlı şarj girişi\nşarjda hareket kilidi"];
+    safety [label="F_SAFE → güvenlik 24 V\nikili NC acil durdurma → röle", fillcolor="#fae3e5"];
+    gates [label="K1 ve K2 bobinleri\nEDM + izlenen manuel reset", fillcolor="#fae3e5"];
+    logic [label="F_LOGIC → 5 V regülatör\nNUCLEO E5V, encoder, host", fillcolor="#e0ebf8"];
+    contacts [label="F_TRACTION → K1 → K2\nDC ana kontaklar seri", fillcolor="#fae3e5"];
+    converter [label="Yüksek akım 24 V buck-boost\nön şarj / inrush doğrulaması", fillcolor="#fcecd8"];
+    rail [label="24 V motor rayı\nyerel C + aktif dump + deşarj", fillcolor="#fcecd8"];
+    load [label="F_L → sol H-köprü → sol motor\nF_R → sağ H-köprü → sağ motor", fillcolor="#fcecd8"];
+    { rank=same; disconnect; charge; }
+    { rank=same; safety; logic; contacts; }
+    pack -> disconnect -> pdb;
+    charge -> pdb [label="üreticiye uygun şarj"];
+    pdb -> safety -> gates;
+    pdb -> logic;
+    pdb -> contacts -> converter -> rail -> load;
+    gates -> contacts [label="kesme", color="#9b4352", constraint=false];
+    contacts -> gates [label="ayna kontaklar", style=dashed, color="#9b4352", constraint=false];
+    safety -> load [label="bağımsız SLP inhibit", style=dashed, color="#9b4352", constraint=false];
+}

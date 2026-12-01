@@ -1,0 +1,9 @@
+# Envelope model in millimetres. z is height above the floor.
+left_motor = [-45, 80, 128, 60, 152, 60]
+right_motor = [-45, -80, 128, 60, 152, 60]
+battery = [-175, 0, 170.5, 150, 68, 135]
+controller = [215, 0, 144, 90, 80, 26]
+left_bridge = [115, 124, 132, 56, 46, 24]
+right_bridge = [115, -124, 132, 56, 46, 24]
+logic_bay = [-165, 115, 161, 126, 80, 100]
+power_bay = [-165, -115, 161, 126, 80, 100]

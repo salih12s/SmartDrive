@@ -51,6 +51,19 @@ Run the UART tool without `--short-capture` for the 8-second traffic phase. The 
 
 [Pin assignments and validation guide (Turkish)](docs/learning/milestone-02c-stm32.md) · [Recorded results](PROGRESS.md#milestone-2c--stm32-embedded-firmware)
 
+## Milestone 3A · Mechanical and electronic design
+
+The 3A prototype uses the existing 160 mm wheels, 420 mm track and STM32 timing limits. The sizing model covers wheel RPM, load transfer, torque, traction, electrical power, payload and battery runtime. Component data, model assumptions and open physical acceptance checks are recorded in the design guide.
+
+```bash
+python3 engineering/mechatronics/calculator.py --output build/mechatronics/calculations
+python3 -m unittest discover -s engineering/mechatronics/tests -v
+```
+
+The calculator uses Python 3.11+ with no additional Python packages. Edit `engineering/mechatronics/design.toml` and `scenarios.toml` to change assumptions. The design directory holds the editable OpenSCAD assembly, Graphviz sources, wiring table, BOM and FMEA.
+
+[Design, commissioning and learning guide (Turkish)](docs/learning/milestone-03a-mechatronics.md) · [Design results](PROGRESS.md#milestone-3a--mechanical--electronic-system-design)
+
 ## ROS 2 and Gazebo setup
 
 Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, and RViz 2. A clean clone has no `build/m2` directory or local dependency overlay. Install the missing Jazzy packages explicitly before running the motion simulation.

@@ -1,0 +1,27 @@
+net,source,destination,domain,verification
+VBAT_POS,Pack + through F_MAIN and service disconnect,PDB +,22.4 to 29.4 V design envelope,Confirm polarity pack tolerance short-circuit capacity and fuse coordination
+PGND,Pack negative PDB return,H-bridge grounds and converter power returns,Power return,Verify star junction and return path under motor current
+LOGIC_RETURN,5 V regulator output return,NUCLEO encoder buffers and host return,Signal reference,Define single bond to PDB negative for chosen regulator and verify ground-loop behavior
+E5V,5 V regulator protected branch,NUCLEO E5V and separate fused branches for encoders and host,5 V,Check JP5 E5V setting USB backfeed and load transients
+SAFE_24,24 V safety regulator,F_SAFE loads including safety relay interface and contactor coils,24 V regulated,Verify coil voltage drop inrush dropout and branch protection
+ESTOP_1,Positive-opening NC channel 1,Safety relay input channel 1,24 V safety,Test open circuit cross-short and diagnostics per relay manual
+ESTOP_2,Positive-opening NC channel 2,Safety relay input channel 2,24 V safety,Keep channel wiring distinct and test disagreement
+RESET_MON,Local monitored reset and K1 K2 mirror contacts,Safety relay manual reset and EDM,24 V safety,Confirm behavior with a simulated welded contact or held reset
+TRACTION_PRE,VBAT through F_TRACTION and K1 K2 main contacts,Traction converter input,Switched battery,Validate disconnect duty and precharge bypass that opens on E-stop
+VM_24,24 V traction converter and bus clamp,Left and right H-bridge VIN via F_L and F_R,24 V regulated,Oscilloscope at VIN over BMS opening stop and braking
+MOTOR_LEFT,Left H-bridge OUTA and OUTB,Left motor terminals,Twisted switched power,Confirm +RPM drives vehicle +X with secured wheels
+MOTOR_RIGHT,Right H-bridge OUTA and OUTB,Right motor terminals,Twisted switched power,Confirm +RPM drives vehicle +X with secured wheels
+PWM_L,PA6 TIM16_CH1,Left bridge PWM,3.3 V digital 20 kHz,Verify both logic thresholds and polarity
+PWM_R,PA7 TIM17_CH1,Right bridge PWM,3.3 V digital 20 kHz,Verify both logic thresholds and polarity
+DIR_L,PA0,Left bridge DIR,3.3 V digital,Verify polarity and sign changes only after coast
+DIR_R,PA1,Right bridge DIR,3.3 V digital,Verify polarity and sign changes only after coast
+EN_L,PB0 via fail-low permit logic,Left bridge SLP,3.3 V digital / proposed interface,Scope during POR NRST MCU disconnect and E-stop
+EN_R,PB1 via fail-low permit logic,Right bridge SLP,3.3 V digital / proposed interface,Scope during POR NRST MCU disconnect and E-stop
+HW_PERMIT,Safety relay auxiliary interface,SLP clamp and independent restart latch,Isolated or level-adapted safety status,Prove loss of any controlling supply inhibits both bridges
+NRST_HOLD,Independent inhibit via evaluated open-drain interface,NUCLEO NRST,3.3 V reset domain,Verify ST-LINK interaction and targets are cleared before permits return
+LEFT_A,Left AMT A via 5 V tolerant 3.3 V buffer,PA8 TIM1_CH1,3.3 V digital,Confirm correct ST morpho pin and count sign
+LEFT_B,Left AMT B via same buffer,PA9 TIM1_CH2,3.3 V digital,Confirm 2048 counts per wheel revolution
+RIGHT_A,Right AMT A via same buffer,PB4 TIM3_CH1,3.3 V digital,Confirm correct header and count sign
+RIGHT_B,Right AMT B via same buffer,PB5 TIM3_CH2,3.3 V digital,Confirm 2048 counts per wheel revolution
+UART,PA2 TX plus PA3 RX,ST-LINK VCP or exclusive external 3.3 V transceiver,115200 8N1,Inspect board solder bridges and avoid two drivers on one RX net
+DRIVER_DIAG,FLT open drain and CS from each H-bridge,Test points for bench instruments,3.3 V pullup / analog,No assigned MCU pins in 2C. Verify FLT and calibrated CS before any future integration

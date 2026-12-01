@@ -1,0 +1,28 @@
+digraph wiring {
+    graph [rankdir=TB, bgcolor="white", pad=.23, nodesep=.32, ranksep=.42,
+           fontname="DejaVu Sans", labelloc=t, label="SmartDrive · STM32 ve hareket kablo arayüzü"];
+    node [shape=box, style="rounded,filled", fillcolor="#eff4f9", color="#606e81",
+          fontname="DejaVu Sans", fontsize=10, margin=".16,.11"];
+    edge [fontname="DejaVu Sans", fontsize=8, color="#566078", arrowsize=.62];
+    uart [label="Host → ST-LINK VCP / USB\nUSART2 PA2 TX, PA3 RX\nUART kaynağı kart revizyonuna göre"];
+    left [label="Sol tekerlek encoder\n5 V, GND, A, B"];
+    right [label="Sağ tekerlek encoder\n5 V, GND, A, B"];
+    buffer [label="A/B çiftleri\n5 V toleranslı tampon @ 3,3 V", fillcolor="#dff1ee"];
+    mcu [label="NUCLEO-C031C6\nTIM1 PA8 / PA9 · TIM3 PB4 / PB5\nSol PA6 / PA0 / PB0 · Sağ PA7 / PA1 / PB1", fillcolor="#e0ebf8"];
+    estop [label="Güvenlik rölesi + yeniden başlatma kilidi\nizin kaybında inhibit ve NRST", fillcolor="#fae3e5"];
+    interlock [label="İki EN → SLP arayüzü\naktif yüksek izin + donanım inhibit\ngüçsüz / reset: SLP düşük", fillcolor="#fae3e5"];
+    h1 [label="Sol H-köprü\nPWM, DIR, SLP, GND\nOUTA/B → sol DC motor", fillcolor="#fcecd8"];
+    h2 [label="Sağ H-köprü\nPWM, DIR, SLP, GND\nOUTA/B → sağ DC motor", fillcolor="#fcecd8"];
+    { rank=same; left; right; uart; estop; }
+    { rank=same; h1; h2; }
+    left -> buffer; right -> buffer;
+    buffer -> mcu [label="A/B (×2), 3,3 V"];
+    uart -> mcu [dir=both, label="TX / RX"];
+    mcu -> h1 [label="PA6 PWM · PA0 DIR"];
+    mcu -> h2 [label="PA7 PWM · PA1 DIR"];
+    mcu -> interlock [label="PB0 / PB1"];
+    interlock -> h1 [label="SLP_L", color="#9b4352"];
+    interlock -> h2 [label="SLP_R", color="#9b4352"];
+    estop -> interlock [label="HW_PERMIT", color="#9b4352"];
+    estop -> mcu [label="açık drenç NRST", style=dotted, color="#9b4352"];
+}

@@ -1,0 +1,23 @@
+digraph smartdrive {
+    graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.36, ranksep=.44,
+           fontname="DejaVu Sans", labelloc=t, label="SmartDrive · Kontrol ve geri besleme"];
+    node [shape=box, style="rounded,filled", fillcolor="#f0f4fa", color="#607084",
+          fontname="DejaVu Sans", fontsize=11, margin=".17,.11"];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#526178", arrowsize=.65];
+    host [label="Üst düzey hareket isteği\n(v, ω) → sınırlı RPM çifti"];
+    link [label="Host seri oturumu\n115200 8N1 · ~100 ms yenileme"];
+    nucleo [label="NUCLEO-C031C6\nTIM14 100 Hz · iki PI\nkomut timeout’u + IWDG", fillcolor="#deebf8"];
+    permit [label="Bağımsız güvenlik izni\nK1/K2 + donanım inhibit", fillcolor="#f8e0e0", color="#a24a53"];
+    bridge [label="Sol / sağ H-köprü\nPWM · DIR · SLP", fillcolor="#fcecd8"];
+    wheels [label="2 PMDC redüktörlü motor\n1:1 aktarım + Ø160 mm tekerlek", fillcolor="#fcecd8"];
+    encoders [label="Tekerlek millerinde iki A/B encoder\n512 PPR × 4", fillcolor="#dff1ee"];
+    { rank=same; nucleo; permit; }
+    { rank=same; wheels; encoders; }
+    host -> link -> nucleo;
+    nucleo -> link [label="STATUS / TIMING", constraint=false];
+    nucleo -> bridge [label="20 kHz PWM\nve işaret"];
+    permit -> bridge [label="sürüşe izin", color="#9b4352"];
+    bridge -> wheels [label="iki ayrı motor çifti"];
+    wheels -> encoders [label="tekerlek devri"];
+    encoders -> nucleo [label="5 V → 3,3 V\nTIM1 / TIM3", color="#187e79", constraint=false];
+}

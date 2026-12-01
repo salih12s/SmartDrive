@@ -1,0 +1,42 @@
+# Every case is modeled, with no physical measurements. Grades are degrees, positive uphill.
+[defaults]
+payload_kg = 10.0
+payload_x_m = -0.060
+payload_y_m = 0.0
+payload_height_m = 0.300
+linear_m_s = 0.5
+yaw_rad_s = 0.0
+accel_m_s2 = 0.0
+grade_deg = 0.0
+rolling_coefficient = 0.025
+grip_coefficient = 0.55
+drive_fraction = 0.60
+desired_hours = 3.0
+
+[scenario.flat_cruise]
+
+[scenario.ramp_cruise]
+grade_deg = 5.0
+
+[scenario.uphill_acceleration]
+grade_deg = 5.0
+accel_m_s2 = 0.35
+
+[scenario.downhill_braking]
+grade_deg = -5.0
+accel_m_s2 = -0.35
+
+[scenario.mixed_ros_command]
+yaw_rad_s = 1.0
+
+[scenario.off_center_payload]
+payload_x_m = 0.200
+payload_y_m = 0.140
+payload_height_m = 0.420
+accel_m_s2 = -0.35
+grade_deg = -5.0
+
+[scenario.low_grip_ramp]
+grade_deg = 5.0
+accel_m_s2 = 0.35
+grip_coefficient = 0.22

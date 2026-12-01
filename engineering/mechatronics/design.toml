@@ -1,0 +1,59 @@
+# Repository geometry and firmware limits. Checked against Xacro, YAML and C sources.
+[geometry]
+wheel_radius_m = 0.080
+wheel_track_m = 0.420
+wheel_width_m = 0.035
+wheel_x_m = 0.010
+support_x_m = -0.245
+support_radius_m = 0.033
+body_length_m = 0.600
+body_width_m = 0.400
+body_height_m = 0.160
+body_center_height_m = 0.175
+deck_length_m = 0.420
+deck_width_m = 0.320
+deck_x_m = 0.025
+deck_center_height_m = 0.265
+
+[controller]
+max_wheel_rpm = 80
+control_hz = 100
+encoder_counts_per_rev = 2048
+max_encoder_delta_counts = 50
+pwm_hz = 20000
+timeout_ticks = 50
+
+# 22.65 kg is the URDF mass estimate. All CoM locations and limits below are design assumptions.
+[vehicle]
+empty_mass_kg = 22.65
+empty_com_x_m = -0.090
+empty_com_y_m = 0.0
+empty_com_height_m = 0.175
+deck_payload_limit_kg = 10.0
+min_contact_fraction = 0.05
+
+# Motor voltage and current come from the candidate data. Wheel limits and efficiencies are assumptions.
+[drive]
+motor_rated_v = 24.0
+motor_rated_a = 3.5
+wheel_continuous_torque_nm = 3.0
+loaded_wheel_speed_rpm = 75.0
+torque_margin = 1.50
+motor_and_transmission_efficiency = 0.35
+bridge_efficiency = 0.95
+traction_regulator_efficiency = 0.90
+traction_overhead_w = 3.0
+
+# UE-24Li10 nominal capacity, nominal voltage and standard current come from the manufacturer.
+# Budget loads, efficiency at operating point, allowances and cutout are assumptions.
+[power]
+pack_nominal_v = 25.6
+pack_energy_ah = 10.0
+pack_standard_discharge_a = 10.0
+pack_design_min_v = 22.4
+usable_fraction = 0.80
+age_capacity_fraction = 0.90
+logic_load_w = 17.0
+logic_converter_efficiency = 0.85
+safety_load_w = 6.0
+safety_converter_efficiency = 0.89

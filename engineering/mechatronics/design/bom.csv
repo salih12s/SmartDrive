@@ -1,0 +1,23 @@
+id,item,quantity,status,manufacturer_reference,selection_note
+M1-M2,Frankhumotor 60WS92-24V-S100,2,candidate,https://www.frankhumotor.com/24v-100rpm-3-5nm-60mm-geared-dc-motor-reduction-planetary-gearbox,Confirm loaded speed curve life S1 rating starting current and orientation
+ALT-M,Pololu 4695 37D 24 V class,2,screened_out,https://www.pololu.com/product/4695,Recommended continuous torque is about 0.98 Nm. Below the ramp corner sizing target
+DRV1-DRV2,Pololu G2 24v21 #2995,2,candidate,https://www.pololu.com/product/2995,Check SLP defaults current regulation heat 3.3 V thresholds and regenerative overvoltage
+E1-E2,Same Sky AMT102-V,2,candidate,https://www.sameskydevices.com/product/resource/amt10-v.pdf,512 PPR on each output axle. Sleeve and removable alignment fixture TBD
+U1,ST NUCLEO-C031C6,1,existing_reference,https://www.st.com/en/evaluation-tools/nucleo-c031c6.html,Board profile compiled. Physical board interface commissioning open
+U2,TI SN74LVC244A,1,candidate,https://www.ti.com/product/SN74LVC244A,5 V input tolerant with power-off Ioff. Check noise with selected cable
+B1,UPOWER UE-24Li10 8S LiFePO4,1,candidate,https://www.upowerbatteries.com/pdfs/UE-24Li10.pdf,25.6 V / 10 Ah nominal. Confirm vendor availability pack integration and charge/discharge limits in enclosure
+PS1,Mean Well DDR-30G-5,1,candidate,https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF,5 V 6 A. Check 5 V droop inrush and transients
+PS2,Mean Well DDR-30G-24,1,candidate,https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF,24 V safety rail. Validate coil inrush at both contactors and reset timing
+PS3,24 V traction buck-boost with inhibit,1,specification_open,,Select from input/output current envelope inrush and source/sink behavior
+S1,E-stop dual positive-opening NC mechanically latched,1,specification_open,,Select with matching relay and evaluate mounting access
+SR1,Schneider XPSUAF13AP safety module,1,candidate,https://iportal2.schneider-electric.com/Contents/docs/SQD-XPSUAF13AP_DATASHEET.PDF,Verify terminal-level NC channels manual monitored reset EDM and supply limits
+K1-K2,DC traction contactors with mirror feedback,2,specification_open,,Verify interrupting rating at worst voltage and protection coordination with F_MAIN
+PDB,Service disconnect distribution fuses and holders,1,specification_open,,Select DC breaking capacity and ampacity from actual battery short circuit and I-t curves
+DUMP,Traction rail clamp dump and discharge,1,specification_open,,Dimension for peak energy repeated stops and BMS-open case
+CHG,Manufacturer-compatible 8S LiFePO4 charger and keyed inlet,1,specification_open,,Confirm CC/CV voltage temperature range and charge-drive interlock
+FRAME,Frame skid and 420 x 320 mm payload deck,1,design_envelope,,Select material thickness bearing brackets anchors bumpers and guards after structural review
+W1-W2,160 x 35 mm wheels with keyed hubs,2,specification_open,,Measure loaded diameter traction and load rating
+SUP1,66 mm rear rolling support,1,specification_open,,Verify supported load rolling resistance retention and floor compatibility
+AX1-AX2,Supported wheel axles pulleys and 1:1 belt drive,2,design_envelope,,Select supported axle bearings belt preload keying and encoder stub dimensions
+HARNESS,Power and signal harness assembly,1,specification_open,,Size conductors and connectors after measured currents drop and enclosure temperature
+BRAKE,Fail-engaged holding brake or slope interlock,1,specification_open,,Hold or restrict slope use after measured stopping and risk assessment
