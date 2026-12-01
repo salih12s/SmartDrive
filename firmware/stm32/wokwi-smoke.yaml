@@ -21,7 +21,17 @@ steps:
       part-id: nucleo
       name: PB1
       value: 1
-  - delay: 450ms
+  - expect-pin:
+      part-id: nucleo
+      name: PA0
+      value: 1
+  - expect-pin:
+      part-id: nucleo
+      name: PA1
+      value: 0
+  - write-serial: "RPM 25 -25\n"
+  - wait-serial: "OK"
+  - delay: 550ms
   - write-serial: "STATUS\n"
   - wait-serial: "armed=0 fault=3 lf=16 rf=16"
   - expect-pin:
@@ -34,9 +44,15 @@ steps:
       value: 0
   - write-serial: "ENABLE\n"
   - wait-serial: "ERR state"
+  - write-serial: "RPM 25 -25\n"
+  - wait-serial: "ERR state"
   - write-serial: "RESET\n"
   - wait-serial: "OK"
   - write-serial: "ENABLE\n"
   - wait-serial: "OK"
   - write-serial: "STATUS\n"
   - wait-serial: "pwm1000L=0 pwm1000R=0"
+  - write-serial: "DISABLE\n"
+  - wait-serial: "OK"
+  - write-serial: "TIMING\n"
+  - wait-serial: "period=0 budget=0 pending=0 missing=0"

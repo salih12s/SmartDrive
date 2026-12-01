@@ -132,34 +132,58 @@ Temiz klonda `build/m2` ikilileri bulunmaz. Gazebo hareket denemeleri için Jazz
 
 ## Milestone 2C · STM32 embedded firmware
 
-Başlangıç `a61fba6549d837e57fe0cbe8da9a9ab9a50f013b`. ROS 2/Gazebo paketleri ve C11 motor çekirdeği başlangıç sürümüyle birebir aynı. Yeni firmware iki motorun bağımsız durumlarını bir robot seviyesi çıkış kilidiyle birleştiriyor. ST tabloları TIM1/TIM3 encoder, TIM16/TIM17 PWM, TIM14 kontrol kesmesi ve USART2 için çakışmasız pinleri gösteriyor. [Pin tablosu ve eğitim](docs/learning/milestone-02c-stm32.md)
+Doğrulama 1 Aralık 2026’da `feature/stm32-firmware` dalında, STM32 uygulamasının `31e0982` sürümü üzerinden yürütüldü. ROS 2/Gazebo paketleri ve Milestone 2B C11 çekirdeği kaynak karşılaştırmasında aynı kaldı. [Pin tablosu ve eğitim](docs/learning/milestone-02c-stm32.md)
 
-### Çalıştırılan kontroller
+### Arıza incelemesi
+
+- Paylaşılan manuel oturumda `SMARTDRIVE synthetic-encoder iwdg-off` ve sağlıklı `STATUS` görüldü. `ENABLE` sonrasında hedef gecikince `fault=3 lf=16 rf=16` oluştu. Bu, 50 kontrol adımı tamamlandıktan sonraki kontrol tick’inde çalışan komut timeout’udur.
+- Eski ELF, RFC2217 ile yaklaşık 100 ms aralıklı RPM yenilemesinde `fault=4 timeFault=1` hatasını yeniden üretti. Tanılama sayaçları eklenmiş eski gözetim yolu iki tekrarda yalnızca `missing` sayacını artırdı. `period`, `budget` ve `pending` sayaçları sıfır kaldı.
+- İkinci tanılama kaydında `lastTick=219 lastCycles=578328 lastFlags=8` ölçüldü. 48 MHz’de bu 12.048,5 µs demektir. VCD’de iki EN, 219. PA5 kenarından 2.048,5 µs sonra kapandı. Bir sonraki PA5 kenarı tam 10.000 µs sonra geldi. Bu gözlem, Wokwi’de eski foreground yolunun okuduğu SysTick ile logic analyzer zamanı arasında bir periyotluk fark olduğunu gösterir. Fiziksel kartta aynı test yapılmadı. Wokwi’nin iç zamanlama davranışının mekanizması ölçümden belirlenemiyor.
+- Eski ISR, 8 ms iş bütçesini PWM/DIR/EN uygulamasından önce ölçüp bitiriyordu. Host regresyonu eski ISR’de PWM uygulaması sırasında oluşan bütçe aşımını yeniden üretti. Güncel ISR uygulama öncesi denetimi korur, motor çıkışları güncellendiğinde ikinci kez ölçer ve aşımda iki EN’yi kapatır.
+- Ön plan her turda PRIMASK ile kesme kapatmak yerine normal durumda kilitsiz ölçer. 12 ms sınırı geçilirse, son ISR başlangıcı ve SysTick kısa bir kritik bölgede yeniden okunur. 9,5–10,5 ms ISR aralığı, 8 ms iş bütçesi, 12 ms kesme gözetimi ve motor timeout’u korunur.
+
+### Doğrulanan ortam
 
 | Kontrol | Sonuç |
 | --- | --- |
-| PC GCC ve CTest | GCC 13.3.0 ile `-Werror` derlemesi ve **11/11 CTest** geçti. Milestone 2B'nin 10 testi ve yeni `robot_safety` testi çalıştı. |
-| Ortak hata yönetimi | Sol ve sağ encoder arızaları ayrı ayrı enjekte edildi. Her durumda iki PWM kapandı. Timeout, timing fault ve geçersiz hedef de ortak kilidi tetikledi. Reset ve enable, eski hedefi geri yüklemedi. |
-| UART ve zaman hesabı host testi | Geçersiz karakterler, taşan satırlar, ±80 sınırı ve satırın yeniden eşitlenmesi sınandı. 24 bit sayaç sarması ve 20 ms aralığın reddi doğrulandı. Bunlar host kodu testleridir. |
-| Sentetik encoder host testi | İki kanal +25/−25 RPM hedefleriyle birim hız çözünürlüğü içinde yakınsadı. Komutlar kesilince iki PWM de sıfırlandı. |
-| ARM GCC | Kurulu Windows CubeIDE ARM GCC **14.3.1** ve STM32CubeC0 **1.4.1** ile iki ELF derlendi. GCC mevcut `pid.c` içindeki enum alt sınırı için bir `-Wtype-limits` uyarısı verdi. Derleme yalnızca bu uyarı sınıfını `-Werror` dışında tutar. |
-| ELF incelemesi | İki ELF de ARM EABI5, ARMv6S-M ve Thumb-1. Reset, HardFault, TIM14 ve USART2 vektörleri ilgili adresleri gösterdi. İlk stack adresi `0x20003000`. Heap ayırma sembolleri yok. |
-| Wokwi devre kontrolü | Wokwi CLI 0.29.1 ile `lint` geçti. Simülasyon çağrısı `WOKWI_CLI_TOKEN` bulunmadığından başlamadı. UART, gerçek kesme süresi ve PWM dalga şekli ölçülemedi. |
-| Kart ve watchdog | Fiziksel kart yüklemesi, encoder ve sürücü testi yapılmadı. Wokwi IWDG desteklemediği için watchdog reset testi yapılmadı. |
+| GCC 13.3.0 ve CTest | **PASS 16/16**. Mevcut 11 test ve beş TIM14 regresyonu geçti. |
+| ASan, UBSan ve LeakSanitizer | **PASS 16/16**. Sandbox içindeki ptrace kısıtı LeakSanitizer’ı engelledi. Aynı testler WSL’de sandbox dışında leak kontrolü açıkken geçti. |
+| Windows → WSL ve RFC2217 | **PASS**. Windows TCP istemcisi WSL IP’sindeki port 4000’e ulaştı. Windows loopback denemesi başarısız oldu. WSL PySerial, WSL loopback portunda Wokwi UART cevaplarını aldı. |
+| Wokwi CLI 0.29.1 | **PASS** devre lint. **BLOKE** smoke senaryosu, `WOKWI_CLI_TOKEN` bulunmadığı için başlamadı. |
+| STM32 derlemeleri | **PASS**. Windows CubeIDE ARM GCC 14.3.1 ve STM32CubeC0 1.4.1 ile iki ELF derlendi. Mevcut çekirdeğin `pid.c` enum alt sınırı için `-Wtype-limits` uyarısı sürüyor. |
+| Fiziksel NUCLEO-C031C6 | **YAPILMADI**. ST-LINK ile yükleme, quadrature encoder, IWDG reseti, elektriksel PWM/DIR/EN ve fiziksel motor tepkisi açık. |
 
-### Bellek ölçümü
+### Bellek
 
-ARM linker bölge raporu ve `size` ile ölçüldü. Flash programı ve RAM'e kopyalanacak 4 bayt başlangıç verisini içerir.
+| Profil | Flash / 32 KiB | Statik RAM / 12 KiB | Stack rezervi | Statik RAM + stack |
+| --- | ---: | ---: | ---: | ---: |
+| `board` · timer encoder ve IWDG | 12.084 B (%36,88) | 728 B (%5,92) | 2.048 B | 2.776 B |
+| `wokwi` · sentetik encoder | 11.956 B (%36,49) | 744 B (%6,05) | 2.048 B | 2.792 B |
 
-| Profil | Flash / 32 KiB | Statik RAM / 12 KiB | Statik RAM ve stack rezervi |
-| --- | ---: | ---: | ---: |
-| `board` · timer encoder + IWDG | 11.684 B (%35,66) | 700 B (%5,70) | 2.748 B |
-| `wokwi` · sentetik encoder | 11.568 B (%35,30) | 716 B (%5,83) | 2.764 B |
+Flash toplamı RAM’e yüklenecek 4 bayt başlangıç verisini de içerir. Linker en az 2 KiB stack alanı bırakır. Çalışma zamanı stack tepesi ölçülmedi. ELF giriş noktası ve TIM14, USART2 ve HardFault sembolleri incelendi. İlk stack adresi `0x20003000`.
 
-Linker en az 2.048 B stack alanı bırakır. Bu değer ölçülmüş çalışma zamanı stack tepesi değildir. ELF, BIN, MAP ve ham derleme çıktıları `build/stm32` altında yerel olarak oluşur.
+### Wokwi simülasyon sonuçları
 
-### Teknik sınırlar
+| Senaryo | Sonuç | Ölçüm |
+| --- | --- | --- |
+| Başlangıç, UART komut ve cevap | **PASS** | Açılış başlığı UART TX VCD’sinde görüldü. İki EN düşük başladı. 99/99 `STATUS` satırı RFC2217 kaydıyla eşleşti. |
+| ENABLE ve DISABLE | **PASS** | ENABLE sonrası yeni hedefe kadar PWM sıfır. DISABLE sonrası iki EN ve iki PWM pini düşük. |
+| İleri, geri ve zıt yönler | **PASS** | Her fazın son üç örneği hedef başına ±4 RPM bandında. VCD DIR çiftleri sırasıyla 1/1, 0/0 ve 1/0. |
+| 20 kHz PWM ve görev oranı | **PASS** | 822 ölçümde iki kanalda 50 µs periyot. Kararlı örnek pencerelerinde %19,80–30,75 görev oranı ve UART ile en fazla 0,05 yüzde puanı fark. |
+| Sentetik encoder ve PI | **PASS** | ±25 RPM hedeflerinde son kararlı örnekler mutlak 23,4 veya 26,3 RPM. 2048 sayım/tur ve 10 ms örnekleme ile tek sayım yaklaşık 2,93 RPM. |
+| Geçersiz komutlar ve ±80 RPM | **PASS** | Sekiz bozuk/sınır dışı satır `ERR command` döndürdü. Her iki kanal için +80 ve −80 kabul edildi. |
+| Komut timeout’u ve çıkışların kapanması | **PASS** | `fault=3 lf=16 rf=16`. Son RPM yanıtının ilk bitinden iki EN’nin ortak düşüşüne **508,344 ms**. EN’ler aynı VCD zaman damgasında düştü. PWM’ler takip eden 50 µs içinde sıfırlandı. |
+| Fault kilidi, RESET ve yeniden etkinleştirme | **PASS** | Fault sırasında RPM ve ENABLE reddedildi. RESET hedefi geri yüklemedi. ENABLE ve yeni RPM ile sürüş tekrar doğrulandı. |
+| 100 Hz döngü ve zamanlama | **PASS** | 2.885 PA5 aralığında 9.992,975–10.007,300 µs, medyan 10.000,000 µs. En yüksek `work_us` 2.200. Dört zamanlama sayacı sıfır. |
+| Uzun UART yükü | **PASS** | 808 tick boyunca 82 partide 656 RPM onayı. Host gönderim aralığı medyan 100,755 ms. `timeFault=0`, en yüksek `work_us=2197`. |
 
-- TIM14 ve PWM hedefleri nominal 100 Hz ve 20 kHz. SysTick kesme aralığını ölçen kod ve PA5 analizör çıkışı hazır. Hedef üzerinde ölçüm, VCD kaydı ve IWDG davranış testi açık.
-- 2048 sayım/tur ve 10 ms pencerede encoder çözünürlüğü yaklaşık 2,93 RPM. Sabit sayım kendi başına encoder donmasını tanılamaz.
-- Firmware kanal başına ±80 RPM kabul eder. Gazebo'da doğrusal ve açısal limitler aynı anda istendiğinde hızlı tekerleğin ideal hızı yaklaşık 84,75 RPM olabilir. ROS kontrolcü davranışı değiştirilmedi.
+İlk uzun VCD yakalamaları VS Code’un bir milyon geçiş sınırında kesildi. Aynı senaryolar `--short-capture` ile eksiksiz kaydedildi. Sekiz saniyelik yük fazı UART kaydında ayrıca doğrulandı.
+
+### Kanıt dosyaları
+
+- `build/stm32/validation/final/` tam kısa koşunun `smartdrive.vcd`, `uart.jsonl`, `status.csv`, `uart-results.json`, `vcd-results.json` ve dört mühendislik grafiğini içerir. VCD ölçümleri `control-period.csv`, `pwm-period.csv`, `motor-gpio.csv` ve `vcd-uart.csv` içindedir.
+- `build/stm32/validation/run-2/` sekiz saniyelik UART yükü dahil uzun koşunun transcript, telemetri, sonuç ve `rpm-pwm-timing.png` grafiğini içerir.
+- `build/stm32/validation/baseline/` eski ELF’in UART hata kaydını, tanılama VCD’sini ve arıza anının `timing-fault-vcd.png` grafiğini içerir.
+- `build/stm32/validation/` içindeki `ctest.log`, `ctest-sanitizers.log`, `board-build.log`, `wokwi-build.log`, `wokwi-lint.log` ve `wokwi-cli.log` araç çıktılarıdır. `build/` yerel üretilen dosyaları tutar.
+
+**Milestone 2C durumu.** Firmware doğrulaması Wokwi ve host kapsamında tamamlandı. Fiziksel NUCLEO-C031C6 doğrulaması açık.

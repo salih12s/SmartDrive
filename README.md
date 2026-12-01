@@ -31,9 +31,25 @@ python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile 
 python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile wokwi
 ```
 
-Outputs are in `build/stm32/board` and `build/stm32/wokwi`. The root `wokwi.toml` selects the Wokwi ELF. Use `STATUS` to inspect the state over USART2, `ENABLE` to arm, `RPM 25 -25` to send targets, and `DISABLE` to shut both outputs off. A fault requires `RESET`, `ENABLE`, and a new target.
+Outputs are in `build/stm32/board` and `build/stm32/wokwi`. `STATUS` reports motor and control-loop telemetry over USART2. `TIMING` reports which timing guards tripped. `ENABLE` arms the controller, `RPM 25 -25` sets signed targets, and `DISABLE` closes both gates. After a fault, run `RESET` and `ENABLE` before sending a new target.
 
-[Pin assignments, CubeIDE and Wokwi exercises (Turkish)](docs/learning/milestone-02c-stm32.md)
+Start a fresh session with **Wokwi: Start Simulator** from the repository root. The extension listens on RFC2217 port 4000. The validation tools use PySerial and Matplotlib. On Ubuntu 24.04 they are available as `python3-serial` and `python3-matplotlib`.
+
+```bash
+capture=build/stm32/validation/local
+python3 firmware/stm32/wokwi_uart_test.py --short-capture --output "$capture"
+```
+
+Press the simulator's **Stop** button to export the logic analyzer data, then run the measurement and plot tools.
+
+```bash
+python3 firmware/stm32/wokwi_vcd.py build/stm32/wokwi/smartdrive.vcd --output "$capture"
+python3 firmware/stm32/plot_wokwi.py "$capture"
+```
+
+Run the UART tool without `--short-capture` for the 8-second traffic phase. The simulator validates the synthetic encoder profile, UART, and virtual GPIO timing. The board profile needs physical tests for the quadrature inputs, IWDG, and motor driver. The Wokwi CLI smoke scenario requires `WOKWI_CLI_TOKEN`.
+
+[Pin assignments and validation guide (Turkish)](docs/learning/milestone-02c-stm32.md) · [Recorded results](PROGRESS.md#milestone-2c--stm32-embedded-firmware)
 
 ## ROS 2 and Gazebo setup
 

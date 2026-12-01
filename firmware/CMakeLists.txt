@@ -42,6 +42,14 @@ if(SMARTDRIVE_HOST_LAB)
         target_include_directories(robot_safety_tests PRIVATE stm32)
         target_link_libraries(robot_safety_tests PRIVATE smartdrive_motor)
         add_test(NAME robot_safety COMMAND robot_safety_tests)
+
+        add_executable(control_timer_tests
+            tests/test_control_timer.c stm32/control_timer.c stm32/robot_safety.c)
+        target_include_directories(control_timer_tests PRIVATE stm32 tests/stm32)
+        target_link_libraries(control_timer_tests PRIVATE smartdrive_motor)
+        foreach(test period budget apply pending missing)
+            add_test(NAME control_timer_${test} COMMAND control_timer_tests ${test})
+        endforeach()
         add_test(NAME deterministic_lab
                  COMMAND ${CMAKE_COMMAND} -DLAB=$<TARGET_FILE:smartdrive_lab>
                          -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/test-telemetry

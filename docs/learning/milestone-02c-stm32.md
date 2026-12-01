@@ -28,20 +28,20 @@ PWM ve DIR/EN hatları harici sürücüye giden mantık sinyalleridir. Reset sı
 | --- | --- |
 | [build.py](../../firmware/stm32/build.py), [stm32c031c6.ld](../../firmware/stm32/stm32c031c6.ld) | PC GCC ile üretilen test programını işletim sistemi başlatır. ARM GCC, Cortex-M0+ Thumb talimatları üretir. Linker vektör tablosunu ve programı Flash'a, değişkenleri RAM'e yerleştirir. ST startup kodu RAM'i hazırlar ve `main()` çağırır. ELF, adresler ve debug sembollerini de taşır. |
 | [board.h](../../firmware/stm32/board.h), [main.c](../../firmware/stm32/main.c) | HAL bir çevre biriminin register ayrıntılarını fonksiyonların arkasına saklayabilir. Bu projede adaptörler ST CMSIS register tanımlarını doğrudan kullanıyor. Örneğin `GPIOx->BSRR` bir pine atomik set/reset uygular. Startup ve CMSIS başlıkları mevcut CubeC0 paketinden alınır. |
-| [control_timer.c](../../firmware/stm32/control_timer.c) | TIM14'te 48 MHz / 480 / 1000 nominal 100 Hz üretir. Update kesmesi örnekleri okur ve iki motoru adımlar. SysTick burada kesme üretmeden geri sayar. İki kesme arasındaki çevrim farkı nominal periyodun ±%5 aralığı dışındaysa sürüş kesilir. Ön plan son kesmeden 12 ms geçtiğini de algılar. |
+| [control_timer.c](../../firmware/stm32/control_timer.c) | TIM14'te 48 MHz / 480 / 1000 nominal 100 Hz üretir. Update kesmesi örnekleri okur ve iki motoru adımlar. SysTick burada kesme üretmeden geri sayar. İki kesme arasındaki çevrim farkı nominal periyodun ±%5 aralığı dışındaysa sürüş kesilir. Ön plan son kesmeden 12 ms geçtiğini de algılar. Normal yol interrupt masking kullanmaz. Eşik aşımı görüldüğünde ön plan, kısa bir kritik bölgede kesme başlangıcını ve SysTick değerini yeniden okur. |
 | [motor_hal.c](../../firmware/stm32/motor_hal.c) | PWM frekansı, sinyalin saniyede kaç kez tekrarlandığıdır. Nominal 20 kHz periyot 50 µs eder. Görev oranı, aynı periyodun ne kadarında çıkışın yüksek kaldığıdır. %25 görev oranı yaklaşık 12,5 µs yüksek seviye demektir. `CCR1` bu oranı, DIR işareti, EN ise çıkış iznini belirler. |
-| [command_uart.c](../../firmware/stm32/command_uart.c) | USART kesmesi gelen baytı 128 baytlık halkaya koyar. Ön plandaki ayrıştırıcı kopuk ve bozuk satırları reddeder. Cevap bir bayt yazılabilecek durumdayken gönderilir. Timer kesmesi seri cevabın tamamlanmasını beklemez. |
+| [command_uart.c](../../firmware/stm32/command_uart.c) | USART kesmesi gelen baytı 128 baytlık halkaya koyar. Ön plandaki ayrıştırıcı kopuk ve bozuk satırları reddeder. Cevap bir bayt yazılabilecek durumdayken gönderilir. USART2 RX, NVIC önceliği 0 ile TIM14’ü (öncelik 1) kesebilir. Timer kesmesi seri cevabın tamamlanmasını beklemez. `PRIMASK`, komutun iki motorun durumunu birlikte değiştirdiği ve tutarlı durum kopyası alındığı kısa bölgelerde kullanılır. |
 | [encoder_hal.c](../../firmware/stm32/encoder_hal.c) | Gerçek profilde TIM1/TIM3 `CNT` register'ı okunur. Çekirdek iki 16 bit sayaç değeri arasındaki sarma farkından RPM hesaplar. Wokwi profili PWM'den deterministik bir sanal sayaç türetir. |
 | [robot_safety.c](../../firmware/stm32/robot_safety.c) | Son PWM çiftini uygulamadan önce iki çekirdeğin durumu kontrol edilir. Bir hata iki çıktıyı da kilitler ve hedefleri temizler. Reset için geçerli encoder örnekleri, enable için sağlıklı timer gerekir. |
 
 ### Watchdog ve duruş türleri
 
 - **Sıfır hedef.** `RPM 0 0` iki PWM çıkışını sıfırlar. Durum armed olarak kalır. Komut zaman aşımı sayacı yenilenir ve sürücü motoru serbest bırakır.
-- **Komut kesilmesi.** 50 çalışan kontrol adımı boyunca yeni hedef gelmezse yaklaşık 500 ms sonunda timeout kilitlenir. İki EN kapanır. Yeniden hareket için `RESET`, `ENABLE` ve yeni bir `RPM` komutu gerekir.
-- **Timer kesmesinin kaybı.** Ön plan çalışıyorsa gecikmeyi SysTick çevrimlerinden algılar ve EN'leri kapatır. Aşırı aralık veya 8 ms işlem bütçesi aşımı da timing fault üretir. `work_us`, kesme girişinden PWM kararının uygulanmasından hemen önceki noktaya kadar en yüksek süreyi gösterir.
+- **Komut kesilmesi.** Son hedef sonrası 50 kontrol adımı tamamlandıktan sonra bir sonraki adımda timeout kilitlenir. Komutun tick içindeki fazına göre nominal kesme zamanı yaklaşık 500–510 ms aralığındadır. İki EN kapanır. Yeniden hareket için `RESET`, `ENABLE` ve yeni bir `RPM` komutu gerekir.
+- **Timer kesmesinin kaybı.** Ön plan çalışıyorsa gecikmeyi SysTick çevrimlerinden algılar ve EN'leri kapatır. Aşırı aralık veya 8 ms işlem bütçesi aşımı da timing fault üretir. `work_us`, kesme girişinden motor çıkışlarının ve önceki PWM örneğinin güncellendiği noktaya kadar gözlenen en yüksek süreyi gösterir. Bütçe hem PWM uygulanmadan önce hem de uygulandıktan sonra kontrol edilir.
 - **Ön plan veya CPU tamamen durursa.** Kart profili IWDG'yi nominal 200 ms için ayarlar. Ön plan, ancak yeni ve zamanında tamamlanmış kontrol adımı gördükçe watchdog'u besler. IWDG resetinden sonra firmware watchdog arızasıyla ve çıkışlar kapalı olarak açılır. LSI frekansı toleranslıdır. Wokwi profili IWDG'yi başlatmaz.
 
-~10 ms yapılandırması bir zamanlama ölçümü değildir. Firmware, SysTick ile gözlenen aralığı `STATUS` cevabında `min_us` ve `max_us` alanlarına koyar. Bu iki sayaç aynı HSI kaynağına dayanır. Gerçek süreyi ölçmek için PA5 kenarlarını bağımsız logic analyzer ile karşılaştır. PA5 her kesmede terslenir. Ardışık kenarlar nominal 10 ms, yükselen kenarlar ise 20 ms aralıklıdır. Bu aşamada fiziksel veya Wokwi çalışma süresi ölçülmedi.
+~10 ms yapılandırması bir zamanlama ölçümü değildir. Firmware, SysTick ile gözlenen aralığı `STATUS` cevabında `min_us` ve `max_us` alanlarına koyar. Bu iki sayaç aynı HSI kaynağına dayanır. PA5’i gözleyen logic analyzer ikinci bir ölçüm sağlar. PA5 her kesmede terslenir. Ardışık kenarlar nominal 10 ms, yükselen kenarlar ise 20 ms aralıklıdır. Wokwi VCD zamanları simülasyon saatine aittir. Fiziksel kartta HSI toleransı, ISR gecikmesi ve pin zamanlaması harici bir analizörle ölçülür.
 
 ### Hız sınırları ve encoder çözünürlüğü
 
@@ -57,17 +57,43 @@ Firmware komutu tekerlek başına **±80 RPM** kabul eder. ROS 2 sürüş kontro
 4. Daha sonra kart bağlandığında ayrı bir CubeIDE debug projesinde **Debug Configurations → STM32 C/C++ Application → Main → C/C++ Application** alanına `build/stm32/board/smartdrive.elf` ver. Bu seçenek bağlı kartı programlayabilir. Bu aşamada ELF'i incelemek için debug başlatman gerekmez. [CubeIDE 2.3.0 debug kılavuzu](https://dev.st.com/stm32cube-docs/stm32cubeide/2.3.0/en/docs/markup/QuickStart_Guide/QuickStart_Debugging.html)
 5. CubeMX'te **Board Selector** ile NUCLEO-C031C6 seçip tabloyu pinout ekranıyla karşılaştır. Bu proje için kaynak üretimi gerekmiyor. Register ayarları adaptör dosyalarında bulunuyor.
 
-## Uygulama 2 · Wokwi'ye ELF yükle ve ölç
+## Uygulama 2 · Wokwi üzerinden otomatik doğrulama
 
-Wokwi C031C6 için CPU, GPIO, USART, SysTick ve TIM1/3/14/16/17 timer modelini listeliyor. RCC desteği kısmi. Tablo, quadrature encoder modunun çalıştığını ayrı olarak doğrulamıyor. IWDG ve DMA desteklenmiyor. Bu nedenle seçili ELF, donanımsal encoder ve IWDG yerine açıkça etiketlenen sanal geri besleme profiliyle derlendi. [Wokwi C031C6 destek tablosu](https://docs.wokwi.com/parts/board-st-nucleo-c031c6)
+C031C6 simülasyonunda GPIO, USART, SysTick ve ilgili timer modelleri bulunur. IWDG desteklenmiyor. Wokwi’nin timer desteği, karttaki TIM1/TIM3 quadrature ölçüm yolunu doğrulamaya yetmiyor. `wokwi` profili PWM’den sentetik encoder örnekleri üretir ve IWDG’yi başlatmaz. `board` profili fiziksel encoder ve IWDG yolunu derler. [Wokwi C031C6 çevre birimleri](https://docs.wokwi.com/parts/board-st-nucleo-c031c6)
 
-1. README'deki `--profile wokwi` derlemesini çalıştır. VS Code'da `smartdrive_ws` kökünü aç ve `wokwi.toml` dosyasındaki ELF yolunu kontrol et. `diagram.json`, seri monitörü USART2'ye ve analizörü gözlem pinlerine bağlar.
-2. Wokwi eklentisi üzerinden **Wokwi: Start Simulator** komutunu çalıştır. Seri monitörde `SMARTDRIVE synthetic-encoder iwdg-off` başlığı beklenir. `STATUS` ile `armed`, fault bitleri, tick, zamanlama, onda bir RPM ve binde bir PWM alanlarını gör.
-3. `ENABLE` ve hemen ardından `RPM 25 -25` gönder. Komutu 500 ms'den kısa aralıklarla tekrar edersen sürüş devam eder. `RPM 81 0` sınır dışı örnektir ve reddedilir. Komut akışını kes, `STATUS` ile timeout ve her iki PWM'in sıfıra indiğini kontrol et. `RESET`, `ENABLE` ve yeni hedefi sırayla dene. `DISABLE` iki çıkışı kapatır.
-4. Simülasyonu durdur. `build/stm32/wokwi/smartdrive.vcd` dosyasını bir VCD görüntüleyicide aç. D0 tick, D1/D2 PWM, D3/D4 EN, D5/D6 DIR, D7 UART TX. PWM'in doymadığı bölümde yükselen kenarlar arasında yaklaşık 50 µs ve farklı duty oranları beklenir. D3 ve D4'ün timeout'ta birlikte düştüğünü incele. [Wokwi logic analyzer kılavuzu](https://docs.wokwi.com/guides/logic-analyzer)
-
-Wokwi CLI ve yetkili bir CI token ile aynı başlangıç ve timeout denemesini senaryo dosyasıyla çalıştırabilirsin. Durum ve pin değerleri senaryoda doğrulanır. VCD aralık ölçümü ayrı bir adımdır.
+1. README’deki `--profile wokwi` derlemesini çalıştır ve repo kökünde **Wokwi: Start Simulator** komutuyla yeni oturum başlat. VS Code WSL eklenti konağında Wokwi çalışıyorsa WSL’de `rfc2217://127.0.0.1:4000` kullan. Bu oturumda Windows istemcisi, WSL IP adresi üzerinden 4000’e erişti. Windows loopback üzerinden yapılan TCP denemesi başarısızdı. Windows’ta yerel çalışan eklenti için RFC2217 istemcisini Windows’ta loopback’e bağlayabilirsin. [Wokwi RFC2217 yapılandırması](https://docs.wokwi.com/vscode/project-config) · [Microsoft WSL ağ kılavuzu](https://learn.microsoft.com/windows/wsl/networking)
+2. WSL’de `python3-serial` ve `python3-matplotlib` paketleriyle aşağıdaki UART aracını çalıştır. Aktif fazlarda araç hedefi yaklaşık 100 ms aralıkla yeniler. Uzun yanıtın geciktirdiği bir sonraki çevrim hemen başlar. Hedef takibinde ±4 RPM tolerans kullanılır. Timeout fazında yalnızca `STATUS` gönderilir. Bu sorgu hareket sayacını sıfırlamaz.
+3. Simülatörün kare **Stop** düğmesiyle yakalamayı sonlandır. D0 PA5 tick, D1/D2 PWM, D3/D4 EN, D5/D6 DIR ve D7 USART2 TX’tir. Kullanılan eklenti yakalamayı bir milyon geçişte sonlandırdı. İki 20 kHz PWM kanalı etkin olduğunda yaklaşık 80.000 PWM kenarı/s üretilir. `--short-capture` ile aynı senaryolar daha kısa hareket fazlarında yürütülür. [Wokwi logic analyzer](https://docs.wokwi.com/parts/wokwi-logic-analyzer)
+4. VCD aracı UART TX’teki `STATUS` satırını host kaydıyla eşleştirir ve kare dalganın art arda iki yükselen kenarından periyodu hesaplar. Düşen kenar, yüksek seviyede geçen süreyi verir. Son RPM komutunun `OK` yanıtının ilk bitinden EN düşüşüne kadar ölçülen aralık, yaklaşık komut kabul gecikmesidir. PWM preload nedeniyle EN düştükten sonraki bir periyot içinde PWM pininin de sıfırlandığı kontrol edilir.
 
 ```bash
+capture=build/stm32/validation/local
+python3 firmware/stm32/wokwi_uart_test.py --short-capture --output "$capture"
+# Wokwi Stop düğmesine basıp VCD’nin yazılmasını bekle.
+python3 firmware/stm32/wokwi_vcd.py build/stm32/wokwi/smartdrive.vcd --output "$capture"
+python3 firmware/stm32/plot_wokwi.py "$capture"
+```
+
+`uart.jsonl` komutları, cevapları ve host zaman damgalarını, `status.csv` ise tick, hedef, RPM, PWM ve zamanlama alanlarını içerir. `vcd-uart.csv`, `control-period.csv`, `pwm-period.csv` ve `motor-gpio.csv` simülasyon zaman damgalarını taşır. İki JSON sonuç dosyası koşu bazında PASS/FAIL verir.
+
+Varsayılan UART koşusu trafik fazında yaklaşık sekiz saniye boyunca her 100 ms partide sekiz RPM komutu ve bir `STATUS` gönderir.
+
+```bash
+build/stm32/wokwi-cli lint
 wokwi-cli . --scenario firmware/stm32/wokwi-smoke.yaml --timeout 3000
 ```
+
+CLI senaryosu kısa bir pin/UART kontrolüdür ve `WOKWI_CLI_TOKEN` gerektirir. Kapsamlı doğrulama VS Code simülatörü ve PySerial ile yürütüldü.
+
+### Zamanlama arızası nasıl ayrıştırılır?
+
+| `TIMING` alanı | Denetlenen koşul |
+| --- | --- |
+| `period` | TIM14 girişleri arasındaki süre 9,5–10,5 ms dışında. |
+| `budget` | ISR işi 8 ms üstünde. PWM uygulaması öncesi ve sonrası ayrı kontrol edilir. |
+| `pending` | ISR çıkış kontrolünde yeni update bayrağı `UIF` görülür. Aynı olay bütçeyi de aşarsa iki sayaç artabilir. |
+| `missing` | Ön plan son kesme girişinden itibaren 12 ms’den fazla süre ölçer. Karar öncesi ölçüm kilit altında tekrarlanır. |
+
+`lastFlags` alanında sırasıyla 1, 2, 4 ve 8 bitleri kullanılır. `lastCycles` son hatanın periyot, çalışma süresi veya kesme yaşı ölçümünü CPU çevrimi cinsinden, `lastTick` ilgili tick’i verir. 48 MHz’de 48 çevrim 1 µs eder. Sayaçlar `RESET` sonrasında teşhis için tutulur. `fault=4` robot seviyesinde zamanlama arızasıdır. `fault=3 lf=16 rf=16` iki motorun komut zaman aşımıdır. Her iki durum da EN sinyallerini kapatır ve yeni hedef kabulü için açıkça reset ve enable ister.
+
+Kaydedilen çalışmalar, ölçülen değerler ve fiziksel kartta açık kalan doğrulamalar [PROGRESS.md](../../PROGRESS.md#milestone-2c--stm32-embedded-firmware) içinde yer alır.

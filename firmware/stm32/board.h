@@ -27,13 +27,13 @@ static inline void board_pin_write(GPIO_TypeDef *port, unsigned pin, bool high)
 static inline void board_pin_mode(GPIO_TypeDef *port, unsigned pin, uint32_t mode)
 {
     const unsigned shift = pin * 2U;
-    port->MODER = (port->MODER & ~(3UL << shift)) | (mode << shift);
+    port->MODER = (port->MODER & ~(UINT32_C(3) << shift)) | (mode << shift);
 }
 
 static inline void board_pin_af(GPIO_TypeDef *port, unsigned pin, uint32_t af)
 {
     const unsigned shift = (pin % 8U) * 4U;
-    port->AFR[pin / 8U] = (port->AFR[pin / 8U] & ~(15UL << shift)) | (af << shift);
+    port->AFR[pin / 8U] = (port->AFR[pin / 8U] & ~(UINT32_C(15) << shift)) | (af << shift);
     board_pin_mode(port, pin, 2U);
 }
 #endif

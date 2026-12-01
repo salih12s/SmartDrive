@@ -8,17 +8,40 @@ enum { PERIOD_CYCLES = BOARD_CLOCK_HZ / CONTROL_HZ, WORK_BUDGET_CYCLES = PERIOD_
 
 static RobotSafety *controlled_robot;
 static volatile ControlTiming timing;
+static volatile ControlTimingFaults fault_detail;
 static volatile uint32_t last_irq;
 static float previous_pwm[ROBOT_CHANNELS];
 
-static void timing_trip(void)
+static void timing_trip(uint32_t flags, uint32_t cycles)
 {
+    motor_hal_stop();
     timing.healthy = false;
     ++timing.faults;
-    motor_hal_stop();
+    fault_detail.period_faults += (flags & CONTROL_FAULT_PERIOD) != 0U;
+    fault_detail.budget_faults += (flags & CONTROL_FAULT_BUDGET) != 0U;
+    fault_detail.pending_faults += (flags & CONTROL_FAULT_PENDING) != 0U;
+    fault_detail.missing_faults += (flags & CONTROL_FAULT_MISSING) != 0U;
+    fault_detail.last_tick = timing.ticks;
+    fault_detail.last_cycles = cycles;
+    fault_detail.last_flags = flags;
     previous_pwm[0] = 0.0f;
     previous_pwm[1] = 0.0f;
     robot_trip(controlled_robot, ROBOT_FAULT_TIMING);
+}
+
+static bool check_work(uint32_t start)
+{
+    const uint32_t work = control_elapsed(start, SysTick->VAL);
+    if (work > timing.max_work_cycles) {
+        timing.max_work_cycles = work;
+    }
+    const uint32_t flags = (work > WORK_BUDGET_CYCLES ? CONTROL_FAULT_BUDGET : 0U) |
+                           (TIM14->SR & TIM_SR_UIF ? CONTROL_FAULT_PENDING : 0U);
+    if (flags != 0U) {
+        timing_trip(flags, work);
+        return false;
+    }
+    return true;
 }
 
 void control_timer_start(RobotSafety *robot)
@@ -62,7 +85,7 @@ void TIM14_IRQHandler(void)
         timing.max_period_cycles = period;
     }
     if (!control_interval_ok(period, PERIOD_CYCLES)) {
-        timing_trip();
+        timing_trip(CONTROL_FAULT_PERIOD, period);
         return;
     }
 
@@ -75,12 +98,7 @@ void TIM14_IRQHandler(void)
     }
     encoder_hal_sample(counts, previous_pwm);
     robot_step(controlled_robot, counts);
-    const uint32_t work = control_elapsed(start, SysTick->VAL);
-    if (work > timing.max_work_cycles) {
-        timing.max_work_cycles = work;
-    }
-    if (work > WORK_BUDGET_CYCLES || (TIM14->SR & TIM_SR_UIF)) {
-        timing_trip();
+    if (!check_work(start)) {
         return;
     }
     if (controlled_robot->faults != 0U) {
@@ -91,20 +109,37 @@ void TIM14_IRQHandler(void)
     for (unsigned i = 0; i < ROBOT_CHANNELS; ++i) {
         previous_pwm[i] = controlled_robot->pwm[i];
     }
+    if (!check_work(start)) {
+        return;
+    }
     timing.healthy = true;
     ++timing.healthy_ticks;
 }
 
 void control_timer_poll(void)
 {
-    const uint32_t elapsed = control_elapsed(last_irq, SysTick->VAL);
-    if (elapsed > PERIOD_CYCLES * 12U / 10U &&
-        (!(controlled_robot->faults & ROBOT_FAULT_TIMING) || timing.healthy)) {
-        timing_trip();
+    const uint32_t limit = PERIOD_CYCLES * 12U / 10U;
+    const uint32_t origin = last_irq;
+    if (control_elapsed(origin, SysTick->VAL) <= limit) {
+        return;
     }
+
+    /* The ISR may have updated last_irq since the fast-path check. */
+    const uint32_t key = board_lock();
+    const uint32_t elapsed = control_elapsed(last_irq, SysTick->VAL);
+    if (elapsed > limit &&
+        (!(controlled_robot->faults & ROBOT_FAULT_TIMING) || timing.healthy)) {
+        timing_trip(CONTROL_FAULT_MISSING, elapsed);
+    }
+    board_unlock(key);
 }
 
 ControlTiming control_timer_status(void)
 {
     return timing;
+}
+
+ControlTimingFaults control_timer_faults(void)
+{
+    return fault_detail;
 }

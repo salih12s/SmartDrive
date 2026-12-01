@@ -136,6 +136,7 @@ static bool test_uart_and_timer_math(void)
     CHECK(line(&parser, "DISABLE\n").kind == COMMAND_DISABLE);
     CHECK(line(&parser, "RESET\n").kind == COMMAND_RESET);
     CHECK(line(&parser, "STATUS\n").kind == COMMAND_STATUS);
+    CHECK(line(&parser, "TIMING\n").kind == COMMAND_TIMING);
     const Command rpm = line(&parser, "RPM +80 -80\n");
     CHECK(rpm.kind == COMMAND_RPM && rpm.left_rpm == 80 && rpm.right_rpm == -80);
     CHECK(line(&parser, "RPM 81 0\n").kind == COMMAND_INVALID);

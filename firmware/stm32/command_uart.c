@@ -30,6 +30,7 @@ static Command parse_line(const char *line)
     if (strcmp(line, "DISABLE") == 0) { return (Command){.kind = COMMAND_DISABLE}; }
     if (strcmp(line, "RESET") == 0) { return (Command){.kind = COMMAND_RESET}; }
     if (strcmp(line, "STATUS") == 0) { return (Command){.kind = COMMAND_STATUS}; }
+    if (strcmp(line, "TIMING") == 0) { return (Command){.kind = COMMAND_TIMING}; }
     Command cmd = {.kind = COMMAND_INVALID};
     if (strncmp(line, "RPM ", 4) == 0) {
         const char *cursor = line + 4;

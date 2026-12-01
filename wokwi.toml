@@ -3,3 +3,4 @@ version = 1
 firmware = "build/stm32/wokwi/smartdrive.elf"
 elf = "build/stm32/wokwi/smartdrive.elf"
 vcdFile = "build/stm32/wokwi/smartdrive.vcd"
+rfc2217ServerPort = 4000

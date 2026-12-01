@@ -36,16 +36,17 @@ static void watchdog_start(void)
 #endif
 }
 
-static void watchdog_service(ControlTiming timing)
+static void watchdog_service(void)
 {
 #if !SMARTDRIVE_SYNTHETIC_ENCODER
     static uint32_t last_healthy_tick;
+    const uint32_t key = board_lock();
+    const ControlTiming timing = control_timer_status();
+    board_unlock(key);
     if (timing.healthy && timing.healthy_ticks != last_healthy_tick) {
         last_healthy_tick = timing.healthy_ticks;
         IWDG->KR = 0xaaaaU;
     }
-#else
-    (void)timing;
 #endif
 }
 
@@ -112,10 +113,31 @@ static void status_reply(void)
     append("\r\n");
 }
 
+static void timing_reply(void)
+{
+    const uint32_t key = board_lock();
+    const ControlTimingFaults faults = control_timer_faults();
+    board_unlock(key);
+
+    append("TIMING");
+    append_field(" period=", faults.period_faults);
+    append_field(" budget=", faults.budget_faults);
+    append_field(" pending=", faults.pending_faults);
+    append_field(" missing=", faults.missing_faults);
+    append_field(" lastTick=", faults.last_tick);
+    append_field(" lastCycles=", faults.last_cycles);
+    append_field(" lastFlags=", faults.last_flags);
+    append("\r\n");
+}
+
 static void handle_command(Command command)
 {
     if (command.kind == COMMAND_STATUS) {
         status_reply();
+        return;
+    }
+    if (command.kind == COMMAND_TIMING) {
+        timing_reply();
         return;
     }
     if (command.kind == COMMAND_INVALID) {
@@ -217,11 +239,8 @@ int main(void)
 #endif
 
     for (;;) {
-        const uint32_t key = board_lock();
         control_timer_poll();
-        const ControlTiming timing = control_timer_status();
-        board_unlock(key);
-        watchdog_service(timing);
+        watchdog_service();
         service_uart();
     }
 }
