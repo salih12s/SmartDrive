@@ -1,0 +1,213 @@
+{
+  "method": "STEP group volumes and bounding-box inertia; approximate",
+  "total_mass_kg": 28.920456687720172,
+  "center_of_mass_cad_m": [
+    -0.025094317548224276,
+    -0.0010710078241402555,
+    0.14160935714560877
+  ],
+  "center_of_mass_base_link_m": [
+    -0.025094317548224276,
+    -0.0010710078241402555,
+    0.061609357145608765
+  ],
+  "principal_inertia_kg_m2": [
+    0.7512375784576298,
+    0.8810339881859716,
+    1.1931511917361395
+  ],
+  "components": [
+    {
+      "name": "Sasi",
+      "measured_volume_l": 2.942897512213194,
+      "mass_kg": 7.945823282975623,
+      "center_m": [
+        0.0,
+        0.0,
+        0.0585
+      ],
+      "bounds_m": [
+        0.6,
+        0.5,
+        0.117
+      ],
+      "assumption": "Aluminium 2700 kg/m3; mixed fasteners approximated"
+    },
+    {
+      "name": "Tahrik_L",
+      "measured_volume_l": 1.4192478677945821,
+      "mass_kg": 3.0,
+      "center_m": [
+        0.0115,
+        0.15275,
+        0.095
+      ],
+      "bounds_m": [
+        0.199,
+        0.2495,
+        0.19
+      ],
+      "assumption": "Motor + gearbox + wheel assumed 3.0 kg"
+    },
+    {
+      "name": "Tahrik_R",
+      "measured_volume_l": 1.4192478677945577,
+      "mass_kg": 3.0,
+      "center_m": [
+        0.0115,
+        -0.15275,
+        0.095
+      ],
+      "bounds_m": [
+        0.199,
+        0.2495,
+        0.19
+      ],
+      "assumption": "Motor + gearbox + wheel assumed 3.0 kg"
+    },
+    {
+      "name": "Batarya",
+      "measured_volume_l": 5.7484118148870085,
+      "mass_kg": 5.5,
+      "center_m": [
+        -0.1475,
+        0.0,
+        0.199
+      ],
+      "bounds_m": [
+        0.165,
+        0.25,
+        0.22000000000000003
+      ],
+      "assumption": "Battery pack assumed 5.5 kg; CAD case is envelope"
+    },
+    {
+      "name": "Karkas",
+      "measured_volume_l": 0.6905496430222009,
+      "mass_kg": 1.8644840361599426,
+      "center_m": [
+        0.0,
+        0.0,
+        0.224
+      ],
+      "bounds_m": [
+        0.596,
+        0.496,
+        0.242
+      ],
+      "assumption": "Aluminium 2700 kg/m3"
+    },
+    {
+      "name": "Kaporta",
+      "measured_volume_l": 2.1444855049591913,
+      "mass_kg": 2.2517097802071513,
+      "center_m": [
+        0.0,
+        0.0,
+        0.227
+      ],
+      "bounds_m": [
+        0.6,
+        0.5,
+        0.244
+      ],
+      "assumption": "ABS 1050 kg/m3"
+    },
+    {
+      "name": "Tampon",
+      "measured_volume_l": 0.6948839156485018,
+      "mass_kg": 0.764372307213352,
+      "center_m": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "bounds_m": [
+        0.652,
+        0.45,
+        0.03
+      ],
+      "assumption": "Rubber 1100 kg/m3"
+    },
+    {
+      "name": "Guc",
+      "measured_volume_l": 3.556820202105695,
+      "mass_kg": 3.0,
+      "center_m": [
+        -0.0235,
+        -0.00625,
+        0.1985
+      ],
+      "bounds_m": [
+        0.595,
+        0.4295,
+        0.191
+      ],
+      "assumption": "Power devices assumed 3.0 kg; CAD volumes are envelopes"
+    },
+    {
+      "name": "Algilama",
+      "measured_volume_l": 0.20323019333537448,
+      "mass_kg": 0.4,
+      "center_m": [
+        0.19625,
+        0.0,
+        0.261
+      ],
+      "bounds_m": [
+        0.2425,
+        0.091,
+        0.316
+      ],
+      "assumption": "Sensors assumed 0.4 kg"
+    },
+    {
+      "name": "GucRafi",
+      "measured_volume_l": 0.3772850429091877,
+      "mass_kg": 1.0186696158548068,
+      "center_m": [
+        0.003,
+        -0.012,
+        0.1865
+      ],
+      "bounds_m": [
+        0.558,
+        0.462,
+        0.167
+      ],
+      "assumption": "Aluminium 2700 kg/m3"
+    },
+    {
+      "name": "Kablolama",
+      "measured_volume_l": 0.1252840466494968,
+      "mass_kg": 0.17539766530929551,
+      "center_m": [
+        0.031099999999999996,
+        0.0,
+        0.23905
+      ],
+      "bounds_m": [
+        0.5622,
+        0.496,
+        0.2441
+      ],
+      "assumption": "Cable insulation and copper effective 1400 kg/m3"
+    }
+  ],
+  "caveats": [
+    "Vendor masses and actual materials absent from STEP",
+    "Assembly group bounds overestimate moments of inertia",
+    "Wheel and caster masses must be allocated to separate URDF links; group estimate includes them"
+  ],
+  "fixed_body_mass_kg": 25.720456687720173,
+  "fixed_body_com_base_link_m": [
+    -0.02898156641663385,
+    -0.0012042568204104146,
+    0.0704719502804647
+  ],
+  "fixed_body_inertia_diagonal_kg_m2": [
+    0.5716884902313658,
+    0.8124138989315638,
+    0.9795928495383358
+  ]
+}

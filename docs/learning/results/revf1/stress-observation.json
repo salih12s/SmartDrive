@@ -1,0 +1,12 @@
+{
+  "scenario": "RevF1 navigation with concurrent Gazebo GUI and RViz, before visual material split and startup delay",
+  "result": "FAIL",
+  "failed_check": "replanned_goal",
+  "nav2_status": 6,
+  "nav2_error_code": 208,
+  "sim_duration_s": 7.134,
+  "obstacle_detected": true,
+  "detour_path_clearance_m": 1.0735,
+  "observation": "Planner later reported no path from the robot's current pose. The GUI was open and 26 orphan visual-test processes were consuming CPU; causality was not isolated.",
+  "follow_up": "Old processes were stopped. Two subsequent headless navigation runs completed every check, including replanned_goal. This failed run remains a robustness observation, not a pass."
+}

@@ -1,16 +1,18 @@
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
 
-def generate_launch_description():
+def display_nodes(context):
     description_share = get_package_share_directory('smartdrive_description')
-    xacro_file = [description_share, 'urdf', 'smartdrive.urdf.xacro']
-    rviz_file = [description_share, 'rviz', 'smartdrive.rviz']
+    revf1 = LaunchConfiguration('robot_variant').perform(context) == 'revf1'
+    xacro_file = [description_share, 'urdf',
+                  'smartdrive_revf1.urdf.xacro' if revf1 else 'smartdrive.urdf.xacro']
+    rviz_file = [description_share, 'rviz', 'revf1.rviz' if revf1 else 'smartdrive.rviz']
 
     robot_description = ParameterValue(
         Command([
@@ -23,17 +25,7 @@ def generate_launch_description():
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     start_robot_state_publisher = LaunchConfiguration('start_robot_state_publisher')
-    return LaunchDescription([
-        DeclareLaunchArgument(
-            'use_sim_time',
-            default_value='false',
-            description='Use Gazebo simulation time when the simulator is running.',
-        ),
-        DeclareLaunchArgument(
-            'start_robot_state_publisher',
-            default_value='true',
-            description='Start a robot_state_publisher when one is not already running.',
-        ),
+    return [
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
@@ -61,4 +53,22 @@ def generate_launch_description():
             arguments=['-d', PathJoinSubstitution(rviz_file)],
             parameters=[{'use_sim_time': use_sim_time}],
         ),
+    ]
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        DeclareLaunchArgument('robot_variant', default_value='legacy',
+                              choices=['legacy', 'revf1']),
+        DeclareLaunchArgument(
+            'use_sim_time',
+            default_value='false',
+            description='Use Gazebo simulation time when the simulator is running.',
+        ),
+        DeclareLaunchArgument(
+            'start_robot_state_publisher',
+            default_value='true',
+            description='Start a robot_state_publisher when one is not already running.',
+        ),
+        OpaqueFunction(function=display_nodes),
     ])

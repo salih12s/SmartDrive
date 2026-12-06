@@ -36,7 +36,7 @@ run_mode() {
   local mode=$1
   shift
   setsid ros2 launch smartdrive_navigation factory.launch.py "mode:=$mode" \
-    evaluation:=true "$@" > "$output/$mode.gazebo.log" 2>&1 &
+    "robot_variant:=${SMARTDRIVE_ROBOT_VARIANT:-legacy}" evaluation:=true "$@" > "$output/$mode.gazebo.log" 2>&1 &
   pid=$!
   if python3 "$runner/validate.py" "$mode" "$output" 2>&1 | tee "$output/$mode.validation.log"; then
     cleanup

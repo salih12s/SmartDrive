@@ -1,0 +1,72 @@
+{
+  "body": {
+    "metal": {
+      "vertices": 58722,
+      "triangles": 118096
+    },
+    "dark": {
+      "vertices": 35534,
+      "triangles": 71524
+    },
+    "rubber": {
+      "vertices": 7392,
+      "triangles": 14900
+    },
+    "accent": {
+      "vertices": 1680,
+      "triangles": 3384
+    },
+    "sensor": {
+      "vertices": 636,
+      "triangles": 1264
+    }
+  },
+  "front_support_wheel": {
+    "rubber": {
+      "vertices": 504,
+      "triangles": 1008
+    },
+    "metal": {
+      "vertices": 1764,
+      "triangles": 3524
+    }
+  },
+  "left_wheel": {
+    "rubber": {
+      "vertices": 504,
+      "triangles": 1008
+    },
+    "metal": {
+      "vertices": 4456,
+      "triangles": 8924
+    },
+    "dark": {
+      "vertices": 932,
+      "triangles": 1860
+    }
+  },
+  "rear_support_wheel": {
+    "rubber": {
+      "vertices": 504,
+      "triangles": 1008
+    },
+    "metal": {
+      "vertices": 1764,
+      "triangles": 3524
+    }
+  },
+  "right_wheel": {
+    "rubber": {
+      "vertices": 504,
+      "triangles": 1008
+    },
+    "metal": {
+      "vertices": 4456,
+      "triangles": 8924
+    },
+    "dark": {
+      "vertices": 932,
+      "triangles": 1860
+    }
+  }
+}

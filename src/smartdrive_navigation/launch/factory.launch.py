@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -69,10 +69,12 @@ def factory(context, share):
         )
 
     mapping = option('mode') == 'mapping'
+    revf1 = option('robot_variant') == 'revf1'
     scan = option('scan_topic')
     actions = [
         include('smartdrive_simulation', 'simulation.launch.py', sensor_fusion='true',
                 headless=option('headless'), evaluation=option('evaluation'), rviz='false',
+                robot_variant=option('robot_variant'),
                 world_file=str(share / 'worlds' / 'smartdrive_factory.sdf')),
     ]
     if mapping:
@@ -89,7 +91,10 @@ def factory(context, share):
         map_path = Path(option('map')).expanduser()
         if not map_path.is_file():
             raise ValueError('Navigation requires map:=/absolute/path/to/factory.yaml.')
-        footprint = footprint_parameters(Path(option('footprint_file')).expanduser())
+        footprint_path = (Path(option('footprint_file')).expanduser()
+                          if option('footprint_file') else
+                          share / 'config' / ('revf1_footprint.yaml' if revf1 else 'footprint.yaml'))
+        footprint = footprint_parameters(footprint_path)
         initial = {axis: float(option(f'initial_{axis}')) for axis in ('x', 'y', 'yaw')}
         if not all(map(math.isfinite, initial.values())):
             raise ValueError('Initial pose values must be finite.')
@@ -124,7 +129,11 @@ def factory(context, share):
             ))
         actions += [
             manager('localization', ['map_server', 'amcl']),
-            manager('navigation', [name for _, name in NAV_NODES[2:]]),
+            # Let Gazebo, EKF and AMCL establish TF before costmaps and the
+            # collision monitor enter their lifecycle transitions.
+            TimerAction(period=8.0, actions=[
+                manager('navigation', [name for _, name in NAV_NODES[2:]]),
+            ]),
         ]
 
     if option('evaluation') == 'true':
@@ -137,7 +146,8 @@ def factory(context, share):
     if option('rviz') == 'true':
         actions.append(Node(
             package='rviz2', executable='rviz2', name='rviz2', output='screen',
-            arguments=['-d', str(share / 'rviz' / 'factory.rviz')],
+            arguments=['-d', str(share / 'rviz' /
+                                 ('revf1_factory.rviz' if revf1 else 'factory.rviz'))],
             parameters=[{'use_sim_time': True}],
         ))
     return actions
@@ -152,7 +162,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('mode', default_value='mapping', choices=['mapping', 'navigation']),
         DeclareLaunchArgument('map', default_value=str(share / 'maps' / 'factory.yaml')),
-        DeclareLaunchArgument('footprint_file', default_value=str(share / 'config' / 'footprint.yaml')),
+        DeclareLaunchArgument('footprint_file', default_value=''),
+        DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
         DeclareLaunchArgument('scan_topic', default_value='/scan'),
         DeclareLaunchArgument('initial_x', default_value='0.0'),
         DeclareLaunchArgument('initial_y', default_value='0.0'),

@@ -1,0 +1,7 @@
+drive:
+  ros__parameters:
+    # Limit combined motion to approximately 80 wheel rpm: (0.40 + 0.26*0.9)/0.08 = 7.925 rad/s.
+    linear.x.max_velocity: 0.40
+    linear.x.min_velocity: -0.40
+    angular.z.max_velocity: 0.90
+    angular.z.min_velocity: -0.90

@@ -1,0 +1,72 @@
+{
+  "source_commits": {
+    "milestone4": "801fc41",
+    "revf1": "working branch"
+  },
+  "overall_passed": {
+    "mapping": {
+      "milestone4": true,
+      "revf1": true
+    },
+    "navigation": {
+      "milestone4": true,
+      "revf1": true
+    }
+  },
+  "map_occupied_cells": {
+    "milestone4": 1194,
+    "revf1": 1628,
+    "delta_revf1_minus_m4": 434
+  },
+  "map_free_cells": {
+    "milestone4": 22461,
+    "revf1": 22338,
+    "delta_revf1_minus_m4": -123
+  },
+  "nominal_goal_error_m": {
+    "milestone4": 0.1854,
+    "revf1": 0.1763,
+    "delta_revf1_minus_m4": -0.0091
+  },
+  "nominal_goal_duration_s": {
+    "milestone4": 31.767,
+    "revf1": 22.863,
+    "delta_revf1_minus_m4": -8.904
+  },
+  "replanned_goal_error_m": {
+    "milestone4": 0.1694,
+    "revf1": 0.2073,
+    "delta_revf1_minus_m4": 0.0379
+  },
+  "replanned_goal_duration_s": {
+    "milestone4": 22.783,
+    "revf1": 20.319,
+    "delta_revf1_minus_m4": -2.464
+  },
+  "replan_clearance_m": {
+    "milestone4": 0.6385987018408581,
+    "revf1": 0.7036617358911292,
+    "delta_revf1_minus_m4": 0.0651
+  },
+  "scan_dropout_stop_s": {
+    "milestone4": 1.076,
+    "revf1": 1.004,
+    "delta_revf1_minus_m4": -0.072
+  },
+  "scan_dropout_recovery_duration_s": {
+    "milestone4": 13.908,
+    "revf1": 14.356,
+    "delta_revf1_minus_m4": 0.448
+  },
+  "command_max_linear_m_s": {
+    "milestone4": 0.4,
+    "revf1": 0.4,
+    "delta_revf1_minus_m4": 0.0
+  },
+  "command_max_angular_rad_s": {
+    "milestone4": 1.0,
+    "revf1": 0.9,
+    "delta_revf1_minus_m4": -0.1
+  },
+  "note": "Simulation samples, not statistical performance estimates. Run conditions and model differ."
+}

@@ -1,0 +1,27 @@
+{
+  "body": {
+    "objects": 75,
+    "vertices": 103964,
+    "triangles": 209168
+  },
+  "left_wheel": {
+    "objects": 9,
+    "vertices": 5892,
+    "triangles": 11792
+  },
+  "right_wheel": {
+    "objects": 9,
+    "vertices": 5892,
+    "triangles": 11792
+  },
+  "front_support_wheel": {
+    "objects": 5,
+    "vertices": 2268,
+    "triangles": 4532
+  },
+  "rear_support_wheel": {
+    "objects": 5,
+    "vertices": 2268,
+    "triangles": 4532
+  }
+}

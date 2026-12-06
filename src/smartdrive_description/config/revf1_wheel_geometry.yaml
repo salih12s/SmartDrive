@@ -1,0 +1,4 @@
+drive:
+  ros__parameters:
+    wheel_radius: 0.080
+    wheel_separation: 0.520

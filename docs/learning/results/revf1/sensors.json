@@ -1,0 +1,18 @@
+{
+  "scan_frame": "laser_link",
+  "scan_fov_deg": 270.00000068324533,
+  "scan_samples": 1081,
+  "scan_range_m": [
+    0.05999999865889549,
+    10.0
+  ],
+  "camera_frame": "camera_optical_frame",
+  "camera_resolution": [
+    640,
+    400
+  ],
+  "camera_hfov_deg": 69.00000165654632,
+  "camera_info_frame": "camera_optical_frame",
+  "imu_frame": "imu_link",
+  "passed": true
+}
