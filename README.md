@@ -168,3 +168,26 @@ done
 ```
 
 Each run writes raw, filtered and reference CSV data, a PASS/FAIL report and a comparison plot under `build/sensor-fusion/`. The learning guide describes the data flow, covariance choices, metrics and hardware validation still open. [Sensor fusion guide and RViz capture (Turkish)](docs/learning/milestone-03b-sensor-fusion.md) · [Measured results](PROGRESS.md#milestone-3b--lidar-imu-ve-sensör-füzyonu)
+
+## Milestone 4 · SLAM, localization and autonomous navigation
+
+The `smartdrive_navigation` package starts a Gazebo factory with SLAM Toolbox
+for mapping, or AMCL and Nav2 for navigation with a saved map. Both modes reuse
+the simulated LiDAR, IMU, and EKF from 3B. Install the additional Jazzy packages
+after completing the ROS and sensor-fusion setup above.
+
+```bash
+sudo apt install ros-jazzy-slam-toolbox ros-jazzy-navigation2 ros-jazzy-nav2-bringup
+colcon build --symlink-install --base-paths src
+source install/setup.bash
+ros2 launch smartdrive_navigation factory.launch.py mode:=mapping rviz:=true
+```
+
+Follow the [Turkish navigation guide](docs/learning/milestone-04-navigation.md)
+to drive the mapping route, save the map, set an initial pose and select an RViz
+goal. The guide also documents the RevF1 footprint override and the tests.
+
+```bash
+python3 -m unittest discover -s tests/navigation -v
+bash tools/navigation/run_headless.sh build/navigation/validation
+```

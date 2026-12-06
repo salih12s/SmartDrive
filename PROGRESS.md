@@ -250,3 +250,13 @@ Konum RMSE’si karede ham/EKF **0,1460 / 0,0101 m**, dairede **0,1044 / 0,0163 
 Simülasyon uygulaması ve ölçümleri tamamlandı. Fiziksel LiDAR montaj ve menzili, IMU sıcaklık/bias kalibrasyonu, cihaz damgaları, gerçek encoder ve temas davranışı açık. 3A’nın fiziksel güvenlik ve kabul görevleri açık kalır.
 
 [Eğitim, mimari, TF ve metrik tablosu](docs/learning/milestone-03b-sensor-fusion.md) · [RViz2 kaydı](docs/learning/figures/sensor-fusion/rviz.png) · [Karşılaştırma grafikleri ve CSV arşivi](docs/learning/milestone-03b-sensor-fusion.md#gazeboda-ölçülen-sonuçlar)
+
+## Milestone 4 · SLAM, AMCL ve otonom navigasyon
+
+3B, `29ce92b` commit’inde korundu. Milestone 4, `feature/autonomous-navigation` dalında geliştirildi. `smartdrive_navigation` paketi fabrika dünyasını, SLAM Toolbox, AMCL, Nav2 ve RViz yapılandırmalarını ve simülasyondan kaydedilen 5 cm çözünürlüklü fabrika haritasını içerir. Sürüş denetleyicisinin hız sınırları ile mekanik ve firmware kaynakları korunur.
+
+Yerel Gazebo haritalama koşusunda 1.194 dolu ve 22.461 boş hücre gözlendi. SLAM Toolbox `map → odom` yayınladı. EKF odometrisiyle 5.486/5.486 `odom → base_link` damga ve pozu eşleşti. RViz **Nav2 Goal** ile `(-1,59, -0,79)` m hedefi verildi ve Nav2 görevi başarılı bitirdi. [Haritalama JSON raporu](docs/learning/results/navigation/mapping.json) · [RViz hedef sonucu](docs/learning/results/navigation/rviz-goal.png)
+
+Dört ROS paketi derlendi. ROS lint kontrolleri, 6 navigasyon yapılandırma testi, 9 sensör füzyonu ve 15 mekatronik Python testi ile 16 firmware host testi geçti. Fiziksel sistem ve RevF1 ölçülmüş footprint kabulü açıktır. [Kurulum, çalıştırma ve eğitim](docs/learning/milestone-04-navigation.md)
+
+Kaydedilmiş haritayla gerçek Gazebo navigasyonunda **15/15** kontrol geçti. Palet eklenince rota merkezi 0,639 m açıklıkla dolaştı ve hedefe ulaştı. Hareket sırasında iptal sonrası duruş 0,759 s, LiDAR kaybı sonrası duruş 1,076 s sürdü. LiDAR geri döndüğünde görev tamamlandı. Ulaşılamayan raf hedefi `NO_VALID_PATH` ile sonlandı. Görevlerde temas görülmedi, ayrı pozitif kontrolde temaslar kaydedildi. [Navigasyon JSON raporu](docs/learning/results/navigation/navigation.json)

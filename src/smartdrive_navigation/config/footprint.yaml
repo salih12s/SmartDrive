@@ -1,0 +1,4 @@
+# Metres in base_link. Envelope of the existing bumpers and wheels.
+# For RevF1 supply its measured outline in the same point order.
+footprint: [[0.32, 0.24], [0.32, -0.24], [-0.32, -0.24], [-0.32, 0.24]]
+footprint_padding: 0.02

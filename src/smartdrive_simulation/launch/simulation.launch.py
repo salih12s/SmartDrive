@@ -36,7 +36,7 @@ def simulation_nodes(context):
     control_share = get_package_share_directory('smartdrive_control')
 
     world = 'smartdrive_sensor_test.sdf' if fusion else 'smartdrive_test.sdf'
-    world_file = os.path.join(simulation_share, 'worlds', world)
+    world_file = option('world_file') or os.path.join(simulation_share, 'worlds', world)
     config = os.path.join(simulation_share, 'config')
     world_name = 'smartdrive_world'
     xacro_file = os.path.join(control_share, 'urdf', 'smartdrive_control.urdf.xacro')
@@ -188,6 +188,8 @@ def generate_launch_description():
             'spawn_z', default_value='0.178',
             description='Initial base_link height above the floor in meters.',
         ),
+        DeclareLaunchArgument('world_file', default_value='',
+                              description='Optional absolute SDF path with world smartdrive_world.'),
         boolean('headless', 'false', 'Run Gazebo without the graphical client.'),
         boolean('sensor_fusion', 'false', 'Enable the SmartDrive sensor world and EKF.'),
         boolean('headless_rendering', 'true', 'Use offscreen EGL for the Gazebo sensor server.'),
