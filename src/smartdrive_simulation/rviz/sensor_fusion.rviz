@@ -1,0 +1,101 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Yer Düzlemi
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/RobotModel
+      Name: SmartDrive
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Style: Flat Squares
+      Size (m): 0.035
+      Color Transformer: FlatColor
+      Color: 72; 229; 174
+      Queue Size: 10
+    - Class: rviz_imu_plugin/Imu
+      Name: IMU
+      Enabled: true
+      Topic:
+        Value: /imu/data
+        Reliability Policy: Best Effort
+      Axes:
+        Show Axes: true
+        Scale: 0.55
+      Box:
+        Show Box: false
+      Acceleration:
+        Show Acceleration: false
+    - Class: rviz_default_plugins/Odometry
+      Name: Ham tekerlek odometrisi
+      Enabled: true
+      Topic:
+        Value: /odometry/wheel
+      Keep: 150
+      Position Tolerance: 0.035
+      Angle Tolerance: 0.10
+      Shape:
+        Color: 255; 167; 91
+        Alpha: 0.8
+        Shaft Length: 0.12
+        Head Length: 0.06
+      Covariance:
+        Value: false
+    - Class: rviz_default_plugins/Odometry
+      Name: EKF odometrisi
+      Enabled: true
+      Topic:
+        Value: /odometry/filtered
+      Keep: 150
+      Position Tolerance: 0.035
+      Angle Tolerance: 0.10
+      Shape:
+        Color: 92; 177; 255
+        Alpha: 0.85
+        Shaft Length: 0.12
+        Head Length: 0.06
+      Covariance:
+        Value: false
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+  Enabled: true
+  Global Options:
+    Background Color: 32; 38; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 5.6
+      Focal Point:
+        X: 0.7
+        Y: 0.45
+        Z: 0.0
+      Pitch: 0.83
+      Yaw: 0.64
+      Target Frame: odom
+Window Geometry:
+  Width: 1360
+  Height: 880

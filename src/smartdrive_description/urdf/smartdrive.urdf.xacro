@@ -1,5 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive">
+  <xacro:arg name="sensors" default="false"/>
+  <xacro:arg name="gyro_stddev" default="0.01"/>
+  <xacro:arg name="gyro_bias" default="0.0"/>
+  <xacro:arg name="left_wheel_slip" default="0.0"/>
   <!-- Coordinates follow REP 103: +X forward, +Y left, +Z up. -->
   <xacro:property name="body_length" value="0.60"/>
   <xacro:property name="body_width" value="0.40"/>
@@ -7,6 +11,7 @@
   <xacro:property name="wheel_radius" value="${geometry_params.wheel_radius}"/>
   <xacro:property name="wheel_width" value="0.035"/>
   <xacro:property name="wheel_track" value="${geometry_params.wheel_separation}"/>
+  <xacro:property name="left_slip" value="$(arg left_wheel_slip)"/>
   <xacro:property name="wheel_x" value="0.010"/>
   <xacro:property name="wheel_z" value="-0.095"/>
   <xacro:property name="support_radius" value="0.033"/>
@@ -19,6 +24,7 @@
   <xacro:include filename="components/wheel.xacro"/>
   <xacro:include filename="components/support_ball.xacro"/>
   <xacro:include filename="components/sensor_mounts.xacro"/>
+  <xacro:include filename="components/sensors.xacro"/>
 
   <xacro:smartdrive_chassis/>
 
@@ -29,8 +35,23 @@
     <origin xyz="0 0 ${-base_link_spawn_z}" rpy="0 0 0"/>
   </joint>
 
-  <xacro:drive_wheel name="left" y="${wheel_track / 2}"/>
+  <xacro:drive_wheel name="left" y="${wheel_track / 2}" slip="${left_slip}"/>
   <xacro:drive_wheel name="right" y="${-wheel_track / 2}"/>
   <xacro:support_ball/>
   <xacro:smartdrive_sensor_mounts/>
+  <xacro:if value="$(arg sensors)">
+    <xacro:smartdrive_sensors gyro_stddev="$(arg gyro_stddev)" gyro_bias="$(arg gyro_bias)"/>
+  </xacro:if>
+  <xacro:if value="${left_slip > 0}">
+    <gazebo>
+      <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+        <wheel link_name="left_wheel_link">
+          <slip_compliance_lateral>0</slip_compliance_lateral>
+          <slip_compliance_longitudinal>${left_slip}</slip_compliance_longitudinal>
+          <wheel_normal_force>108</wheel_normal_force>
+          <wheel_radius>${wheel_radius}</wheel_radius>
+        </wheel>
+      </plugin>
+    </gazebo>
+  </xacro:if>
 </robot>

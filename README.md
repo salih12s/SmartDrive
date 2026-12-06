@@ -137,10 +137,34 @@ The motion view uses `odom` as the fixed frame and takes joint transforms from t
 | `/tf`, `/tf_static` | Odometry and robot transforms |
 | `/clock` | Simulation time bridged from the Gazebo world |
 
-The drive controller publishes `odom → base_link`. The robot state publisher provides the remaining robot transforms. The drive configuration limits longitudinal speed to ±0.5 m/s and yaw rate to ±1.0 rad/s. It applies acceleration and braking settings in both directions. The Xacro model and controller share the same 0.080 m wheel radius and 0.420 m track width.
+In this default simulation, the drive controller publishes `odom → base_link`. The robot state publisher provides the remaining robot transforms. The drive configuration limits longitudinal speed to ±0.5 m/s and yaw rate to ±1.0 rad/s. It applies acceleration and braking settings in both directions. The Xacro model and controller share the same 0.080 m wheel radius and 0.420 m track width.
 
 - [smartdrive_description](src/smartdrive_description) contains the robot model, shared wheel geometry, and RViz views.
 - [smartdrive_control](src/smartdrive_control) configures the Gazebo wheel interfaces and the controllers.
 - [smartdrive_simulation](src/smartdrive_simulation) brings up the world and the control stack.
 - [Milestone 2 learning guide (Turkish)](docs/learning/milestone-02-motion-control.md) explains the motion pipeline and includes three exercises.
 - [Progress and measurements (Turkish)](PROGRESS.md) records validation results and known limitations.
+
+## Milestone 3B · LiDAR, IMU and sensor fusion
+
+The sensor launch adds a 10 Hz planar LiDAR on `/scan` (`laser_link`) and a 50 Hz IMU on `/imu/data` (`imu_link`). Wheel odometry stays available on `/odometry/wheel`. The 50 Hz EKF publishes `/odometry/filtered` and `odom → base_link`. Gazebo reference odometry is enabled explicitly for evaluation.
+
+```bash
+sudo apt install ros-jazzy-robot-localization ros-jazzy-rviz-imu-plugin python3-matplotlib
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch smartdrive_simulation sensor_fusion.launch.py headless:=true rviz:=true
+```
+
+Use `LIBGL_ALWAYS_SOFTWARE=1` for Mesa software rendering where available. Start the validation runs in a fresh session with the sourced workspace and no other test process on the selected ROS domain.
+
+```bash
+python3 -m unittest discover -s tests/sensor_fusion -v
+for profile in nominal noise_bias faults slip; do
+  bash tools/sensor_fusion/run_headless.sh "$profile" "build/sensor-fusion/$profile"
+  python3 tools/sensor_fusion/plot_comparison.py "build/sensor-fusion/$profile"
+done
+```
+
+Each run writes raw, filtered and reference CSV data, a PASS/FAIL report and a comparison plot under `build/sensor-fusion/`. The learning guide describes the data flow, covariance choices, metrics and hardware validation still open. [Sensor fusion guide and RViz capture (Turkish)](docs/learning/milestone-03b-sensor-fusion.md) · [Measured results](PROGRESS.md#milestone-3b--lidar-imu-ve-sensör-füzyonu)

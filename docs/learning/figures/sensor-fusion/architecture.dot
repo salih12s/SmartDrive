@@ -1,0 +1,35 @@
+digraph sensor_fusion {
+    graph [rankdir=TB, bgcolor="white", pad=.22, nodesep=.28, ranksep=.48,
+           fontname="DejaVu Sans", labelloc=t, label="SmartDrive · Sensör ve odometri akışı"];
+    node [shape=box, style="rounded,filled", color="#5d6b7e", fillcolor="#f0f4fa",
+          fontname="DejaVu Sans", fontsize=10, margin=".16,.11"];
+    edge [color="#657487", fontname="DejaVu Sans", fontsize=8, arrowsize=.65];
+    lidar [label="Harmonic GPU LiDAR\n720 ışın · 10 Hz"];
+    imu [label="Harmonic IMU\ngyro / ivme / quaternion · 50 Hz"];
+    drive [label="ros2_control\niki tekerlek konumu"];
+    gt [label="Gazebo model pozu\nOdometryPublisher · 50 Hz", fillcolor="#f8eedc"];
+    scan [label="/scan\nlaser_link · best effort", fillcolor="#dff2ed"];
+    imudata [label="/imu/data\nimu_link · best effort", fillcolor="#dff2ed"];
+    wheel [label="/odometry/wheel\nham odometri · 50 Hz"];
+    reference [label="/ground_truth/odometry\nyalnızca değerlendirme", fillcolor="#f8eedc"];
+    ekf [label="robot_localization EKF\n2B dead reckoning · 50 Hz", fillcolor="#dce9fa"];
+    fused [label="/odometry/filtered\nodom → base_link TF", fillcolor="#dce9fa"];
+    rviz [label="RViz2\nsensörler, model ve iki odometri"];
+    evaluation [label="CSV + hizalama + hata metrikleri", fillcolor="#f8eedc"];
+    { rank=same; lidar; imu; drive; gt; }
+    { rank=same; scan; imudata; wheel; reference; }
+    lidar -> scan [label="GZ → ROS"];
+    imu -> imudata [label="GZ → ROS"];
+    drive -> wheel;
+    gt -> reference [label="evaluation:=true", style=dashed];
+    imudata -> ekf [label="gyro z"];
+    wheel -> ekf [label="vₓ, vᵧ=0, ωz"];
+    ekf -> fused;
+    scan -> rviz;
+    imudata -> rviz [constraint=false];
+    wheel -> rviz [constraint=false];
+    fused -> rviz;
+    reference -> evaluation [style=dashed];
+    wheel -> evaluation [style=dashed, constraint=false];
+    fused -> evaluation [style=dashed, constraint=false];
+}

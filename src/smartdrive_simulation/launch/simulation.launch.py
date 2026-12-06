@@ -1,9 +1,10 @@
+import math
 import os
 from shlex import quote
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, RegisterEventHandler, Shutdown
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction, RegisterEventHandler, Shutdown
 from launch.conditions import UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration
@@ -11,11 +12,32 @@ from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
 
-def generate_launch_description():
+def simulation_nodes(context):
+    def option(name):
+        return LaunchConfiguration(name).perform(context)
+
+    fusion = option('sensor_fusion') == 'true'
+    evaluation = option('evaluation') == 'true'
+    validation_inputs = option('validation_inputs') == 'true'
+    if (evaluation and not fusion) or (validation_inputs and not evaluation):
+        raise ValueError('Evaluation requires sensor fusion, and validation inputs require evaluation.')
+
+    xacro_options = []
+    if fusion:
+        xacro_options.extend(['sensors:=true', f'evaluation:={str(evaluation).lower()}'])
+        for name in ('gyro_stddev', 'gyro_bias', 'left_wheel_slip'):
+            number = float(option(name))
+            if (not math.isfinite(number) or (name == 'gyro_stddev' and number <= 0)
+                    or (name == 'left_wheel_slip' and number < 0)):
+                raise ValueError(f'Invalid {name}: {number}')
+            xacro_options.append(f'{name}:={number}')
+
     simulation_share = get_package_share_directory('smartdrive_simulation')
     control_share = get_package_share_directory('smartdrive_control')
 
-    world_file = os.path.join(simulation_share, 'worlds', 'smartdrive_test.sdf')
+    world = 'smartdrive_sensor_test.sdf' if fusion else 'smartdrive_test.sdf'
+    world_file = os.path.join(simulation_share, 'worlds', world)
+    config = os.path.join(simulation_share, 'config')
     world_name = 'smartdrive_world'
     xacro_file = os.path.join(control_share, 'urdf', 'smartdrive_control.urdf.xacro')
 
@@ -24,13 +46,17 @@ def generate_launch_description():
             FindExecutable(name='xacro'),
             ' ',
             quote(xacro_file),
+            ' ' + ' '.join(xacro_options),
         ]),
         value_type=str,
     )
 
     # Run both processes directly so launch can stop them before a restart.
+    server_command = [FindExecutable(name='gz'), 'sim', '-r', '-s', world_file, '--force-version', '8']
+    if fusion and option('headless_rendering') == 'true':
+        server_command += ['--headless-rendering']
     gazebo_server = ExecuteProcess(
-        cmd=[FindExecutable(name='gz'), 'sim', '-r', '-s', world_file, '--force-version', '8'],
+        cmd=server_command,
         name='gazebo_server',
         output='screen',
         on_exit=Shutdown(),
@@ -91,10 +117,16 @@ def generate_launch_description():
         get_package_share_directory('smartdrive_description'), 'config', 'wheel_geometry.yaml'
     )
     states = spawner('joint_state_broadcaster')
-    drive = spawner('drive', [
+    drive_parameters = [
         '--param-file', geometry_file,
         '--param-file', os.path.join(control_share, 'config', 'drive.yaml'),
-        '--controller-ros-args', '-r ~/cmd_vel:=/cmd_vel -r ~/odom:=/odom',
+    ]
+    wheel_topic = '/odom'
+    if fusion:
+        drive_parameters.extend(['--param-file', os.path.join(config, 'fusion_drive.yaml')])
+        wheel_topic = '/odometry/wheel'
+    drive = spawner('drive', [
+        *drive_parameters, '--controller-ros-args', f'-r ~/cmd_vel:=/cmd_vel -r ~/odom:={wheel_topic}',
     ])
 
     def after_success(process, next_actions):
@@ -106,16 +138,7 @@ def generate_launch_description():
             return next_actions
         return RegisterEventHandler(OnProcessExit(target_action=process, on_exit=on_exit))
 
-    return LaunchDescription([
-        DeclareLaunchArgument(
-            'spawn_z',
-            default_value='0.178',
-            description='Initial base_link height above the floor in meters.',
-        ),
-        DeclareLaunchArgument(
-            'headless', default_value='false', choices=['true', 'false'],
-            description='Run Gazebo without its graphical client.',
-        ),
+    actions = [
         after_success(spawn_robot, [states]),
         after_success(states, [drive]),
         after_success(drive, []),
@@ -124,4 +147,56 @@ def generate_launch_description():
         robot_state_publisher,
         clock_bridge,
         spawn_robot,
+    ]
+
+    def bridge(name, filename):
+        return Node(
+            package='ros_gz_bridge', executable='parameter_bridge', name=name,
+            parameters=[{'config_file': os.path.join(config, filename), 'use_sim_time': True}],
+            output='screen',
+        )
+
+    if fusion:
+        ekf_parameters = [os.path.join(config, 'ekf.yaml')]
+        if validation_inputs:
+            ekf_parameters.append({'odom0': '/validation/wheel', 'imu0': '/validation/imu'})
+        actions.extend([
+            bridge('sensor_bridge', 'sensor_bridge.yaml'),
+            Node(
+                package='robot_localization', executable='ekf_node', name='ekf_filter_node',
+                parameters=ekf_parameters, output='screen',
+            ),
+        ])
+        if evaluation:
+            actions.append(bridge('evaluation_bridge', 'reference_bridge.yaml'))
+        if option('rviz') == 'true':
+            actions.append(Node(
+                package='rviz2', executable='rviz2', name='rviz2',
+                arguments=['-d', os.path.join(simulation_share, 'rviz', 'sensor_fusion.rviz')],
+                parameters=[{'use_sim_time': True}], output='screen',
+            ))
+    return actions
+
+
+def generate_launch_description():
+    def boolean(name, default, description):
+        return DeclareLaunchArgument(name, default_value=default, choices=['true', 'false'],
+                                     description=description)
+
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'spawn_z', default_value='0.178',
+            description='Initial base_link height above the floor in meters.',
+        ),
+        boolean('headless', 'false', 'Run Gazebo without the graphical client.'),
+        boolean('sensor_fusion', 'false', 'Enable the SmartDrive sensor world and EKF.'),
+        boolean('headless_rendering', 'true', 'Use offscreen EGL for the Gazebo sensor server.'),
+        boolean('rviz', 'false', 'Start the sensor-fusion RViz view.'),
+        boolean('evaluation', 'false', 'Bridge model-pose odometry for evaluation only.'),
+        boolean('validation_inputs', 'false', 'Route EKF inputs through the validation tool.'),
+        DeclareLaunchArgument('gyro_stddev', default_value='0.01', description='IMU noise in rad/s.'),
+        DeclareLaunchArgument('gyro_bias', default_value='0.0', description='Z gyro offset in rad/s.'),
+        DeclareLaunchArgument('left_wheel_slip', default_value='0.0',
+                              description='Longitudinal WheelSlip compliance on the left wheel.'),
+        OpaqueFunction(function=simulation_nodes),
     ])

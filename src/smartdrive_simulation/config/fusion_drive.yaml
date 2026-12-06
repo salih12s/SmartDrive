@@ -1,0 +1,6 @@
+drive:
+  ros__parameters:
+    enable_odom_tf: false
+    # x, y, z, roll, pitch, yaw / vx, vy, vz, vroll, vpitch, vyaw.
+    pose_covariance_diagonal: [0.02, 0.02, 1.0, 1.0, 1.0, 0.04]
+    twist_covariance_diagonal: [0.0025, 0.01, 1.0, 1.0, 1.0, 0.04]

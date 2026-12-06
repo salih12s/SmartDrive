@@ -8,7 +8,7 @@
     </visual>
   </xacro:macro>
 
-  <xacro:macro name="drive_wheel" params="name y">
+  <xacro:macro name="drive_wheel" params="name y slip:=0.0">
     <link name="${name}_wheel_link">
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -88,6 +88,10 @@
     <gazebo reference="${name}_wheel_link">
       <mu1>1.2</mu1>
       <mu2>1.2</mu2>
+      <xacro:if value="${slip > 0}">
+        <!-- Collision Z is parallel to the wheel axle after the cylinder's RPY rotation. -->
+        <fdir1>0 0 1</fdir1>
+      </xacro:if>
     </gazebo>
   </xacro:macro>
 </robot>

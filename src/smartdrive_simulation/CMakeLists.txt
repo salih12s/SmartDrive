@@ -3,7 +3,7 @@ project(smartdrive_simulation)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY launch worlds
+install(DIRECTORY launch worlds config rviz
   DESTINATION share/${PROJECT_NAME}
 )
 

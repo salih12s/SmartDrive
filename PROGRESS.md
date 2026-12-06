@@ -227,3 +227,26 @@ Gazebo tekrarında `/odom` **0,25701 m**, `/clock` penceresi **1,500 s** ve odom
 | 3A-04 · 24 V rejeneratif enerji | Doğrulanmadı. Konvertörün ters enerji davranışı, yerel dump/clamp boyutlandırması ve BMS açıkken 24 V ray gerilimi tekrarlı frenlemede ölçülecek. |
 
 Fiziksel üretim, NUCLEO elektriksel doğrulaması, acil duruş ölçümü ve güvenlik kabulü açıktır. Odometri tekrarının CSV ve log dosyaları `build/mechatronics/closure/` altında.
+
+## Milestone 3B · LiDAR, IMU ve sensör füzyonu
+
+Başlangıç, GitHub’daki `feature/mechatronics-design` dalının `f5ed5af` commit’i. Çalışma dalı `feature/sensor-fusion`. Ortam ROS 2 Jazzy, Gazebo Harmonic 8.15.0, `ros_gz_bridge` 1.0.25 ve `robot_localization` 3.8.4. Başsız Gazebo sensör sunucusu Ogre2/EGL ve Mesa yazılım çizimiyle çalıştı. RViz2 görüntüsü WSLg üzerinden kaydedildi.
+
+Sensör launch’ı `/scan`, `/imu/data`, `/odometry/wheel` ve `/odometry/filtered` yayınlarını açar. `odom → base_link` dönüşümünü EKF yayınlar. `laser_link` ve `imu_link` RSP’nin sabit dönüşümleridir. `/ground_truth/odometry` yalnız açıkça etkinleştirilen değerlendirme oturumunda köprülenir. EKF bu topic’e abone olmaz. Varsayılan hareket launch’ı `/odom` arayüzünü kullanır. Sensörler kapalı Xacro çıktısı 3A URDF ile kanonik XML düzeyinde eşleşti. STM32 ve C11 kaynakları korundu.
+
+| Doğrulama | Gerçek sonuç |
+| --- | --- |
+| Başsız nominal rota ve topic kontrolleri | **15/15 PASS**. İleri, geri, yerinde dönüş, kare ve daire. LiDAR ön/sol **3,1256 / 2,8997 m**, referans yüzeyler **3,125 / 2,900 m**. |
+| Gürültü ve gyro bias | **10/10 PASS**. Enjekte edilen +0,045 rad/s ortalama için ölçülen gyro-z ortalaması **+0,0486 rad/s**, σ **0,0309 rad/s**. EKF son yaw hatası **0,287 rad**. |
+| Encoder ölçek hatası, kesinti ve toparlanma | **12/12 PASS**. İki EKF girdisi **1,101 s** kesildi. Kesintinin merkez penceresinde **49** filtre çıktısı alındı. Son açısal hız geri kazanıldı ve poz hatası kaldı. |
+| Yük altında sol tekerlek kayması | **10/10 PASS**. 35 N ters yükle sol ve sağ tekerlek çevre hızı farkları **0,0848 / 0,0069 m/s**. Ön denemelerde yük olmadan sol tekerlek **0,025 m/s** kabul eşiğini aşmadı. |
+| Zaman, TF, QoS, covariance | Nominal `/scan` **10,00 Hz**, IMU **49,80 Hz**, tekerlek **49,99 Hz**, EKF **49,93 Hz**, referans **50,00 Hz**. **2.803** odom TF damga ve pozu EKF ile eşleşti. Damgalar monoton ilerledi. LiDAR ve IMU best effort / volatile. Ham odometri reliable / transient local. EKF ve saat reliable / volatile. |
+| Python ve C11 regresyonları | Sensör füzyonu **9/9**, 3A hesaplama **15/15**, host CTest **16/16** ve ASan/UBSan/LeakSanitizer **16/16**. |
+| ROS ve eski sürüş regresyonu | Üç paket derlendi, dört ayrı ROS lint kontrolü ve iki Xacro/URDF kontrolü geçti. Varsayılan oturumda `/odom` üzerinden 1,500 s komut penceresinde **0,2570 m** ilerleme doğrulandı. |
+| Varsayılan sensör oturumu | Beş beklenen akıştan gerçek mesaj alındı. Değerlendirme seçeneği kapalıyken ROS grafiğinde `/ground_truth/odometry` bulunmadı. |
+
+Konum RMSE’si karede ham/EKF **0,1460 / 0,0101 m**, dairede **0,1044 / 0,0163 m**. Düz ileri sürüşte EKF **0,0117 m**, ham tekerlek **0,00016 m**. Bias koşulunda EKF konum RMSE’si **0,0985 m** oldu. Kaymada güçlü gyro ölçümü yaw hatasını azalttı ve **0,2360 m** son konum hatası kaldı. Ölçek hatası ve giriş kesintisi deneyleri, yalnız tekerlek hızı ve gyro ile mutlak konum hatasının giderilemediğini gösterdi.
+
+Simülasyon uygulaması ve ölçümleri tamamlandı. Fiziksel LiDAR montaj ve menzili, IMU sıcaklık/bias kalibrasyonu, cihaz damgaları, gerçek encoder ve temas davranışı açık. 3A’nın fiziksel güvenlik ve kabul görevleri açık kalır.
+
+[Eğitim, mimari, TF ve metrik tablosu](docs/learning/milestone-03b-sensor-fusion.md) · [RViz2 kaydı](docs/learning/figures/sensor-fusion/rviz.png) · [Karşılaştırma grafikleri ve CSV arşivi](docs/learning/milestone-03b-sensor-fusion.md#gazeboda-ölçülen-sonuçlar)

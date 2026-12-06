@@ -1,0 +1,19 @@
+digraph frames {
+    graph [rankdir=TB, bgcolor="white", pad=.23, nodesep=.38, ranksep=.48,
+           fontname="DejaVu Sans", labelloc=t, label="SmartDrive 3B · TF ağacı"];
+    node [shape=box, style="rounded,filled", color="#607084", fillcolor="#edf2f8",
+          fontname="DejaVu Sans", fontsize=10, margin=".16,.10"];
+    edge [fontname="DejaVu Sans", fontsize=8, color="#657487", arrowsize=.65];
+    odom [fillcolor="#dce9fa"];
+    base_link [fillcolor="#dce9fa"];
+    laser_link [fillcolor="#dff2ed"];
+    imu_link [fillcolor="#dff2ed"];
+    wheels [label="left_wheel_link\nright_wheel_link"];
+    fixed [label="base_footprint · support_ball_link\ncamera_mount_link"];
+    odom -> base_link [label="/tf · EKF tek yetkili", color="#27669b"];
+    base_link -> wheels [label="/tf · RSP"];
+    base_link -> fixed [label="/tf_static · RSP", style=dashed];
+    base_link -> imu_link [label="/tf_static · RSP", style=dashed];
+    base_link -> lidar_mount_link [label="/tf_static · RSP", style=dashed];
+    lidar_mount_link -> laser_link [label="/tf_static · RSP", style=dashed];
+}
