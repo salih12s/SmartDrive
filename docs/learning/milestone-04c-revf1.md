@@ -89,6 +89,20 @@ SMARTDRIVE_ROBOT_VARIANT=revf1 bash tools/navigation/run_headless.sh build/navig
 bash tools/revf1/run_drive_check.sh build/navigation/validation-revf1-drive
 ```
 
+### WSLg üzerinde düşük Gazebo FPS'i
+
+Bu makinede varsayılan OpenGL çizicisi `llvmpipe` (CPU) olarak ölçüldü. RevF1 sahnesinde fizik gerçek zaman oranı çoğunlukla 1,0 civarında kaldı, fakat GUI çizimi CPU'yu yoğun kullandı. `GALLIUM_DRIVER=d3d12` ile NVIDIA GPU seçildi; varsayılan OGRE2 GUI bu sürücü yolunda çöktü. Aşağıdaki **OGRE1 GUI** seçeneği gerçek Gazebo koşusunda açıldı ve 30 saniyeden uzun süre çalıştı. GPU kullanımı görüldü; GUI FPS artışı sayısal olarak ölçülmedi.
+
+```bash
+source build/navigation/env.bash
+source build/navigation/ros-install/local_setup.bash
+GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA \
+  ros2 launch smartdrive_navigation factory.launch.py \
+  mode:=mapping robot_variant:=revf1 headless:=false rviz:=false gui_render_engine:=ogre
+```
+
+Önce Gazebo penceresini tek başına açın; RViz gerekirse sonradan ekleyin. OGRE1 yalnızca GUI çizicisini değiştirir; Gazebo sunucusu LiDAR ve kamera için OGRE2 kullanır. WSLg/GPU sürücüsü değişirse bu yolu yeniden doğrulayın. [WSLg'nin D3D12 hızlandırma açıklaması](https://github.com/microsoft/wslg#opengl-accelerated-rendering-in-wslg).
+
 ## 6. Isaac Sim aktarımı
 
 Kaynak STEP milimetredir; ROS URDF ve OBJ ağları **metredir**. Eksenler +X ileri, +Y sol, +Z yukarıdır. `base_link` orijini tahrik aksı yüksekliğindedir. OBJ yerel link koordinatları `src/smartdrive_description/meshes/revf1/` içindedir; renkler URDF malzeme etiketlerindedir. Çarpışmalar URDF ilkel geometrilerindedir; OBJ'yi otomatik collision kaynağı yapmayın. İki tahrik eklemi hız kontrollüdür; destek tekerleklerinin dönüş ve yuvarlanma eklemleri pasif bırakılır. Kütle/ataletler URDF'dedir; kamera, IMU ve LiDAR çerçeveleri de URDF'de tanımlıdır. Gazebo `<sensor>` etiketleri Isaac içinde kendiliğinden gerçek RTX LiDAR veya RGB sensör işlevi sağlamaz; bu sensörleri Isaac tarafında aynı çerçevelere ayrıca bağlayın.

@@ -75,6 +75,7 @@ def factory(context, share):
         include('smartdrive_simulation', 'simulation.launch.py', sensor_fusion='true',
                 headless=option('headless'), evaluation=option('evaluation'), rviz='false',
                 robot_variant=option('robot_variant'),
+                gui_render_engine=option('gui_render_engine'),
                 world_file=str(share / 'worlds' / 'smartdrive_factory.sdf')),
     ]
     if mapping:
@@ -164,6 +165,7 @@ def generate_launch_description():
         DeclareLaunchArgument('map', default_value=str(share / 'maps' / 'factory.yaml')),
         DeclareLaunchArgument('footprint_file', default_value=''),
         DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('gui_render_engine', default_value='ogre2', choices=['ogre2', 'ogre']),
         DeclareLaunchArgument('scan_topic', default_value='/scan'),
         DeclareLaunchArgument('initial_x', default_value='0.0'),
         DeclareLaunchArgument('initial_y', default_value='0.0'),

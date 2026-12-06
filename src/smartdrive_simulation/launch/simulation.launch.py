@@ -64,8 +64,11 @@ def simulation_nodes(context):
         output='screen',
         on_exit=Shutdown(),
     )
+    gui_command = [FindExecutable(name='gz'), 'sim', '-g', '--force-version', '8']
+    if option('gui_render_engine') != 'ogre2':
+        gui_command += ['--render-engine-gui', option('gui_render_engine')]
     gazebo_gui = ExecuteProcess(
-        cmd=[FindExecutable(name='gz'), 'sim', '-g', '--force-version', '8'],
+        cmd=gui_command,
         name='gazebo_gui',
         output='screen',
         condition=UnlessCondition(LaunchConfiguration('headless')),
@@ -197,6 +200,9 @@ def generate_launch_description():
         DeclareLaunchArgument('world_file', default_value='',
                               description='Optional absolute SDF path with world smartdrive_world.'),
         DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('gui_render_engine', default_value='ogre2',
+                              choices=['ogre2', 'ogre'],
+                              description='Gazebo GUI renderer; ogre can help on WSLg D3D12.'),
         boolean('headless', 'false', 'Run Gazebo without the graphical client.'),
         boolean('sensor_fusion', 'false', 'Enable the SmartDrive sensor world and EKF.'),
         boolean('headless_rendering', 'true', 'Use offscreen EGL for the Gazebo sensor server.'),
