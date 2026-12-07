@@ -1,0 +1,314 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "visual" (
+        prepend references = @./geometries.usd@</Geometries/visual>
+    )
+    {
+        over "visual"
+        {
+            token purpose = "default"
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+            custom string urdf:name = "left_wheel_dark"
+
+            over "anthracite" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual/VisualMaterials/anthracite>
+            }
+
+            over "machined_metal" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual/VisualMaterials/machined_metal>
+            }
+
+            over "rubber" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual/VisualMaterials/rubber>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "anthracite" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/anthracite>
+            )
+            {
+            }
+
+            def Material "machined_metal" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/machined_metal>
+            )
+            {
+            }
+
+            def Material "rubber" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/rubber>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "visual_1" (
+        prepend references = @./geometries.usd@</Geometries/visual_1>
+    )
+    {
+        over "visual_1"
+        {
+            token purpose = "default"
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+            custom string urdf:name = "right_wheel_dark"
+
+            over "anthracite" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_1/VisualMaterials/anthracite>
+            }
+
+            over "machined_metal" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_1/VisualMaterials/machined_metal>
+            }
+
+            over "rubber" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_1/VisualMaterials/rubber>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "anthracite" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/anthracite>
+            )
+            {
+            }
+
+            def Material "machined_metal" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/machined_metal>
+            )
+            {
+            }
+
+            def Material "rubber" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/rubber>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "visual_2" (
+        prepend references = @./geometries.usd@</Geometries/visual_2>
+    )
+    {
+        over "visual_2"
+        {
+            token purpose = "default"
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+            custom string urdf:name = "front_support_wheel_metal"
+
+            over "machined_metal" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_2/VisualMaterials/machined_metal>
+            }
+
+            over "rubber" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_2/VisualMaterials/rubber>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "machined_metal" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/machined_metal>
+            )
+            {
+            }
+
+            def Material "rubber" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/rubber>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "visual_3" (
+        prepend references = @./geometries.usd@</Geometries/visual_3>
+    )
+    {
+        over "visual_3"
+        {
+            token purpose = "default"
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+            custom string urdf:name = "rear_support_wheel_metal"
+
+            over "machined_metal" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_3/VisualMaterials/machined_metal>
+            }
+
+            over "rubber" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_3/VisualMaterials/rubber>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "machined_metal" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/machined_metal>
+            )
+            {
+            }
+
+            def Material "rubber" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/rubber>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "visual_4" (
+        prepend references = @./geometries.usd@</Geometries/visual_4>
+    )
+    {
+        over "visual_4"
+        {
+            token purpose = "default"
+            token subsetFamily:materialBind:familyType = "nonOverlapping"
+            custom string urdf:name = "body_dark"
+
+            over "anthracite" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_4/VisualMaterials/anthracite>
+            }
+
+            over "anthracite_light" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_4/VisualMaterials/anthracite_light>
+            }
+
+            over "machined_metal" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_4/VisualMaterials/machined_metal>
+            }
+
+            over "petrol_green" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_4/VisualMaterials/petrol_green>
+            }
+
+            over "rubber" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/visual_4/VisualMaterials/rubber>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "anthracite" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/anthracite>
+            )
+            {
+            }
+
+            def Material "anthracite_light" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/anthracite_light>
+            )
+            {
+            }
+
+            def Material "machined_metal" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/machined_metal>
+            )
+            {
+            }
+
+            def Material "petrol_green" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/petrol_green>
+            )
+            {
+            }
+
+            def Material "rubber" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/rubber>
+            )
+            {
+            }
+        }
+    }
+}

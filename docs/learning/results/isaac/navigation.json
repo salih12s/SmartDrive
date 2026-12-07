@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "startup": true,
+    "tf_chain": true,
+    "nominal_goal": true,
+    "cancel": true,
+    "unreachable": true,
+    "scan_dropout_stop": true,
+    "map_to_odom_to_base": true
+  },
+  "missions": [
+    {
+      "name": "nominal",
+      "accepted": true,
+      "status": 4,
+      "nav2_error_code": 0,
+      "goal_error_m": 0.19118812200364563,
+      "elapsed_wall_s": 0.033516348999910406,
+      "elapsed_sim_s": 0.03333333300000163,
+      "paths_seen": 1,
+      "truth_xy": [
+        0.12583202123641968,
+        -0.023784197866916656
+      ]
+    },
+    {
+      "name": "cancel",
+      "accepted": true,
+      "status": 5,
+      "nav2_error_code": 0,
+      "goal_error_m": 0.19133557628231504,
+      "elapsed_wall_s": 0.018454476999977487,
+      "elapsed_sim_s": 0.016666666000006103,
+      "paths_seen": 2,
+      "truth_xy": [
+        0.12563425302505493,
+        -0.023707520216703415
+      ],
+      "cancel_accepted": true
+    },
+    {
+      "name": "unreachable",
+      "accepted": true,
+      "status": 6,
+      "nav2_error_code": 208,
+      "goal_error_m": 1.131043761383202,
+      "elapsed_wall_s": 3.9098984810007096,
+      "elapsed_sim_s": 2.100000000999998,
+      "paths_seen": 2,
+      "truth_xy": [
+        0.12464945763349533,
+        -0.023341109976172447
+      ]
+    }
+  ],
+  "initial_truth_xy": [
+    0.12583129107952118,
+    -0.023783979937434196
+  ],
+  "initial_amcl_xy": null,
+  "scan_dropout": {
+    "scans_before": 27,
+    "scans_after": 27,
+    "drop_clock": 68.616666666,
+    "last_commands": [
+      [
+        69.783333333,
+        0.0,
+        -0.048390302144829374
+      ],
+      [
+        69.916666666,
+        0.0,
+        0.0
+      ],
+      [
+        70.016666666,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "passed": true
+}

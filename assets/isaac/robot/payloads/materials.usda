@@ -1,0 +1,169 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "anthracite"
+    {
+        color3f inputs:diffuseColor = (0.010816381, 0.015325204, 0.019606648)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/anthracite/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/anthracite.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/anthracite.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/anthracite.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/anthracite.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "machined_metal"
+    {
+        color3f inputs:diffuseColor = (0.19599414, 0.2478786, 0.2529501)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/machined_metal/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/machined_metal.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/machined_metal.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/machined_metal.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/machined_metal.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rubber"
+    {
+        color3f inputs:diffuseColor = (0.0019345036, 0.0024761648, 0.002708305)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rubber/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rubber.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rubber.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rubber.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rubber.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "anthracite_light"
+    {
+        color3f inputs:diffuseColor = (0.027211782, 0.037972324, 0.043233633)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/anthracite_light/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/anthracite_light.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/anthracite_light.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/anthracite_light.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/anthracite_light.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "petrol_green"
+    {
+        color3f inputs:diffuseColor = (0.001934493, 0.1259674, 0.09178023)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/petrol_green/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/petrol_green.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/petrol_green.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/petrol_green.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/petrol_green.inputs:roughness>
+            token outputs:surface
+        }
+    }
+}

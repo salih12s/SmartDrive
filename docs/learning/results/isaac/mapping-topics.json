@@ -1,0 +1,109 @@
+{
+  "duration_wall_s": 95.0,
+  "topics": {
+    "/camera/camera_info": {
+      "count": 746,
+      "frame_id": "camera_optical_frame",
+      "last_stamp_s": 12.516666666,
+      "width": 320,
+      "height": 180
+    },
+    "/clock": {
+      "count": 745,
+      "last_sim_s": 12.516666666
+    },
+    "/camera/image_raw": {
+      "count": 221,
+      "frame_id": "camera_optical_frame",
+      "last_stamp_s": 12.5,
+      "width": 320,
+      "height": 180,
+      "encoding": "rgb8"
+    },
+    "/isaac/overview": {
+      "count": 146,
+      "frame_id": "world",
+      "last_stamp_s": 12.3,
+      "width": 480,
+      "height": 270,
+      "encoding": "rgb8"
+    },
+    "/scan": {
+      "count": 55,
+      "frame_id": "laser_link",
+      "last_stamp_s": 12.3,
+      "samples": 1081,
+      "angle_min": -2.356194496154785,
+      "angle_max": 2.356194496154785,
+      "range_min": 0.05999999865889549,
+      "range_max": 10.0
+    },
+    "/odometry/wheel": {
+      "count": 369,
+      "frame_id": "odom",
+      "last_stamp_s": 12.5,
+      "child_frame_id": "base_link",
+      "x_m": 0.35207250988269473,
+      "y_m": 0.03897758684636111,
+      "linear_mps": 7.988072466105224e-05
+    },
+    "/joint_states": {
+      "count": 369,
+      "frame_id": "",
+      "last_stamp_s": 12.5,
+      "joint_names": [
+        "left_wheel_joint",
+        "right_wheel_joint",
+        "front_caster_swivel_joint",
+        "front_support_wheel_joint",
+        "rear_caster_swivel_joint",
+        "rear_support_wheel_joint"
+      ]
+    },
+    "/tf": {
+      "count": 2065,
+      "frames": [
+        "base_link->front_caster_link",
+        "front_caster_link->front_support_wheel_link",
+        "base_link->left_wheel_link",
+        "base_link->rear_caster_link",
+        "rear_caster_link->rear_support_wheel_link",
+        "base_link->right_wheel_link",
+        "odom->base_link",
+        "map->odom"
+      ]
+    },
+    "/odometry/filtered": {
+      "count": 570,
+      "frame_id": "odom",
+      "last_stamp_s": 11.633333333,
+      "child_frame_id": "base_link",
+      "x_m": 0.35103839523549907,
+      "y_m": 0.021603439000825557,
+      "linear_mps": -0.00032295713931342605
+    },
+    "/imu/data": {
+      "count": 246,
+      "frame_id": "imu_link",
+      "last_stamp_s": 12.5
+    },
+    "/map": {
+      "count": 68,
+      "frame_id": "map",
+      "last_stamp_s": 11.5,
+      "width": 177,
+      "height": 139,
+      "resolution_m": 0.05000000074505806,
+      "occupied_cells": 366,
+      "free_cells": 7544
+    },
+    "/isaac/ground_truth": {
+      "count": 73,
+      "frame_id": "world",
+      "last_stamp_s": 12.366666666,
+      "x_m": 0.3546828329563141,
+      "y_m": 0.02023226022720337,
+      "z_m": 0.08000022917985916
+    }
+  }
+}

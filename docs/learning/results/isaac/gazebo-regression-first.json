@@ -1,0 +1,202 @@
+{
+  "mode": "navigation",
+  "checks": {
+    "startup_tf_chain": {
+      "result": "PASS",
+      "simulated_s": 0.602,
+      "map_pose": [
+        0.0,
+        0.0
+      ],
+      "truth_pose": [
+        9.39553323705579e-13,
+        -3.439158662452905e-14,
+        -2.3167963500374068e-18
+      ]
+    },
+    "amcl_initial_pose": {
+      "result": "PASS",
+      "estimate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "truth": [
+        9.39553323705579e-13,
+        -3.439158662452905e-14,
+        -2.3167963500374068e-18
+      ],
+      "error_m": 9.401825510595018e-13,
+      "heading_error_rad": 2.3167963500374068e-18
+    },
+    "nominal_goal": {
+      "result": "PASS",
+      "status": 4,
+      "nav2_error": 0,
+      "sim_duration_s": 15.546,
+      "target": [
+        -2.65,
+        -1.65,
+        0.0
+      ],
+      "truth": [
+        -2.5301363206691594,
+        -1.4999875107639433,
+        -0.2000975531035835
+      ],
+      "goal_error_m": 0.192,
+      "goal_yaw_error_rad": 0.2001,
+      "localization_error_m": 0.017839003978620906
+    },
+    "obstacle_detected_and_route_changed": {
+      "result": "PASS",
+      "inserted_xy": [
+        -0.2679147679793079,
+        -1.516975381955139
+      ],
+      "global_cost": 100,
+      "initial_clearance_m": 0.0,
+      "new_path_clearance_m": 0.6688274379080542,
+      "new_plans": 1
+    },
+    "replanned_goal": {
+      "result": "FAIL",
+      "status": 6,
+      "nav2_error": 104,
+      "sim_duration_s": 14.744,
+      "target": [
+        3.15,
+        -1.65,
+        0.0
+      ],
+      "truth": [
+        -0.2245877074099245,
+        -0.4134235836876929,
+        -0.9924854281984008
+      ],
+      "goal_error_m": 3.594,
+      "goal_yaw_error_rad": 0.9925,
+      "localization_error_m": 0.03672278888227366
+    },
+    "unreachable_goal": {
+      "result": "PASS",
+      "status": 6,
+      "nav2_error": 208,
+      "sim_duration_s": 2.27,
+      "target": [
+        0.95,
+        0.75,
+        0.0
+      ],
+      "truth": [
+        -0.2245877074099245,
+        -0.4134235836876929,
+        -0.9924854281984008
+      ],
+      "goal_error_m": 1.6532,
+      "goal_yaw_error_rad": 0.9925,
+      "localization_error_m": 0.036723525757115044
+    },
+    "cancel_accepted": {
+      "result": "PASS",
+      "moving_before_cancel": true
+    },
+    "cancelled_goal": {
+      "result": "PASS",
+      "status": 5,
+      "nav2_error": 0,
+      "sim_duration_s": 11.572,
+      "target": [
+        3.6,
+        2.55,
+        1.5707963267948966
+      ],
+      "truth": [
+        -0.21764938007009127,
+        -0.40855680989066834,
+        0.5876202226819583
+      ],
+      "goal_error_m": 4.8299,
+      "goal_yaw_error_rad": 0.9832,
+      "localization_error_m": 0.015527564184964012
+    },
+    "cancel_stops": {
+      "result": "PASS",
+      "stop_delay_sim_s": 0.44
+    },
+    "scan_dropout_stops": {
+      "result": "PASS",
+      "stop_delay_sim_s": 1.06,
+      "sim_outage_s": 2.0,
+      "moving_before_outage": true
+    },
+    "scan_dropout_goal": {
+      "result": "PASS",
+      "status": 4,
+      "nav2_error": 0,
+      "sim_duration_s": 25.455,
+      "target": [
+        3.6,
+        2.55,
+        1.5707963267948966
+      ],
+      "truth": [
+        3.3984542807832336,
+        2.5910558336809673,
+        1.3765022953277408
+      ],
+      "goal_error_m": 0.2057,
+      "goal_yaw_error_rad": 0.1943,
+      "localization_error_m": 0.017722406271056753
+    },
+    "stamped_velocity_and_limits": {
+      "result": "PASS",
+      "types": [
+        "geometry_msgs/msg/TwistStamped"
+      ],
+      "max_linear_m_s": 0.4,
+      "max_angular_rad_s": 0.9
+    },
+    "tf_ownership_and_ekf_pose": {
+      "result": "PASS",
+      "map_owner": "amcl",
+      "tf_publishers": [
+        "amcl",
+        "drive",
+        "ekf_filter_node",
+        "robot_state_publisher"
+      ],
+      "wheel_tf_enabled": false,
+      "ekf_matches": 3776,
+      "odom_transforms": 3779,
+      "no_duplicates": true
+    },
+    "no_factory_collisions": {
+      "result": "PASS",
+      "contacts": [],
+      "contact_messages": 0
+    },
+    "contact_instrumentation": {
+      "result": "PASS",
+      "contacts": [
+        [
+          "contact_probe::body::collision",
+          "smartdrive::base_link::base_link_fixed_joint_lump__front_bumper_collision_2"
+        ],
+        [
+          "contact_probe::body::collision",
+          "smartdrive::base_link::base_link_fixed_joint_lump__lower_frame_collision"
+        ],
+        [
+          "contact_probe::body::collision",
+          "smartdrive::base_link::base_link_fixed_joint_lump__upper_shell_collision_1"
+        ],
+        [
+          "contact_probe::body::collision",
+          "smartdrive::front_support_wheel_link::front_support_wheel_link_collision"
+        ]
+      ]
+    }
+  },
+  "passed": false
+}

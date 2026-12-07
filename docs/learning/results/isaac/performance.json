@@ -1,0 +1,46 @@
+{
+  "assumed_physics_hz": 60,
+  "runs": [
+    {
+      "scenario": "physics_only",
+      "source": "drive.json",
+      "fps_by_phase": [
+        50.41,
+        56.36,
+        58.6,
+        56.49
+      ],
+      "realtime_factor_by_phase": [
+        0.84,
+        0.939,
+        0.977,
+        0.941
+      ]
+    },
+    {
+      "scenario": "ros_sensors_with_rgb",
+      "source": "build/isaac/sensors-2.log",
+      "frames": 603,
+      "wall_s": 35,
+      "fps": 17.23,
+      "realtime_factor": 0.287,
+      "gpu_sample": {
+        "memory_used_mib": 2734,
+        "utilization_percent": 35
+      }
+    },
+    {
+      "scenario": "nav2_lidar_without_rgb",
+      "source": "build/isaac/backend-nav-final.log",
+      "frames": 5212,
+      "wall_s": 180,
+      "fps": 28.96,
+      "realtime_factor": 0.483,
+      "gpu_sample": {
+        "memory_used_mib": 2650,
+        "utilization_percent": 14
+      }
+    }
+  ],
+  "note": "GPU readings are single samples, not peaks or averages. FPS is simulation_app.update calls per wall second."
+}

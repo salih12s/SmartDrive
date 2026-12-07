@@ -7,9 +7,9 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration
 from launch_ros.actions import Node
-from launch_ros.parameter_descriptions import ParameterFile
+from launch_ros.parameter_descriptions import ParameterFile, ParameterValue
 from nav2_common.launch import RewrittenYaml
 import yaml
 
@@ -61,7 +61,9 @@ def factory(context, share):
             PythonLaunchDescriptionSource(str(source)), launch_arguments=arguments.items(),
         )
 
-    hardware = option('backend') == 'stm32'
+    backend = option('backend')
+    hardware = backend == 'stm32'
+    isaac = backend == 'isaac'
     sim_time = not hardware
 
     def manager(group, names):
@@ -90,6 +92,25 @@ def factory(context, share):
                                  'config' / 'ekf.yaml'), {'use_sim_time': False,
                                                         'imu0': option('imu_topic')}]),
         ]
+    elif isaac:
+        if not revf1:
+            raise ValueError('The Isaac backend requires robot_variant:=revf1.')
+        description = Path(get_package_share_directory('smartdrive_description'))
+        robot_description = ParameterValue(Command([
+            FindExecutable(name='xacro'), ' ',
+            str(description / 'urdf' / 'smartdrive_revf1.urdf.xacro'),
+            ' sensors:=false',
+        ]), value_type=str)
+        actions = [
+            Node(package='robot_state_publisher', executable='robot_state_publisher',
+                 name='robot_state_publisher', output='screen',
+                 parameters=[{'robot_description': robot_description, 'use_sim_time': True}]),
+            Node(package='robot_localization', executable='ekf_node',
+                 name='ekf_filter_node', output='screen',
+                 parameters=[str(Path(get_package_share_directory('smartdrive_simulation')) /
+                                 'config' / 'ekf.yaml'), {'use_sim_time': True,
+                                                        'imu0': option('imu_topic')}]),
+        ]
     else:
         actions = [
             include('smartdrive_simulation', 'simulation.launch.py', sensor_fusion='true',
@@ -105,7 +126,9 @@ def factory(context, share):
                 name='slam_toolbox', output='screen',
                 parameters=[str(share / 'config' / 'slam.yaml'),
                             {'scan_topic': scan, 'use_lifecycle_manager': True,
-                             'use_sim_time': sim_time}],
+                             'use_sim_time': sim_time,
+                             **({'min_laser_range': 0.06, 'max_laser_range': 10.0}
+                                if isaac else {})}],
             ),
             manager('localization', ['slam_toolbox']),
         ]
@@ -120,12 +143,18 @@ def factory(context, share):
         initial = {axis: float(option(f'initial_{axis}')) for axis in ('x', 'y', 'yaw')}
         if not all(map(math.isfinite, initial.values())):
             raise ValueError('Initial pose values must be finite.')
+        controller_command = '/isaac/navigation/cmd_vel' if isaac else '/navigation/cmd_vel'
         overrides = {
             'map_server': {'yaml_filename': str(map_path.resolve())},
             'amcl': {'scan_topic': scan, 'set_initial_pose': option('auto_initial_pose') == 'true',
-                     'initial_pose': {**initial, 'z': 0.0}},
+                     'initial_pose': {**initial, 'z': 0.0},
+                     **({'transform_tolerance': 1.2} if isaac else {})},
             'bt_navigator': {'default_nav_to_pose_bt_xml': str(share / 'behavior_trees' / 'navigate.xml')},
-            'collision_monitor': {'scan.topic': scan},
+            'collision_monitor': {'scan.topic': scan,
+                                  'cmd_vel_in_topic': controller_command,
+                                  'cmd_vel_out_topic': '/isaac/cmd_vel' if isaac else '/cmd_vel',
+                                  **({'source_timeout': 1.2,
+                                      'transform_tolerance': 0.8} if isaac else {})},
         }
         # The planner and controller instantiate the namespaced costmaps in
         # their own processes. All nodes receive the same rewritten YAML file.
@@ -140,7 +169,7 @@ def factory(context, share):
             param_rewrites=rewrites, convert_types=True,
         ))
         for package, name in NAV_NODES:
-            remaps = [('cmd_vel', '/navigation/cmd_vel')] if name in (
+            remaps = [('cmd_vel', controller_command)] if name in (
                 'controller_server', 'behavior_server',
             ) else []
             actions.append(Node(
@@ -158,7 +187,7 @@ def factory(context, share):
             ]),
         ]
 
-    if option('evaluation') == 'true' and not hardware:
+    if option('evaluation') == 'true' and backend == 'gazebo':
         actions.append(Node(
             package='ros_gz_bridge', executable='parameter_bridge', name='factory_contact_bridge',
             arguments=['/smartdrive/factory/contacts@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts'],
@@ -186,7 +215,7 @@ def generate_launch_description():
         DeclareLaunchArgument('map', default_value=str(share / 'maps' / 'factory.yaml')),
         DeclareLaunchArgument('footprint_file', default_value=''),
         DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
-        DeclareLaunchArgument('backend', default_value='gazebo', choices=['gazebo', 'stm32']),
+        DeclareLaunchArgument('backend', default_value='gazebo', choices=['gazebo', 'stm32', 'isaac']),
         DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('left_encoder_sign', default_value='1', choices=['1', '-1']),
         DeclareLaunchArgument('right_encoder_sign', default_value='1', choices=['1', '-1']),

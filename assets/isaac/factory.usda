@@ -1,0 +1,440 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 7200
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Xform "Factory"
+    {
+        def Cube "Floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/GroundGrip> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.32, 0.35, 0.38)]
+            double size = 1
+            float3 xformOp:scale = (10, 8, 0.1)
+            double3 xformOp:translate = (0, 0, -0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "EastWall" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.23, 0.43, 0.47)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 7.2, 1.2)
+            double3 xformOp:translate = (4.5, 0, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WestWall" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.23, 0.43, 0.47)]
+            double size = 1
+            float3 xformOp:scale = (0.16, 7.2, 1.2)
+            double3 xformOp:translate = (-4.5, 0, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NorthWall" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.23, 0.43, 0.47)]
+            double size = 1
+            float3 xformOp:scale = (9, 0.16, 1.2)
+            double3 xformOp:translate = (0, 3.5, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "SouthWall" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.23, 0.43, 0.47)]
+            double size = 1
+            float3 xformOp:scale = (9, 0.16, 1.2)
+            double3 xformOp:translate = (0, -3.5, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "RackA" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.13, 0.31, 0.57)]
+            double size = 1
+            float3 xformOp:scale = (0.42, 2.3, 1.35)
+            double3 xformOp:translate = (0.95, 0.75, 0.675)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "RackB" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.13, 0.31, 0.57)]
+            double size = 1
+            float3 xformOp:scale = (0.42, 2.3, 1.35)
+            double3 xformOp:translate = (2.6, 0.75, 0.675)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Crate" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.66, 0.42, 0.19)]
+            double size = 1
+            float3 xformOp:scale = (0.75, 0.72, 0.65)
+            double3 xformOp:translate = (-2.45, 0.85, 0.325)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "LoadingDockA" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.8, 0.57, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (1.2, 0.8, 0.08)
+            double3 xformOp:translate = (-3.4, -2.5, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "LoadingDockB" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.8, 0.57, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (1.2, 0.8, 0.08)
+            double3 xformOp:translate = (3.4, -2.5, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "LowObstacle" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.8, 0.2, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (0.45, 0.45, 0.09)
+            double3 xformOp:translate = (-1.6, -0.7, 0.045)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "MovingCart" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            rel material:binding:physics = </World/Materials/Industrial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 1
+            float physics:mass = 12
+            color3f[] primvars:displayColor = [(0.84, 0.27, 0.18)]
+            double size = 1
+            float3 xformOp:scale = (0.45, 0.55, 0.7)
+            double3 xformOp:translate = (0, -1.35, 0.35)
+            double3 xformOp:translate.timeSamples = {
+                0: (-1.4, -1.35, 0.35),
+                300: (-0.4666666666666669, -1.35, 0.35),
+                600: (0.46666666666666656, -1.35, 0.35),
+                900: (1.4, -1.35, 0.35),
+                1200: (0.4666666666666668, -1.35, 0.35),
+                1500: (-0.4666666666666669, -1.35, 0.35),
+                1800: (-1.4, -1.35, 0.35),
+                2100: (-0.4666666666666669, -1.35, 0.35),
+                2400: (0.46666666666666656, -1.35, 0.35),
+                2700: (1.4, -1.35, 0.35),
+                3000: (0.4666666666666668, -1.35, 0.35),
+                3300: (-0.4666666666666669, -1.35, 0.35),
+                3600: (-1.4, -1.35, 0.35),
+                3900: (-0.4666666666666669, -1.35, 0.35),
+                4200: (0.46666666666666656, -1.35, 0.35),
+                4500: (1.4, -1.35, 0.35),
+                4800: (0.4666666666666668, -1.35, 0.35),
+                5100: (-0.4666666666666669, -1.35, 0.35),
+                5400: (-1.4, -1.35, 0.35),
+                5700: (-0.4666666666666669, -1.35, 0.35),
+                6000: (0.46666666666666656, -1.35, 0.35),
+                6300: (1.4, -1.35, 0.35),
+                6600: (0.4666666666666668, -1.35, 0.35),
+                6900: (-0.4666666666666669, -1.35, 0.35),
+                7200: (-1.4, -1.35, 0.35),
+            }
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Materials"
+    {
+        def Material "GroundGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1.2
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+
+        def Material "WheelRubber" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1.15
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+
+        def Material "CasterRubber" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.01
+            float physics:restitution = 0
+            float physics:staticFriction = 0.02
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+
+        def Material "Industrial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+    }
+
+    def Xform "Robot" (
+        prepend references = @robot/smartdrive_revf1.usda@
+        variants = {
+            string Physics = "physx"
+        }
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0.08)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "Geometry"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["PhysxArticulationAPI", "PhysxRigidBodyAPI"]
+            )
+            {
+                bool physxArticulation:enabledSelfCollisions = 0
+                int physxRigidBody:solverPositionIterationCount = 16
+                int physxRigidBody:solverVelocityIterationCount = 4
+
+                over "camera_link"
+                {
+                    over "camera_optical_frame"
+                    {
+                        def Camera "RGB"
+                        {
+                            float focalLength = 24
+                            float horizontalAperture = 20.955
+                            float verticalAperture = 11.785
+                            quatf xformOp:orient = (0, 1, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:orient"]
+                        }
+                    }
+                }
+
+                over "left_wheel_link"
+                {
+                    over "cylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Materials/WheelRubber> (
+                            bindMaterialAs = "weakerThanDescendants"
+                        )
+                    }
+                }
+
+                over "right_wheel_link"
+                {
+                    over "cylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Materials/WheelRubber> (
+                            bindMaterialAs = "weakerThanDescendants"
+                        )
+                    }
+                }
+
+                over "front_caster_link"
+                {
+                    over "front_support_wheel_link"
+                    {
+                        over "cylinder" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </World/Materials/CasterRubber> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                        }
+                    }
+                }
+
+                over "rear_caster_link"
+                {
+                    over "rear_support_wheel_link"
+                    {
+                        over "cylinder" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </World/Materials/CasterRubber> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            over "left_wheel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 12
+                float drive:angular:physics:maxForce = 2
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+
+            over "right_wheel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 12
+                float drive:angular:physics:maxForce = 2
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+
+            over "front_caster_swivel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:maxForce = 0
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+
+            over "front_support_wheel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:maxForce = 0
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+
+            over "rear_caster_swivel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:maxForce = 0
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+
+            over "rear_support_wheel_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:maxForce = 0
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+            }
+        }
+    }
+
+    def Camera "OverviewCamera"
+    {
+        float focalLength = 24
+        float horizontalAperture = 30
+        float verticalAperture = 16.875
+        quatf xformOp:orient = (0.82903755, 0.5591929, 0, 0)
+        double3 xformOp:translate = (0, -3, 1.4)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def DistantLight "KeyLight"
+    {
+        float inputs:angle = 0.5
+        float inputs:intensity = 600
+    }
+}

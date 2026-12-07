@@ -1,0 +1,33 @@
+{
+  "state": {
+    "clock": 268,
+    "map": 25,
+    "sim_s": 4.683333333,
+    "last_map_width": 177,
+    "last_map_height": 139
+  },
+  "phases": [
+    {
+      "name": "forward",
+      "sim_seconds": 1.35
+    },
+    {
+      "name": "turn",
+      "sim_seconds": 1.1
+    },
+    {
+      "name": "forward2",
+      "sim_seconds": 1.4
+    },
+    {
+      "name": "stop",
+      "sim_seconds": 0.46666666700000015
+    }
+  ],
+  "map_saver_exit": 0,
+  "map_saver_stdout": "",
+  "map_saver_stderr": "[INFO] [1796673865.420959499] [map_saver]: \n\tmap_saver lifecycle node launched. \n\tWaiting on external lifecycle transitions to activate\n\tSee https://design.ros2.org/articles/node_lifecycle.html for more information.\n[INFO] [1796673865.421034984] [map_saver]: Creating\n[INFO] [1796673865.421078290] [map_saver]: Configuring\n[INFO] [1796673865.422659047] [map_saver]: Saving map from 'map' topic to 'docs/learning/results/isaac/factory' file\n[WARN] [1796673865.422680966] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000\n[WARN] [1796673865.422685178] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000\n[WARN] [1796673867.327111109] [map_io]: Image format unspecified. Setting it to: pgm\n[INFO] [1796673867.327288272] [map_io]: Received a 177 X 139 map @ 0.05 m/pix\n[INFO] [1796673867.375050527] [map_io]: Writing map occupancy data to docs/learning/results/isaac/factory.pgm\n[INFO] [1796673867.376024642] [map_io]: Writing map metadata to docs/learning/results/isaac/factory.yaml\n[INFO] [1796673867.376182676] [map_io]: Map saved\n[INFO] [1796673867.376194428] [map_saver]: Map saved successfully\n[INFO] [1796673867.377385341] [map_saver]: Destroying\n",
+  "yaml_exists": true,
+  "pgm_exists": true,
+  "passed": true
+}

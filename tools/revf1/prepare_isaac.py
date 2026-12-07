@@ -26,7 +26,9 @@ for mesh in robot.findall('.//mesh'):
     if not source.is_file(): raise FileNotFoundError(source)
     target = meshes/source.name
     shutil.copy2(source,target)
-    mesh.set('filename',target.as_uri())
+    # Relative references work both when opened from WSL and through the
+    # Windows \\wsl.localhost UNC share. Linux file:// paths do not.
+    mesh.set('filename',f'./meshes/{source.name}')
     assets.append(source.name)
 ET.indent(robot,space='  ')
 ET.ElementTree(robot).write(out/'smartdrive_revf1.urdf',encoding='unicode',xml_declaration=True)
@@ -38,6 +40,7 @@ manifest = {
     'root': 'base_link',
     'mobile_joints': [j.get('name') for j in robot.findall('joint') if j.get('type')=='continuous'],
     'visual_meshes': sorted(set(assets)),
+    'mesh_reference_style': 'relative to smartdrive_revf1.urdf',
     'collision_model':'URDF boxes and cylinders, separate from visual OBJ',
     'sensor_frames':['laser_link','camera_link','camera_optical_frame','imu_link'],
     'simulation_status':'Asset generation only; Isaac Sim import and runtime not tested',

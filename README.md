@@ -206,3 +206,16 @@ ros2 launch smartdrive_navigation factory.launch.py backend:=stm32 robot_variant
 See the [Turkish hardware integration guide](docs/learning/milestone-04d-hardware.md)
 and [test report](docs/learning/results/hardware/report.md) for firmware builds,
 calibration assumptions, emulator tests and unverified physical checks.
+
+## Milestone 5 · Isaac Sim digital twin
+
+The RevF1 USD factory and isolated Isaac Sim ROS 2 backend are in
+[`assets/isaac`](assets/isaac) and [`tools/isaac`](tools/isaac). The backend
+connects to the existing Jazzy EKF, SLAM Toolbox, AMCL and Nav2 nodes through
+the Isaac Sim ROS 2 Bridge. Its motion command topic is `/isaac/cmd_vel`;
+the STM32 interface is not started by `backend:=isaac`.
+
+See the [Turkish setup and technical guide](docs/learning/milestone-05-isaac-sim.md)
+and [measured test report](docs/learning/results/isaac/report.md) for Windows/WSL
+commands, screenshots, performance and outstanding verification. The local RTX
+5060 Laptop GPU has 8151 MiB VRAM, below Isaac Sim 6.2's published minimum.

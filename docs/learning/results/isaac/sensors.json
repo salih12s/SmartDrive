@@ -1,0 +1,39 @@
+{
+  "duration_wall_s": 55.0,
+  "topics": {
+    "/clock": {
+      "count": 602,
+      "last_sim_s": 10.083333333
+    },
+    "/camera/camera_info": {
+      "count": 601,
+      "frame_id": "camera_optical_frame",
+      "last_stamp_s": 10.066666666,
+      "width": 320,
+      "height": 180
+    },
+    "/camera/image_raw": {
+      "count": 226,
+      "frame_id": "camera_optical_frame",
+      "last_stamp_s": 9.783333333,
+      "width": 320,
+      "height": 180,
+      "encoding": "rgb8"
+    },
+    "/imu/data": {
+      "count": 201,
+      "frame_id": "imu_link",
+      "last_stamp_s": 10.083333015000001
+    },
+    "/scan": {
+      "count": 51,
+      "frame_id": "laser_link",
+      "last_stamp_s": 9.7,
+      "samples": 1081,
+      "angle_min": -2.356194496154785,
+      "angle_max": 2.356194496154785,
+      "range_min": 0.05999999865889549,
+      "range_max": 10.0
+    }
+  }
+}

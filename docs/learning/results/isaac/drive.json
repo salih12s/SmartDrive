@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "forward_displacement": true,
+    "reverse_displacement": true,
+    "turn_yaw": true,
+    "stop_translation": true,
+    "stop_yaw": true,
+    "ground_contact": true
+  },
+  "passed": true,
+  "phases": [
+    {
+      "name": "forward",
+      "requested_linear_mps": 0.15,
+      "requested_angular_radps": 0.0,
+      "steps": 90,
+      "wall_seconds": 1.7853875000000698,
+      "fps": 50.40922488815256,
+      "real_time_factor": 0.840153748135876,
+      "position_m": [
+        0.19855836033821106,
+        -1.936894841492176e-05,
+        0.08000888675451279
+      ]
+    },
+    {
+      "name": "reverse",
+      "requested_linear_mps": -0.15,
+      "requested_angular_radps": 0.0,
+      "steps": 90,
+      "wall_seconds": 1.5967405999999755,
+      "fps": 56.36482218840141,
+      "real_time_factor": 0.9394137031400235,
+      "position_m": [
+        0.03845462575554848,
+        -0.02735586278140545,
+        0.08009040355682373
+      ]
+    },
+    {
+      "name": "turn",
+      "requested_linear_mps": 0.0,
+      "requested_angular_radps": 0.4,
+      "steps": 90,
+      "wall_seconds": 1.5358799000005092,
+      "fps": 58.59833180964876,
+      "real_time_factor": 0.9766388634941461,
+      "position_m": [
+        0.027878155931830406,
+        -0.028191540390253067,
+        0.08006851375102997
+      ]
+    },
+    {
+      "name": "stop",
+      "requested_linear_mps": 0.0,
+      "requested_angular_radps": 0.0,
+      "steps": 30,
+      "wall_seconds": 0.5310769000006985,
+      "fps": 56.4889943433061,
+      "real_time_factor": 0.9414832390551018,
+      "position_m": [
+        0.028152236714959145,
+        -0.028164202347397804,
+        0.08000067621469498
+      ]
+    }
+  ]
+}
