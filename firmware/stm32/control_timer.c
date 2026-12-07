@@ -11,6 +11,7 @@ static volatile ControlTiming timing;
 static volatile ControlTimingFaults fault_detail;
 static volatile uint32_t last_irq;
 static float previous_pwm[ROBOT_CHANNELS];
+static volatile uint16_t latest_counts[ROBOT_CHANNELS];
 
 static void timing_trip(uint32_t flags, uint32_t cycles)
 {
@@ -97,6 +98,8 @@ void TIM14_IRQHandler(void)
         }
     }
     encoder_hal_sample(counts, previous_pwm);
+    latest_counts[0] = counts[0];
+    latest_counts[1] = counts[1];
     robot_step(controlled_robot, counts);
     if (!check_work(start)) {
         return;
@@ -142,4 +145,10 @@ ControlTiming control_timer_status(void)
 ControlTimingFaults control_timer_faults(void)
 {
     return fault_detail;
+}
+
+void control_timer_latest_counts(uint16_t counts[ROBOT_CHANNELS])
+{
+    counts[0] = latest_counts[0];
+    counts[1] = latest_counts[1];
 }

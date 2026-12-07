@@ -42,6 +42,9 @@ if(SMARTDRIVE_HOST_LAB)
         target_include_directories(robot_safety_tests PRIVATE stm32)
         target_link_libraries(robot_safety_tests PRIVATE smartdrive_motor)
         add_test(NAME robot_safety COMMAND robot_safety_tests)
+        add_executable(protocol_tests tests/test_protocol.c stm32/protocol.c)
+        target_include_directories(protocol_tests PRIVATE stm32)
+        add_test(NAME protocol COMMAND protocol_tests)
 
         add_executable(control_timer_tests
             tests/test_control_timer.c stm32/control_timer.c stm32/robot_safety.c)

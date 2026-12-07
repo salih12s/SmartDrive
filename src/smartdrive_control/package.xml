@@ -3,11 +3,18 @@
 <package format="3">
   <name>smartdrive_control</name>
   <version>0.1.0</version>
-  <description>Simulated wheel interfaces and differential drive configuration.</description>
+  <description>SmartDrive simulated and STM32 wheel hardware interfaces.</description>
   <maintainer email="salih@todo.todo">salih</maintainer>
   <license>UNLICENSED</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>std_srvs</depend>
 
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>diff_drive_controller</exec_depend>

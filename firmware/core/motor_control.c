@@ -7,6 +7,9 @@ static void clear_command(Motor *motor)
     motor->target_rpm = 0.0f;
     motor->pwm = 0.0f;
     motor->command_age_ticks = 0;
+    motor->movement_ticks = 0;
+    motor->stall_ticks = 0;
+    motor->wrong_direction_ticks = 0;
     pid_reset(&motor->pid);
 }
 
@@ -73,8 +76,14 @@ bool motor_set_target(Motor *motor, float rpm)
     if (rpm == 0.0f) {
         motor->pwm = 0.0f;
         pid_reset(&motor->pid);
+        motor->movement_ticks = 0;
+        motor->stall_ticks = 0;
+        motor->wrong_direction_ticks = 0;
     } else if (motor->target_rpm == 0.0f || (rpm < 0.0f) != (motor->target_rpm < 0.0f)) {
         pid_reset(&motor->pid);
+        motor->movement_ticks = 0;
+        motor->stall_ticks = 0;
+        motor->wrong_direction_ticks = 0;
     }
     motor->target_rpm = rpm;
     motor->command_age_ticks = 0;
@@ -112,6 +121,31 @@ float motor_step(Motor *motor, uint16_t count, bool encoder_ok, float dt_s)
     ++motor->command_age_ticks;
     const float direction = motor->target_rpm < 0.0f ? -1.0f : 1.0f;
     const float directional_rpm = direction * motor->measured_rpm;
+    if (fabsf(motor->target_rpm) >= 12.0f) {
+        if (motor->movement_ticks < UINT16_MAX) {
+            ++motor->movement_ticks;
+        }
+        /* A stalled motor and a disconnected encoder are observationally
+           equivalent here; both require a latched stop. */
+        motor->stall_ticks = fabsf(motor->pwm) >= 0.5f &&
+            fabsf(motor->measured_rpm) < 2.0f ?
+            (uint16_t)(motor->stall_ticks + 1U) : 0U;
+        if (motor->stall_ticks >= 70U) {
+            trip(motor, FAULT_STALL);
+            return 0.0f;
+        }
+        motor->wrong_direction_ticks = motor->movement_ticks >= 80U &&
+            directional_rpm < -6.0f ?
+            (uint16_t)(motor->wrong_direction_ticks + 1U) : 0U;
+        if (motor->wrong_direction_ticks >= 30U) {
+            trip(motor, FAULT_DIRECTION);
+            return 0.0f;
+        }
+    } else {
+        motor->movement_ticks = 0;
+        motor->stall_ticks = 0;
+        motor->wrong_direction_ticks = 0;
+    }
     if (motor->target_rpm == 0.0f || directional_rpm < -motor->config.reversal_rpm ||
         direction * motor->pwm < 0.0f) {
         motor->pwm = 0.0f;

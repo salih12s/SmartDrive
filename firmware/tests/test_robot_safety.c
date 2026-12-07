@@ -191,9 +191,42 @@ static bool test_synthetic_feedback(void)
     return true;
 }
 
+static bool test_stall_direction_and_false_triggers(void)
+{
+    RobotSafety robot;
+    robot_init(&robot, config);
+    prime(&robot);
+    CHECK(robot_enable(&robot));
+    /* Low speed/zero counts must not be treated as a jam. */
+    for (unsigned tick = 0; tick < 120U; ++tick) {
+        if (tick % 10U == 0U) CHECK(robot_target(&robot, 5.0f, 0.0f));
+        robot_step(&robot, zero);
+        CHECK(robot.faults == 0U);
+    }
+    /* At a meaningful target, unchanged encoder counts plus sustained PWM
+       is a latched stall/feedback-loss symptom. */
+    for (unsigned tick = 0; tick < 90U && robot.faults == 0U; ++tick) {
+        if (tick % 10U == 0U) CHECK(robot_target(&robot, 40.0f, 0.0f));
+        robot_step(&robot, zero);
+    }
+    CHECK(robot.faults == ROBOT_FAULT_LEFT);
+    CHECK(robot.motors[0].faults.flags == FAULT_STALL && outputs_off(&robot));
+    CHECK(robot_reset(&robot) && !robot_target(&robot, 40.0f, 0.0f));
+    CHECK(robot_enable(&robot) && outputs_off(&robot));
+    uint16_t counts[ROBOT_CHANNELS] = {0U, 0U};
+    for (unsigned tick = 0; tick < 115U && robot.faults == 0U; ++tick) {
+        if (tick % 10U == 0U) CHECK(robot_target(&robot, 40.0f, 0.0f));
+        counts[0] = (uint16_t)(counts[0] - 3U);
+        robot_step(&robot, counts);
+    }
+    CHECK(robot.faults == ROBOT_FAULT_LEFT);
+    CHECK(robot.motors[0].faults.flags == FAULT_DIRECTION && outputs_off(&robot));
+    return true;
+}
+
 int main(void)
 {
     return test_either_encoder_fault() && test_timeout_and_timing() &&
            test_atomic_target_and_disable() && test_uart_and_timer_math() &&
-           test_synthetic_feedback() ? 0 : 1;
+           test_synthetic_feedback() && test_stall_direction_and_false_triggers() ? 0 : 1;
 }

@@ -11,7 +11,9 @@ typedef enum {
     FAULT_ENCODER = 1U << 2,
     FAULT_TIMING = 1U << 3,
     FAULT_TIMEOUT = 1U << 4,
-    FAULT_PID = 1U << 5
+    FAULT_PID = 1U << 5,
+    FAULT_STALL = 1U << 6,
+    FAULT_DIRECTION = 1U << 7
 } FaultCode;
 
 typedef struct { uint32_t flags; } FaultManager;

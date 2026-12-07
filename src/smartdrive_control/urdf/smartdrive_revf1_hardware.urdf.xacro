@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_revf1">
+  <xacro:arg name="serial_port" default="/dev/ttyACM0"/>
+  <xacro:arg name="left_encoder_sign" default="1"/>
+  <xacro:arg name="right_encoder_sign" default="1"/>
+  <xacro:arg name="left_command_sign" default="1"/>
+  <xacro:arg name="right_command_sign" default="1"/>
+  <xacro:include filename="$(find smartdrive_description)/urdf/smartdrive_revf1.urdf.xacro"/>
+  <ros2_control name="SmartDriveSTM32" type="system">
+    <hardware>
+      <plugin>smartdrive_control/Stm32System</plugin>
+      <param name="serial_port">$(arg serial_port)</param>
+      <param name="counts_per_wheel_rev">2048</param>
+      <param name="left_encoder_sign">$(arg left_encoder_sign)</param>
+      <param name="right_encoder_sign">$(arg right_encoder_sign)</param>
+      <param name="left_command_sign">$(arg left_command_sign)</param>
+      <param name="right_command_sign">$(arg right_command_sign)</param>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <!-- No caster encoders exist. The plugin exposes a documented zero placeholder. -->
+    <joint name="front_caster_swivel_joint">
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="front_support_wheel_joint">
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_caster_swivel_joint">
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="rear_support_wheel_joint">
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

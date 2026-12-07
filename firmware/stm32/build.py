@@ -49,7 +49,7 @@ def main():
     elf, binary, linker_map = [output / f"smartdrive.{ext}" for ext in ("elf", "bin", "map")]
     core = source.parent / "core"
     files = [source / f"{name}.c" for name in (
-        "main", "robot_safety", "control_timer", "encoder_hal", "motor_hal", "command_uart")]
+        "main", "robot_safety", "control_timer", "encoder_hal", "motor_hal", "command_uart", "protocol")]
     files += [core / f"{name}.c" for name in (
         "motor_control", "pid", "encoder", "state_machine", "fault_manager")]
     files += [templates / "system_stm32c0xx.c", startup]

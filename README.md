@@ -191,3 +191,18 @@ goal. The guide also documents the RevF1 footprint override and the tests.
 python3 -m unittest discover -s tests/navigation -v
 bash tools/navigation/run_headless.sh build/navigation/validation
 ```
+
+### STM32 hardware backend (Milestone 4D)
+
+The RevF1 physical backend uses a C++17 `ros2_control` `SystemInterface`, a
+versioned CRC UART protocol, encoder feedback, watchdogs, latched faults and
+ROS diagnostics. Gazebo remains a separate backend. A real LiDAR and IMU
+publisher must be provided for physical SLAM/Nav2 use.
+
+```bash
+ros2 launch smartdrive_navigation factory.launch.py backend:=stm32 robot_variant:=revf1 mode:=navigation serial_port:=/dev/ttyACM0 map:=/absolute/path/factory.yaml
+```
+
+See the [Turkish hardware integration guide](docs/learning/milestone-04d-hardware.md)
+and [test report](docs/learning/results/hardware/report.md) for firmware builds,
+calibration assumptions, emulator tests and unverified physical checks.

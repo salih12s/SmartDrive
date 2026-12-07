@@ -61,30 +61,51 @@ def factory(context, share):
             PythonLaunchDescriptionSource(str(source)), launch_arguments=arguments.items(),
         )
 
+    hardware = option('backend') == 'stm32'
+    sim_time = not hardware
+
     def manager(group, names):
         return Node(
             package='nav2_lifecycle_manager', executable='lifecycle_manager',
             name=f'lifecycle_manager_{group}', output='screen',
-            parameters=[{'use_sim_time': True, 'autostart': True, 'node_names': names}],
+            parameters=[{'use_sim_time': sim_time, 'autostart': True, 'node_names': names}],
         )
 
     mapping = option('mode') == 'mapping'
     revf1 = option('robot_variant') == 'revf1'
     scan = option('scan_topic')
-    actions = [
-        include('smartdrive_simulation', 'simulation.launch.py', sensor_fusion='true',
-                headless=option('headless'), evaluation=option('evaluation'), rviz='false',
-                robot_variant=option('robot_variant'),
-                gui_render_engine=option('gui_render_engine'),
-                world_file=str(share / 'worlds' / 'smartdrive_factory.sdf')),
-    ]
+    if hardware:
+        if not revf1:
+            raise ValueError('The STM32 backend requires robot_variant:=revf1.')
+        actions = [
+            include('smartdrive_control', 'hardware.launch.py',
+                    serial_port=option('serial_port'),
+                    left_encoder_sign=option('left_encoder_sign'),
+                    right_encoder_sign=option('right_encoder_sign'),
+                    left_command_sign=option('left_command_sign'),
+                    right_command_sign=option('right_command_sign')),
+            Node(package='robot_localization', executable='ekf_node',
+                 name='ekf_filter_node', output='screen',
+                 parameters=[str(Path(get_package_share_directory('smartdrive_simulation')) /
+                                 'config' / 'ekf.yaml'), {'use_sim_time': False,
+                                                        'imu0': option('imu_topic')}]),
+        ]
+    else:
+        actions = [
+            include('smartdrive_simulation', 'simulation.launch.py', sensor_fusion='true',
+                    headless=option('headless'), evaluation=option('evaluation'), rviz='false',
+                    robot_variant=option('robot_variant'),
+                    gui_render_engine=option('gui_render_engine'),
+                    world_file=str(share / 'worlds' / 'smartdrive_factory.sdf')),
+        ]
     if mapping:
         actions += [
             Node(
                 package='slam_toolbox', executable='async_slam_toolbox_node',
                 name='slam_toolbox', output='screen',
                 parameters=[str(share / 'config' / 'slam.yaml'),
-                            {'scan_topic': scan, 'use_lifecycle_manager': True}],
+                            {'scan_topic': scan, 'use_lifecycle_manager': True,
+                             'use_sim_time': sim_time}],
             ),
             manager('localization', ['slam_toolbox']),
         ]
@@ -112,7 +133,7 @@ def factory(context, share):
         for name in ('global_costmap', 'local_costmap'):
             prefix = f'{name}.{name}.ros__parameters'
             for param, value in {**footprint, 'obstacle_layer.scan.topic': scan,
-                                 'use_sim_time': True}.items():
+                                 'use_sim_time': sim_time}.items():
                 rewrites[f'{prefix}.{param}'] = str(value)
         params = ParameterFile(RewrittenYaml(
             source_file=str(share / 'config' / 'nav2.yaml'),
@@ -124,7 +145,7 @@ def factory(context, share):
             ) else []
             actions.append(Node(
                 package=package, executable=name, name=name, output='screen',
-                parameters=[params, {'use_sim_time': True},
+                parameters=[params, {'use_sim_time': sim_time},
                             overrides.get(name, {})],
                 remappings=remaps,
             ))
@@ -137,7 +158,7 @@ def factory(context, share):
             ]),
         ]
 
-    if option('evaluation') == 'true':
+    if option('evaluation') == 'true' and not hardware:
         actions.append(Node(
             package='ros_gz_bridge', executable='parameter_bridge', name='factory_contact_bridge',
             arguments=['/smartdrive/factory/contacts@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts'],
@@ -149,7 +170,7 @@ def factory(context, share):
             package='rviz2', executable='rviz2', name='rviz2', output='screen',
             arguments=['-d', str(share / 'rviz' /
                                  ('revf1_factory.rviz' if revf1 else 'factory.rviz'))],
-            parameters=[{'use_sim_time': True}],
+            parameters=[{'use_sim_time': sim_time}],
         ))
     return actions
 
@@ -165,6 +186,13 @@ def generate_launch_description():
         DeclareLaunchArgument('map', default_value=str(share / 'maps' / 'factory.yaml')),
         DeclareLaunchArgument('footprint_file', default_value=''),
         DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('backend', default_value='gazebo', choices=['gazebo', 'stm32']),
+        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+        DeclareLaunchArgument('left_encoder_sign', default_value='1', choices=['1', '-1']),
+        DeclareLaunchArgument('right_encoder_sign', default_value='1', choices=['1', '-1']),
+        DeclareLaunchArgument('left_command_sign', default_value='1', choices=['1', '-1']),
+        DeclareLaunchArgument('right_command_sign', default_value='1', choices=['1', '-1']),
+        DeclareLaunchArgument('imu_topic', default_value='/imu/data'),
         DeclareLaunchArgument('gui_render_engine', default_value='ogre2', choices=['ogre2', 'ogre']),
         DeclareLaunchArgument('scan_topic', default_value='/scan'),
         DeclareLaunchArgument('initial_x', default_value='0.0'),

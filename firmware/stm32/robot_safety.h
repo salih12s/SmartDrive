@@ -11,6 +11,7 @@ typedef enum {
     ROBOT_FAULT_TIMING = 1U << 2,
     ROBOT_FAULT_UART = 1U << 3,
     ROBOT_FAULT_WATCHDOG = 1U << 4,
+    ROBOT_FAULT_LINK = 1U << 5,
 } RobotFault;
 
 typedef struct {

@@ -50,5 +50,6 @@ void control_timer_poll(void);
 /* Read coherent snapshots with interrupts masked. */
 ControlTiming control_timer_status(void);
 ControlTimingFaults control_timer_faults(void);
+void control_timer_latest_counts(uint16_t counts[ROBOT_CHANNELS]);
 
 #endif

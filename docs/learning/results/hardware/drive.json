@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "forward": "PASS",
+    "reverse": "PASS",
+    "turn_in_place": "PASS",
+    "ekf": "PASS",
+    "four_ground_contacts": "PASS"
+  },
+  "metrics": {
+    "forward_m": 0.414103222007053,
+    "return_error_m": 0.10279819464667751,
+    "turn_rad": 1.1556911113970703,
+    "turn_translation_m": 0.07581946801316032,
+    "ekf_final_error_m": 0.09370464535552733,
+    "ekf_final_yaw_error_rad": 0.0022855349369317324,
+    "contact_messages_by_wheel": {
+      "left": 6179,
+      "right": 6180,
+      "front": 6180,
+      "rear": 6180
+    },
+    "contact_topic_messages": {
+      "left": 6179,
+      "right": 6180,
+      "front": 6180,
+      "rear": 6180
+    },
+    "contact_pairs": {
+      "left": [
+        [
+          "smartdrive::left_wheel_link::left_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "right": [
+        [
+          "smartdrive::right_wheel_link::right_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "front": [
+        [
+          "smartdrive::front_support_wheel_link::front_support_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "rear": [
+        [
+          "smartdrive::rear_support_wheel_link::rear_support_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ]
+    }
+  },
+  "passed": true
+}

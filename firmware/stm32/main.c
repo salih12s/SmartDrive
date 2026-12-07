@@ -3,6 +3,7 @@
 #include "control_timer.h"
 #include "encoder_hal.h"
 #include "motor_hal.h"
+#include "protocol.h"
 
 enum { REPLY_CAPACITY = 256 };
 static RobotSafety robot;
@@ -10,6 +11,12 @@ static CommandParser parser;
 static char reply[REPLY_CAPACITY];
 static size_t reply_size;
 static size_t reply_sent;
+static SdParser binary_parser;
+static bool binary_mode;
+static uint32_t session_id;
+static uint16_t expected_sequence;
+static uint32_t last_binary_tick;
+static uint32_t last_binary_byte_tick;
 
 static void clock_init(void)
 {
@@ -132,6 +139,10 @@ static void timing_reply(void)
 
 static void handle_command(Command command)
 {
+    if (binary_mode && command.kind != COMMAND_STATUS && command.kind != COMMAND_TIMING) {
+        append("ERR protocol\r\n");
+        return;
+    }
     if (command.kind == COMMAND_STATUS) {
         status_reply();
         return;
@@ -167,6 +178,99 @@ static void handle_command(Command command)
     append(accepted ? "OK\r\n" : "ERR state\r\n");
 }
 
+static void binary_status(const SdPacket *request, SdAck ack)
+{
+    SdStatus status = {0};
+    const uint32_t key = board_lock();
+    const RobotSafety snapshot = robot;
+    const ControlTiming timing = control_timer_status();
+    uint16_t counts[ROBOT_CHANNELS];
+    control_timer_latest_counts(counts);
+    board_unlock(key);
+    status.count_left = counts[0];
+    status.count_right = counts[1];
+    status.rpm10_left = (int16_t)(10.0f * snapshot.motors[0].measured_rpm);
+    status.rpm10_right = (int16_t)(10.0f * snapshot.motors[1].measured_rpm);
+    status.pwm1000_left = (int16_t)(1000.0f * snapshot.pwm[0]);
+    status.pwm1000_right = (int16_t)(1000.0f * snapshot.pwm[1]);
+    status.faults = (uint16_t)snapshot.faults;
+    status.left_faults = (uint16_t)snapshot.motors[0].faults.flags;
+    status.right_faults = (uint16_t)snapshot.motors[1].faults.flags;
+    status.state = status.faults != 0U ? 2U :
+        snapshot.motors[0].state == MOTOR_ENABLED ? 1U : 0U;
+    status.ack = (uint8_t)ack;
+    status.tick = timing.ticks;
+    SdPacket response = {.type = SD_STATUS, .sequence = request->sequence,
+                         .session = session_id};
+    sd_status_pack(&status, response.payload);
+    sd_encode(&response, (uint8_t *)reply);
+    reply_size = SD_FRAME_SIZE;
+    reply_sent = 0U;
+}
+
+static void handle_binary(const SdPacket *request)
+{
+    SdAck ack = SD_ACK_OK;
+    const uint32_t key = board_lock();
+    const uint32_t tick = control_timer_status().ticks;
+    const bool healthy = control_timer_status().healthy;
+    if (request->type == SD_HELLO && request->session != 0U) {
+        robot_disable(&robot);
+        motor_hal_stop();
+        binary_mode = true;
+        session_id = request->session;
+        expected_sequence = (uint16_t)(request->sequence + 1U);
+        last_binary_tick = tick;
+        parser = (CommandParser){0};
+    } else if (!binary_mode || request->session != session_id) {
+        ack = SD_ACK_SESSION;
+    } else if (request->sequence != expected_sequence) {
+        ack = SD_ACK_SEQUENCE;
+    } else {
+        expected_sequence = (uint16_t)(expected_sequence + 1U);
+        last_binary_tick = tick;
+        switch (request->type) {
+        case SD_HEARTBEAT: break;
+        case SD_ENABLE: ack = healthy && robot_enable(&robot) ? SD_ACK_OK : SD_ACK_REJECTED; break;
+        case SD_DISABLE: robot_disable(&robot); motor_hal_stop(); break;
+        case SD_RESET: ack = healthy && robot_reset(&robot) ? SD_ACK_OK : SD_ACK_REJECTED;
+                       motor_hal_stop(); break;
+        case SD_RPM: {
+            const int16_t left = (int16_t)sd_get_u16(request->payload);
+            const int16_t right = (int16_t)sd_get_u16(request->payload + 2);
+            ack = healthy && left >= -800 && left <= 800 && right >= -800 && right <= 800 &&
+                robot_target(&robot, (float)left / 10.0f, (float)right / 10.0f) ?
+                SD_ACK_OK : SD_ACK_REJECTED;
+            if (ack == SD_ACK_OK) {
+                motor_hal_apply(robot.pwm);
+            }
+            break;
+        }
+        default: ack = SD_ACK_REJECTED; break;
+        }
+    }
+    board_unlock(key);
+    binary_status(request, ack);
+}
+
+static void link_watchdog(void)
+{
+    if (!binary_mode) {
+        return;
+    }
+    const uint32_t key = board_lock();
+    const uint32_t tick = control_timer_status().ticks;
+    if ((uint32_t)(tick - last_binary_tick) > 30U &&
+        robot.motors[0].state == MOTOR_ENABLED) {
+        motor_hal_stop();
+        robot_trip(&robot, ROBOT_FAULT_LINK);
+    }
+    board_unlock(key);
+    if (binary_parser.length != 0U && (uint32_t)(tick - last_binary_byte_tick) > 5U) {
+        binary_parser.length = 0U;
+    }
+}
+
 static void service_uart(void)
 {
     if (command_uart_take_error()) {
@@ -175,6 +279,7 @@ static void service_uart(void)
         robot_trip(&robot, ROBOT_FAULT_UART);
         board_unlock(key);
         command_uart_discard_line(&parser);
+        binary_parser.length = 0U;
     }
 
     if (reply_sent < reply_size) {
@@ -188,9 +293,17 @@ static void service_uart(void)
     reply_sent = 0U;
     const int rx = command_uart_read();
     if (rx >= 0) {
-        const Command command = command_uart_parse_byte(&parser, (uint8_t)rx);
-        if (command.kind != COMMAND_NONE) {
-            handle_command(command);
+        if (binary_parser.length != 0U || (uint8_t)rx == 0xa5U) {
+            SdPacket packet;
+            last_binary_byte_tick = control_timer_status().ticks;
+            if (sd_parser_feed(&binary_parser, (uint8_t)rx, &packet) == SD_PARSE_FRAME) {
+                handle_binary(&packet);
+            }
+        } else {
+            const Command command = command_uart_parse_byte(&parser, (uint8_t)rx);
+            if (command.kind != COMMAND_NONE) {
+                handle_command(command);
+            }
         }
     }
 }
@@ -240,6 +353,7 @@ int main(void)
 
     for (;;) {
         control_timer_poll();
+        link_watchdog();
         watchdog_service();
         service_uart();
     }

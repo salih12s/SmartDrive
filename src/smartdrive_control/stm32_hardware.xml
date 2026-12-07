@@ -1,0 +1,7 @@
+<library path="smartdrive_stm32_system">
+  <class name="smartdrive_control/Stm32System"
+         type="smartdrive_control::Stm32System"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Nonblocking STM32 UART wheel hardware for SmartDrive RevF1.</description>
+  </class>
+</library>

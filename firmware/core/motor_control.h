@@ -25,6 +25,9 @@ typedef struct {
     FaultManager faults;
     MotorState state;
     uint16_t command_age_ticks;
+    uint16_t movement_ticks;
+    uint16_t stall_ticks;
+    uint16_t wrong_direction_ticks;
     bool configured;
     bool feedback_ok;
     float target_rpm;
