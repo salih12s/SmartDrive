@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "all_phases": true,
+    "coverage": true,
+    "map_saved": false
+  },
+  "phases": [
+    {
+      "name": "turn_south",
+      "target_sim_s": 2.6,
+      "actual_sim_s": 2.6000000000000014,
+      "wall_s": 4.073723987999983
+    },
+    {
+      "name": "south_corridor",
+      "target_sim_s": 11.0,
+      "actual_sim_s": 11.016666666999999,
+      "wall_s": 21.298909880999418
+    },
+    {
+      "name": "turn_east",
+      "target_sim_s": 2.6,
+      "actual_sim_s": 2.6000000000000014,
+      "wall_s": 3.803940928999509
+    },
+    {
+      "name": "east_survey",
+      "target_sim_s": 10.0,
+      "actual_sim_s": 10.0,
+      "wall_s": 16.7515180219998
+    },
+    {
+      "name": "turn_west",
+      "target_sim_s": 5.2,
+      "actual_sim_s": 5.216666666999998,
+      "wall_s": 9.44440770700021
+    },
+    {
+      "name": "west_survey",
+      "target_sim_s": 19.0,
+      "actual_sim_s": 19.0,
+      "wall_s": 27.868092231998162
+    },
+    {
+      "name": "turn_north",
+      "target_sim_s": 2.6,
+      "actual_sim_s": 2.6166666660000004,
+      "wall_s": 4.654101674997946
+    },
+    {
+      "name": "west_aisle",
+      "target_sim_s": 7.0,
+      "actual_sim_s": 7.0,
+      "wall_s": 13.066254097997444
+    },
+    {
+      "name": "stop",
+      "target_sim_s": 2.0,
+      "actual_sim_s": 2.0,
+      "wall_s": 3.458551796997199
+    }
+  ],
+  "error": null,
+  "passed": false,
+  "map_saver_exit": 1,
+  "map_saver_output": "[ros2run]: Process exited with failure 1\n[INFO] [1796689930.710211043] [map_saver]: \n\tmap_saver lifecycle node launched. \n\tWaiting on external lifecycle transitions to activate\n\tSee https://design.ros2.org/articles/node_lifecycle.html for more information.\n[INFO] [1796689930.710332281] [map_saver]: Creating\n[INFO] [1796689930.710390258] [map_saver]: Configuring\n[INFO] [1796689930.717528931] [map_saver]: Saving map from 'map' topic to 'build/isaac/5b-factory' file\n[WARN] [1796689930.717657100] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000\n[WARN] [1796689930.717675538] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000\n[ERROR] [1796689932.720111415] [map_saver]: Failed to spin map subscription\n[INFO] [1796689932.724347351] [map_saver]: Destroying\n",
+  "state": {
+    "clock": 3751,
+    "map": 110,
+    "sim_s": 82.983333333,
+    "last_map_width": 185,
+    "last_map_height": 143,
+    "free_cells": 20756,
+    "occupied_cells": 2142
+  },
+  "wall_s": 110.4341746070022
+}

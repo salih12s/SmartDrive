@@ -447,7 +447,17 @@ def main():
     args = parser.parse_args()
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
-    report = {'mode': args.mode, 'checks': {}}
+    required = {
+        'mapping': {'startup_tf_chain', 'mapped_factory',
+                    'tf_ownership_and_ekf_pose', 'saved_map'},
+        'navigation': {'startup_tf_chain', 'amcl_initial_pose', 'nominal_goal',
+                       'obstacle_detected_and_route_changed', 'replanned_goal',
+                       'unreachable_goal', 'cancel_accepted', 'cancelled_goal',
+                       'cancel_stops', 'scan_dropout_stops', 'scan_dropout_goal',
+                       'stamped_velocity_and_limits', 'tf_ownership_and_ekf_pose',
+                       'no_factory_collisions', 'contact_instrumentation'},
+    }[args.mode]
+    report = {'mode': args.mode, 'checks': {}, 'required_checks': sorted(required)}
     rclpy.init()
     with (args.output / f'{args.mode}.motion.csv').open('w', newline='') as stream:
         motion = csv.writer(stream)
@@ -461,10 +471,10 @@ def main():
         finally:
             node.destroy_node()
             rclpy.try_shutdown()
-            results = report['checks'].values()
-            report['passed'] = 'error' not in report and bool(results) and all(
-                result['result'] == 'PASS' for result in results
-            )
+            report['passed'] = ('error' not in report and
+                                set(report['checks']) == required and
+                                all(result['result'] == 'PASS'
+                                    for result in report['checks'].values()))
             (args.output / f'{args.mode}.json').write_text(json.dumps(report, indent=2) + '\n')
     return 0 if report['passed'] else 1
 

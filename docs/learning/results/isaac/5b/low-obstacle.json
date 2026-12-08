@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "low_front_detected": true,
+    "low_rear_detected": true,
+    "front_lidar_blind": true,
+    "rear_outside_lidar_fov": true,
+    "forward_actual_stop": true,
+    "reverse_actual_stop": true
+  },
+  "error": null,
+  "passed": true,
+  "runs": [
+    {
+      "direction": 1.0,
+      "max_actual_speed_m_s": 0.001057286171873286,
+      "elapsed_sim_s": 2.0,
+      "elapsed_wall_s": 3.81276508999872,
+      "distance_m": 0.12109145522117615
+    },
+    {
+      "direction": -1.0,
+      "max_actual_speed_m_s": 0.001286175924151045,
+      "elapsed_sim_s": 2.0,
+      "elapsed_wall_s": 3.9524590389992227,
+      "distance_m": 0.16970886290073395
+    }
+  ],
+  "initial": {
+    "clock": 12.383333333,
+    "front": 0.12190559506416321,
+    "rear": 0.16774336993694305,
+    "scan_front": 2.162929058074951,
+    "scan_bounds": [
+      -2.356194496154785,
+      2.356194496154785
+    ],
+    "speed": 0.00044874475242108285
+  }
+}

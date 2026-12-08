@@ -1,0 +1,26 @@
+{
+  "index": 1,
+  "target": [
+    1.5,
+    -2.2,
+    0.0
+  ],
+  "start_truth_xy": [
+    0.02179863676428795,
+    2.225395292043686e-06
+  ],
+  "expected_straight_distance_m": 2.6504884572501264,
+  "passed": false,
+  "accepted": true,
+  "error": "TimeoutError: mission 1",
+  "cancel_status": 5,
+  "end_truth_xy": [
+    1.445122480392456,
+    -2.36155366897583
+  ],
+  "goal_error_m": 0.17061984092662963,
+  "truth_displacement_m": 2.7573169941229922,
+  "truth_path_m": 3.3811457099034783,
+  "elapsed_sim_s": 31.05,
+  "elapsed_wall_s": 70.02687693199914
+}

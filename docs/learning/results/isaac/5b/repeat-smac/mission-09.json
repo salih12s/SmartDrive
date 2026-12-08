@@ -1,0 +1,26 @@
+{
+  "index": 9,
+  "target": [
+    1.5,
+    -2.2,
+    0.0
+  ],
+  "start_truth_xy": [
+    -1.3623393774032593,
+    -2.356358289718628
+  ],
+  "expected_straight_distance_m": 2.866606814021939,
+  "passed": true,
+  "accepted": true,
+  "status": 4,
+  "nav2_error_code": 0,
+  "end_truth_xy": [
+    1.3943581581115723,
+    -2.3107821941375732
+  ],
+  "goal_error_m": 0.15307806275072366,
+  "truth_displacement_m": 2.7570742613868706,
+  "truth_path_m": 2.9029892210982267,
+  "elapsed_sim_s": 23.03333333400002,
+  "elapsed_wall_s": 47.454059613002755
+}

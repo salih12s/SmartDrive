@@ -156,6 +156,15 @@ def factory(context, share):
                                   **({'source_timeout': 1.2,
                                       'transform_tolerance': 0.8} if isaac else {})},
         }
+        if isaac:
+            # Navfn intermittently reports NO_VALID_PATH (208) after finding
+            # legal potential in the Isaac factory. Keep Gazebo/STM32 on the
+            # proven Navfn configuration and use cost-aware Smac 2D here.
+            overrides['planner_server'] = {
+                'GridBased.plugin': 'nav2_smac_planner::SmacPlanner2D',
+                'GridBased.cost_travel_multiplier': 2.0,
+                'GridBased.max_planning_time': 2.0,
+            }
         # The planner and controller instantiate the namespaced costmaps in
         # their own processes. All nodes receive the same rewritten YAML file.
         rewrites = {}

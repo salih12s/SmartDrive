@@ -1,0 +1,6 @@
+{
+  "required_missions": 10,
+  "missions": [],
+  "error": "TimeoutError: saved-map navigation startup",
+  "passed": false
+}

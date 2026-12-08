@@ -1,0 +1,198 @@
+{
+  "required_missions": 10,
+  "missions": [
+    {
+      "index": 1,
+      "target": [
+        1.2,
+        -2.2,
+        0.0
+      ],
+      "start_truth_xy": [
+        0.024483516812324524,
+        2.9334332793951035e-06
+      ],
+      "expected_straight_distance_m": 2.494364029038455,
+      "passed": false,
+      "accepted": true,
+      "error": "TimeoutError: mission 1",
+      "elapsed_sim_s": 24.349999999999998,
+      "elapsed_wall_s": 50.01157122500081
+    },
+    {
+      "index": 2,
+      "target": [
+        -1.2,
+        -2.2,
+        3.141592653589793
+      ],
+      "start_truth_xy": [
+        1.2569726705551147,
+        -2.353635787963867
+      ],
+      "expected_straight_distance_m": 2.461771447392713,
+      "passed": false,
+      "accepted": true,
+      "status": 6,
+      "nav2_error_code": 0,
+      "end_truth_xy": [
+        1.2569726705551147,
+        -2.353635787963867
+      ],
+      "goal_error_m": 2.461771447392713,
+      "truth_displacement_m": 0.0,
+      "truth_path_m": 0,
+      "elapsed_sim_s": 0.0,
+      "elapsed_wall_s": 0.030110040999716148
+    },
+    {
+      "index": 3,
+      "target": [
+        1.2,
+        -2.2,
+        0.0
+      ],
+      "start_truth_xy": [
+        1.2569726705551147,
+        -2.353635787963867
+      ],
+      "expected_straight_distance_m": 0.16385920948625363,
+      "passed": false,
+      "accepted": true,
+      "status": 4,
+      "nav2_error_code": 0,
+      "end_truth_xy": [
+        1.285434365272522,
+        -2.3282337188720703
+      ],
+      "goal_error_m": 0.15408736945408547,
+      "truth_displacement_m": 0.03814882934417921,
+      "truth_path_m": 0.04412749928983612,
+      "elapsed_sim_s": 8.700000000000003,
+      "elapsed_wall_s": 19.003883992998453
+    },
+    {
+      "index": 4,
+      "target": [
+        -1.2,
+        -2.2,
+        3.141592653589793
+      ],
+      "start_truth_xy": [
+        1.285434365272522,
+        -2.3282337188720703
+      ],
+      "expected_straight_distance_m": 2.4887402176067686,
+      "passed": false,
+      "accepted": true,
+      "status": 6,
+      "nav2_error_code": 208,
+      "end_truth_xy": [
+        1.2928223609924316,
+        -2.3214035034179688
+      ],
+      "goal_error_m": 2.495776859838643,
+      "truth_displacement_m": 0.01006152691726516,
+      "truth_path_m": 0.031028312747411912,
+      "elapsed_sim_s": 6.0,
+      "elapsed_wall_s": 13.075375806998636
+    },
+    {
+      "index": 5,
+      "target": [
+        1.2,
+        -2.2,
+        0.0
+      ],
+      "start_truth_xy": [
+        1.2928223609924316,
+        -2.3214035034179688
+      ],
+      "expected_straight_distance_m": 0.1528227775639679,
+      "passed": false,
+      "accepted": true,
+      "status": 4,
+      "nav2_error_code": 0,
+      "end_truth_xy": [
+        1.2753831148147583,
+        -2.3456766605377197
+      ],
+      "goal_error_m": 0.16402531336533704,
+      "truth_displacement_m": 0.029888349967932517,
+      "truth_path_m": 0.045352028437170504,
+      "elapsed_sim_s": 6.233333334000001,
+      "elapsed_wall_s": 12.953870860001189
+    },
+    {
+      "index": 6,
+      "target": [
+        -1.2,
+        -2.2,
+        3.141592653589793
+      ],
+      "start_truth_xy": [
+        1.2753831148147583,
+        -2.3456766605377197
+      ],
+      "expected_straight_distance_m": 2.4796659562399603,
+      "passed": false,
+      "accepted": true,
+      "status": 6,
+      "nav2_error_code": 208,
+      "end_truth_xy": [
+        1.2821251153945923,
+        -2.3384435176849365
+      ],
+      "goal_error_m": 2.485983044202353,
+      "truth_displacement_m": 0.009888019384449572,
+      "truth_path_m": 0.029796885197362698,
+      "elapsed_sim_s": 6.316666665999996,
+      "elapsed_wall_s": 13.910921974998928
+    },
+    {
+      "index": 7,
+      "target": [
+        1.2,
+        -2.2,
+        0.0
+      ],
+      "start_truth_xy": [
+        1.2821251153945923,
+        -2.3384435176849365
+      ],
+      "expected_straight_distance_m": 0.16096938270228406,
+      "passed": false,
+      "accepted": true,
+      "status": 4,
+      "nav2_error_code": 0,
+      "end_truth_xy": [
+        1.2459052801132202,
+        -2.3551084995269775
+      ],
+      "goal_error_m": 0.1617588988828236,
+      "truth_displacement_m": 0.039869764077622556,
+      "truth_path_m": 0.07197544022265312,
+      "elapsed_sim_s": 5.8500000000000085,
+      "elapsed_wall_s": 10.782967852999718
+    },
+    {
+      "index": 8,
+      "target": [
+        -1.2,
+        -2.2,
+        3.141592653589793
+      ],
+      "start_truth_xy": [
+        1.2459052801132202,
+        -2.3551084995269775
+      ],
+      "expected_straight_distance_m": 2.4508184930572154,
+      "passed": false,
+      "accepted": true,
+      "elapsed_sim_s": 1.9666666669999984,
+      "elapsed_wall_s": 3.385658012000931
+    }
+  ],
+  "error": "KeyboardInterrupt: ",
+  "passed": false
+}

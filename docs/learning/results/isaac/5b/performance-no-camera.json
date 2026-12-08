@@ -1,0 +1,91 @@
+{
+  "completed": true,
+  "camera_enabled": false,
+  "motion_bvh_enabled": false,
+  "frames": 988,
+  "wall_s": 30.0,
+  "sim_s": 16.46666666666667,
+  "fps": 32.93333333333333,
+  "real_time_factor": 0.548888888888889,
+  "gpu_samples": [
+    {
+      "wall_s": 32663.5,
+      "vram_used_mib": 2737.0,
+      "gpu_util_percent": 49.0
+    },
+    {
+      "wall_s": 32665.609,
+      "vram_used_mib": 2720.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 32667.671,
+      "vram_used_mib": 2816.0,
+      "gpu_util_percent": 26.0
+    },
+    {
+      "wall_s": 32669.75,
+      "vram_used_mib": 2804.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 32671.859,
+      "vram_used_mib": 2805.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 32673.968,
+      "vram_used_mib": 2708.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 32676.062,
+      "vram_used_mib": 2584.0,
+      "gpu_util_percent": 26.0
+    },
+    {
+      "wall_s": 32678.218,
+      "vram_used_mib": 2578.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 32680.281,
+      "vram_used_mib": 2607.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 32682.375,
+      "vram_used_mib": 2708.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 32684.484,
+      "vram_used_mib": 2707.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 32686.578,
+      "vram_used_mib": 2692.0,
+      "gpu_util_percent": 25.0
+    },
+    {
+      "wall_s": 32688.64,
+      "vram_used_mib": 2829.0,
+      "gpu_util_percent": 25.0
+    },
+    {
+      "wall_s": 32690.734,
+      "vram_used_mib": 2726.0,
+      "gpu_util_percent": 22.0
+    },
+    {
+      "wall_s": 32692.812,
+      "vram_used_mib": 2887.0,
+      "gpu_util_percent": 14.0
+    }
+  ],
+  "peak_vram_mib": 2887.0,
+  "peak_gpu_util_percent": 49.0,
+  "commands": 0,
+  "scans": 160
+}

@@ -1,0 +1,137 @@
+{
+  "checks": {
+    "startup": true,
+    "tf_chain": true,
+    "nominal_goal": true,
+    "cancel": true,
+    "cancel_actual_stop": true,
+    "unreachable": true,
+    "scan_dropout_stop": true,
+    "scan_dropout_actual_stop": true,
+    "map_to_odom_to_base": true
+  },
+  "missions": [
+    {
+      "name": "nominal",
+      "accepted": true,
+      "status": 4,
+      "nav2_error_code": 0,
+      "goal_error_m": 0.0,
+      "elapsed_wall_s": 0.05032941800163826,
+      "elapsed_sim_s": 0.03333333300000163,
+      "paths_seen": 1,
+      "truth_xy": [
+        -1.3957141637802124,
+        -2.3407278060913086
+      ]
+    },
+    {
+      "name": "cancel",
+      "accepted": true,
+      "status": 5,
+      "nav2_error_code": 0,
+      "goal_error_m": 0.0011775399248432786,
+      "elapsed_wall_s": 0.026426623000588734,
+      "elapsed_sim_s": 0.03333333300000163,
+      "paths_seen": 2,
+      "truth_xy": [
+        -1.3946934938430786,
+        -2.3413150310516357
+      ],
+      "cancel_accepted": true
+    },
+    {
+      "name": "unreachable",
+      "accepted": true,
+      "status": 6,
+      "nav2_error_code": 208,
+      "goal_error_m": 3.8798281978778366,
+      "elapsed_wall_s": 5.041184911999153,
+      "elapsed_sim_s": 2.0666666669999927,
+      "paths_seen": 2,
+      "truth_xy": [
+        -1.3943287134170532,
+        -2.34147047996521
+      ]
+    }
+  ],
+  "required_checks": [
+    "cancel",
+    "cancel_actual_stop",
+    "map_to_odom_to_base",
+    "nominal_goal",
+    "scan_dropout_actual_stop",
+    "scan_dropout_stop",
+    "startup",
+    "tf_chain",
+    "unreachable"
+  ],
+  "initial_truth_xy": [
+    -1.3957141637802124,
+    -2.3407278060913086
+  ],
+  "initial_amcl_xy": null,
+  "cancel_stop": {
+    "stop_delay_sim_s": 0.5,
+    "last_truth_speeds": [
+      [
+        251.199999999,
+        0.002391283497224214,
+        0.04826065313282165
+      ],
+      [
+        251.366666666,
+        1.529042124254431e-05,
+        0.0003267684866159099
+      ],
+      [
+        251.533333333,
+        5.722045898437825e-06,
+        2.4673129603415564e-05
+      ]
+    ]
+  },
+  "dropout_stop": {
+    "stop_delay_sim_s": 3.0000000000000284,
+    "last_truth_speeds": [
+      [
+        256.533333333,
+        6.069146185568051e-06,
+        6.943742426378839e-06
+      ],
+      [
+        256.699999999,
+        1.5993604499103771e-06,
+        8.166961850799206e-06
+      ],
+      [
+        256.866666666,
+        1.4305114746092124e-06,
+        1.0043080047593657e-05
+      ]
+    ]
+  },
+  "scan_dropout": {
+    "scans_before": 29,
+    "scans_after": 29,
+    "drop_clock": 253.866666666,
+    "last_commands": [
+      [
+        254.9,
+        0.0,
+        -0.0960460151319703
+      ],
+      [
+        254.916666666,
+        0.0,
+        0.0
+      ],
+      [
+        255.033333333,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "passed": true
+}

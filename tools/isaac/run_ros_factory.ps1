@@ -3,10 +3,19 @@ param(
     [int]$DomainId = 47,
     [int]$Seconds = 20,
     [double]$ScanCutoffS = -1.0,
-    [switch]$NoCamera
+    [switch]$NoCamera,
+    [switch]$MotionBVH,
+    [switch]$ProximityGuard,
+    [switch]$TestLowBlocks,
+    [switch]$NoMovingCart,
+    [string]$ReportPath = ''
 )
 $ErrorActionPreference = 'Stop'
 $repo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+if (-not $ReportPath) { $ReportPath = Join-Path $repo 'build\isaac\backend-performance.json' }
+elseif (-not [System.IO.Path]::IsPathRooted($ReportPath)) {
+    $ReportPath = Join-Path $repo $ReportPath
+}
 $localRoot = Join-Path $env:TEMP ("smartdrive-sensors-" + $PID)
 New-Item -ItemType Directory -Force -Path $localRoot | Out-Null
 Copy-Item (Join-Path $repo 'build\isaac\fastdds.xml') $localRoot -Force
@@ -21,9 +30,18 @@ Push-Location $IsaacHome
 try {
     $arguments = @((Join-Path $localRoot 'run_ros_factory.py'), '--scene',
                    (Join-Path $localRoot 'factory.usda'), '--seconds', [string]$Seconds,
-                   '--scan-cutoff-s', [string]$ScanCutoffS)
+                   '--scan-cutoff-s', [string]$ScanCutoffS,
+                   '--performance-report', (Join-Path $localRoot 'performance.json'))
     if ($NoCamera) { $arguments += '--no-camera' }
+    if ($MotionBVH) { $arguments += '--motion-bvh' }
+    if ($ProximityGuard) { $arguments += '--proximity-guard' }
+    if ($TestLowBlocks) { $arguments += '--test-low-blocks' }
+    if ($NoMovingCart) { $arguments += '--no-moving-cart' }
     & (Join-Path $IsaacHome 'python.bat') @arguments
+    if (Test-Path (Join-Path $localRoot 'performance.json')) {
+        New-Item -ItemType Directory -Force -Path (Split-Path $ReportPath -Parent) | Out-Null
+        Copy-Item (Join-Path $localRoot 'performance.json') $ReportPath -Force
+    }
     if ($LASTEXITCODE -ne 0) { throw "Sensor probe exited with $LASTEXITCODE" }
 } finally {
     Pop-Location

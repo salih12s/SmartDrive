@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "all_phases": true,
+    "travelled_route": true,
+    "coverage": true,
+    "map_saved": true
+  },
+  "phases": [
+    {
+      "index": 0,
+      "target_xy": [
+        1.5,
+        -2.2
+      ],
+      "actual_xy": [
+        1.6822104454040527,
+        -2.2727134227752686
+      ],
+      "goal_error_m": 0.19618330271977327,
+      "actual_sim_s": 8.966666666999998,
+      "wall_s": 16.0176586330017
+    },
+    {
+      "index": 1,
+      "target_xy": [
+        -1.5,
+        -2.2
+      ],
+      "actual_xy": [
+        -1.3004741668701172,
+        -2.2003650665283203
+      ],
+      "goal_error_m": 0.19952616710532967,
+      "actual_sim_s": 12.666666667000015,
+      "wall_s": 24.991691474002437
+    },
+    {
+      "index": 2,
+      "target_xy": [
+        -2.5,
+        -1.5
+      ],
+      "actual_xy": [
+        -2.3541269302368164,
+        -1.6040154695510864
+      ],
+      "goal_error_m": 0.17915962264993643,
+      "actual_sim_s": 5.666666665999998,
+      "wall_s": 10.555525060000946
+    },
+    {
+      "index": 3,
+      "target_xy": [
+        -3.3,
+        -1.0
+      ],
+      "actual_xy": [
+        -3.1371989250183105,
+        -1.1014891862869263
+      ],
+      "goal_error_m": 0.19184432477500094,
+      "actual_sim_s": 4.0,
+      "wall_s": 6.311406749002344
+    },
+    {
+      "index": 4,
+      "target_xy": [
+        -3.3,
+        2.4
+      ],
+      "actual_xy": [
+        -3.2938289642333984,
+        2.223497152328491
+      ],
+      "goal_error_m": 0.17661069310374294,
+      "actual_sim_s": 17.0,
+      "wall_s": 30.192679095998756
+    },
+    {
+      "index": 5,
+      "target_xy": [
+        -1.8,
+        2.4
+      ],
+      "actual_xy": [
+        -1.974531650543213,
+        2.399710178375244
+      ],
+      "goal_error_m": 0.17453189117726406,
+      "actual_sim_s": 10.0,
+      "wall_s": 17.98909369499961
+    },
+    {
+      "index": 6,
+      "target_xy": [
+        0.0,
+        2.4
+      ],
+      "actual_xy": [
+        -0.17873059213161469,
+        2.3997740745544434
+      ],
+      "goal_error_m": 0.17873073492274505,
+      "actual_sim_s": 7.666666666999987,
+      "wall_s": 13.226545393001288
+    }
+  ],
+  "error": null,
+  "passed": true,
+  "map_saver_exit": 0,
+  "map_saver_output": "[INFO] [1796690254.054480410] [map_saver]: \n\tmap_saver lifecycle node launched. \n\tWaiting on external lifecycle transitions to activate\n\tSee https://design.ros2.org/articles/node_lifecycle.html for more information.\n[INFO] [1796690254.054753522] [map_saver]: Creating\n[INFO] [1796690254.054949159] [map_saver]: Configuring\n[INFO] [1796690254.060832281] [map_saver]: Saving map from 'map' topic to 'build/isaac/5b-factory-closed' file\n[WARN] [1796690254.060912218] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000\n[WARN] [1796690254.060924665] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000\n[WARN] [1796690256.693383391] [map_io]: Image format unspecified. Setting it to: pgm\n[INFO] [1796690256.693444821] [map_io]: Received a 185 X 147 map @ 0.05 m/pix\n[INFO] [1796690256.746424662] [map_io]: Writing map occupancy data to build/isaac/5b-factory-closed.pgm\n[INFO] [1796690256.747721591] [map_io]: Writing map metadata to build/isaac/5b-factory-closed.yaml\n[INFO] [1796690256.748069726] [map_io]: Map saved\n[INFO] [1796690256.748137630] [map_saver]: Map saved successfully\n[INFO] [1796690256.751297985] [map_saver]: Destroying\n",
+  "state": {
+    "clock": 4082,
+    "map": 129,
+    "sim_s": 259.1,
+    "pose": [
+      -0.1698157638311386,
+      2.3997764587402344,
+      0.0006246032832242482
+    ],
+    "travel_m": 12.747925510242268,
+    "last_map_width": 185,
+    "last_map_height": 147,
+    "free_cells": 22220,
+    "occupied_cells": 2384
+  },
+  "wall_s": 126.9463525680003
+}

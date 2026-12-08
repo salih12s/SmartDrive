@@ -219,3 +219,19 @@ See the [Turkish setup and technical guide](docs/learning/milestone-05-isaac-sim
 and [measured test report](docs/learning/results/isaac/report.md) for Windows/WSL
 commands, screenshots, performance and outstanding verification. The local RTX
 5060 Laptop GPU has 8151 MiB VRAM, below Isaac Sim 6.2's published minimum.
+
+### Milestone 5B reliability validation
+
+For 8 GB GPUs, run navigation with `-NoCamera`; `-MotionBVH` enables moving
+object support for the RTX LiDAR and must be measured separately. The backend
+records FPS, simulated time / wall time, GPU use and VRAM in a JSON report.
+The revised map driver uses simulation time for each waypoint and a wall time
+limit if the simulator stalls. The test tools record ten individual Nav2
+missions, moving obstacle detection and replanning, actual robot speed after
+cancel or scan loss, PhysX wheel contacts, and virtual low obstacle protection.
+Isaac navigation uses Smac 2D after a measured Navfn `NO_VALID_PATH` failure;
+Gazebo and STM32 retain their existing planner settings.
+Missing checks or exceptions make a report fail. See the [Turkish 5B guide](docs/learning/milestone-05-isaac-sim.md#milestone-5b-güvenilirlik-ve-kabul-ölçümleri)
+and [5B measured results](docs/learning/results/isaac/5b/report.md).
+The Isaac, Gazebo and STM32 backends remain separate; no physical card test is
+claimed.

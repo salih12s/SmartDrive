@@ -1,0 +1,6 @@
+{
+  "required_missions": 10,
+  "missions": [],
+  "error": "ExternalShutdownException: ",
+  "passed": false
+}

@@ -25,11 +25,13 @@ class Probe:
         self.client = ActionClient(self.node, NavigateToPose, "/navigate_to_pose")
         self.clock = 0.0
         self.truth = None
+        self.truth_path = []
         self.filtered = None
         self.amcl = None
         self.paths = 0
         self.scan_count = 0
         self.commands = []
+        self.speed_samples = []
         self.frames = set()
         self.subs = [
             self.node.create_subscription(Clock, "/clock", self.on_clock, 10),
@@ -40,6 +42,8 @@ class Probe:
             self.node.create_subscription(LaserScan, "/scan", self.on_scan,
                                           qos_profile_sensor_data),
             self.node.create_subscription(TwistStamped, "/isaac/cmd_vel", self.on_command, 10),
+            self.node.create_subscription(TwistStamped, "/isaac/ground_truth_twist",
+                                          self.on_speed, 10),
             self.node.create_subscription(TFMessage, "/tf", self.on_tf, 10),
         ]
         self.dropout = self.node.create_publisher(Bool, "/isaac/control/drop_scan", 10)
@@ -49,6 +53,8 @@ class Probe:
 
     def on_truth(self, msg):
         self.truth = msg
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        self.truth_path.append((stamp, msg.pose.position.x, msg.pose.position.y))
 
     def on_odom(self, msg):
         self.filtered = msg
@@ -65,17 +71,36 @@ class Probe:
     def on_command(self, msg):
         self.commands.append((self.clock, msg.twist.linear.x, msg.twist.angular.z))
 
+    def on_speed(self, msg):
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        linear = math.hypot(msg.twist.linear.x, msg.twist.linear.y)
+        self.speed_samples.append((stamp, linear, abs(msg.twist.angular.z)))
+
     def on_tf(self, msg):
         self.frames.update((item.header.frame_id, item.child_frame_id)
                            for item in msg.transforms)
 
-    def until(self, predicate, timeout_s, label):
+    def until(self, predicate, timeout_s, label, sim_timeout_s=None):
         deadline = time.monotonic() + timeout_s
+        start_sim = self.clock
         while time.monotonic() < deadline:
             rclpy.spin_once(self.node, timeout_sec=0.1)
             if predicate():
                 return
+            if sim_timeout_s is not None and self.clock - start_sim > sim_timeout_s:
+                raise TimeoutError(label + " simulation-time limit")
         raise TimeoutError(label)
+
+    def wait_stopped(self, since_sim, label):
+        def stopped():
+            recent = [sample for sample in self.speed_samples
+                      if sample[0] > since_sim]
+            return (len(recent) >= 3 and
+                    all(v < 0.035 and w < 0.08 for _, v, w in recent[-3:]))
+        self.until(stopped, 30.0, label + " actual-speed stop", sim_timeout_s=6.0)
+        recent = [sample for sample in self.speed_samples if sample[0] > since_sim]
+        return {"stop_delay_sim_s": recent[-1][0] - since_sim,
+                "last_truth_speeds": recent[-3:]}
 
     def pump(self, seconds):
         deadline = time.monotonic() + seconds
@@ -109,13 +134,15 @@ class Probe:
             self.pump(0.5)
         raise TimeoutError(name + " did not become active")
 
-    def result(self, name, handle, future, target, timeout_s):
+    def result(self, name, handle, future, target, timeout_s,
+               sim_timeout_s):
         if handle is None:
             return {"name": name, "accepted": False, "status": None}
         start_sim = self.clock
         start_wall = time.monotonic()
         try:
-            self.until(future.done, timeout_s, name + " result timeout")
+            self.until(future.done, timeout_s, name + " result timeout",
+                       sim_timeout_s=sim_timeout_s)
             status = future.result().status
             error_code = future.result().result.error_code
         except TimeoutError:
@@ -138,7 +165,10 @@ def main():
     args = parser.parse_args()
     rclpy.init()
     probe = Probe()
-    report = {"checks": {}, "missions": []}
+    required = {"startup", "tf_chain", "nominal_goal", "cancel",
+                "cancel_actual_stop", "unreachable", "scan_dropout_stop",
+                "scan_dropout_actual_stop", "map_to_odom_to_base"}
+    report = {"checks": {}, "missions": [], "required_checks": sorted(required)}
     try:
         probe.until(lambda: probe.clock > 0 and probe.truth is not None and
                     probe.filtered is not None and
@@ -157,9 +187,13 @@ def main():
                                       probe.amcl.pose.pose.position.y]
                                      if probe.amcl else None)
         print("NAV_READY " + json.dumps(report), flush=True)
-        target = (0.2, -0.2, 0.0)
+        pose = probe.truth.pose
+        q = pose.orientation
+        initial_yaw = math.atan2(2 * (q.w * q.z + q.x * q.y),
+                                 1 - 2 * (q.y * q.y + q.z * q.z))
+        target = (pose.position.x, pose.position.y, initial_yaw)
         handle, future = probe.send(target)
-        nominal = probe.result("nominal", handle, future, target, 100.0)
+        nominal = probe.result("nominal", handle, future, target, 100.0, 75.0)
         report["missions"].append(nominal)
         report["checks"]["nominal_goal"] = (nominal["status"] ==
             GoalStatus.STATUS_SUCCEEDED and nominal["goal_error_m"] is not None and
@@ -170,33 +204,48 @@ def main():
         if report["checks"]["nominal_goal"]:
             # A reachable position with a large heading change keeps the
             # controller active long enough to exercise action cancellation.
-            target = (0.2, -0.2, math.pi)
+            target = (target[0], target[1], initial_yaw + math.pi)
+            cancel_speed_start = len(probe.speed_samples)
             handle, future = probe.send(target)
             if handle is not None:
-                probe.pump(0.5)
+                probe.until(lambda: any(v > 0.04 or w > 0.08
+                                        for _, v, w in
+                                        probe.speed_samples[cancel_speed_start:]),
+                            25.0, "cancel goal did not physically move")
+                cancel_clock = probe.clock
                 cancel = handle.cancel_goal_async()
                 probe.until(cancel.done, 10.0, "cancel acknowledgement")
-                cancelled = probe.result("cancel", handle, future, target, 20.0)
+                cancelled = probe.result("cancel", handle, future, target,
+                                         20.0, 15.0)
                 cancelled["cancel_accepted"] = bool(cancel.result().goals_canceling)
                 report["missions"].append(cancelled)
                 report["checks"]["cancel"] = (cancelled["cancel_accepted"] and
                                                 cancelled["status"] ==
                                                 GoalStatus.STATUS_CANCELED)
+                report["cancel_stop"] = probe.wait_stopped(cancel_clock, "cancel")
+                report["checks"]["cancel_actual_stop"] = True
                 print("CANCEL " + json.dumps(cancelled), flush=True)
             target = (0.95, 0.75, 0.0)
             handle, future = probe.send(target)
-            blocked = probe.result("unreachable", handle, future, target, 35.0)
+            blocked = probe.result("unreachable", handle, future, target,
+                                   35.0, 25.0)
             report["missions"].append(blocked)
             report["checks"]["unreachable"] = (blocked["status"] ==
                                                 GoalStatus.STATUS_ABORTED)
             print("UNREACHABLE " + json.dumps(blocked), flush=True)
-            target = (0.2, -0.2, math.pi)
+            target = (report["initial_truth_xy"][0],
+                      report["initial_truth_xy"][1], initial_yaw + math.pi)
             command_start = len(probe.commands)
+            speed_start = len(probe.speed_samples)
             handle, future = probe.send(target)
             if handle is not None:
                 probe.until(lambda: any(abs(v) > 0.04 or abs(w) > 0.08
                                         for _, v, w in probe.commands[command_start:]),
                             20.0, "dropout goal did not command motion")
+                probe.until(lambda: any(v > 0.04 or w > 0.08
+                                        for _, v, w in
+                                        probe.speed_samples[speed_start:]),
+                            20.0, "dropout goal did not physically move")
                 drop_clock = probe.clock
                 message = Bool(data=True)
                 for _ in range(10):
@@ -214,6 +263,8 @@ def main():
                     abs(latest[-1][2]) < 0.05
                 report["checks"]["scan_dropout_stop"] = (during_scans == before_scans and
                                                            stopped)
+                report["dropout_stop"] = probe.wait_stopped(drop_clock, "scan dropout")
+                report["checks"]["scan_dropout_actual_stop"] = True
                 report["scan_dropout"] = {"scans_before": before_scans,
                                            "scans_after": during_scans,
                                            "drop_clock": drop_clock,
@@ -221,7 +272,7 @@ def main():
                 probe.dropout.publish(Bool(data=False))
                 cancel = handle.cancel_goal_async()
                 probe.until(cancel.done, 10.0, "dropout task cancel")
-                probe.result("dropout", handle, future, target, 20.0)
+                probe.result("dropout", handle, future, target, 20.0, 15.0)
                 print("DROPOUT " + json.dumps(report["scan_dropout"]), flush=True)
         report["checks"]["map_to_odom_to_base"] = report["checks"]["tf_chain"]
     except Exception as exc:
@@ -234,12 +285,14 @@ def main():
             "scan_count": probe.scan_count}
         print("NAV_ERROR " + str(exc), flush=True)
     finally:
-        report["passed"] = all(report["checks"].values()) and len(report["checks"]) >= 5
+        report["passed"] = ("error" not in report and
+                            set(report["checks"]) == required and
+                            all(report["checks"].values()))
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print("NAV_REPORT " + json.dumps(report), flush=True)
         probe.node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
     if not report["passed"]:
         raise RuntimeError("Isaac navigation validation incomplete or failed")
 

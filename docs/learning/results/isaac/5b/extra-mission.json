@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "nav2_succeeded": true,
+    "goal_accuracy": true,
+    "multi_metre_motion": true,
+    "amcl_seen": true
+  },
+  "error": null,
+  "passed": true,
+  "target": [
+    1.5,
+    -2.2,
+    0.0
+  ],
+  "start_truth_xy": [
+    -1.3802491426467896,
+    -2.347989559173584
+  ],
+  "end_truth_xy": [
+    1.3922055959701538,
+    -2.320190668106079
+  ],
+  "status": 4,
+  "nav2_error_code": 0,
+  "goal_error_m": 0.16144791804150135,
+  "truth_displacement_m": 2.7725941022847405,
+  "truth_path_m": 2.9364658393434415,
+  "elapsed_sim_s": 25.566666666999993,
+  "elapsed_wall_s": 50.81389323500116
+}

@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "startup": true,
+    "tf_chain": true,
+    "nominal_goal": false,
+    "map_to_odom_to_base": true
+  },
+  "missions": [
+    {
+      "name": "nominal",
+      "accepted": true,
+      "status": 5,
+      "nav2_error_code": 0,
+      "goal_error_m": 2.0760646769023694,
+      "elapsed_wall_s": 11.599495364000177,
+      "elapsed_sim_s": 5.73333333299999,
+      "paths_seen": 12,
+      "truth_xy": [
+        0.389970988035202,
+        -2.267354726791382
+      ]
+    }
+  ],
+  "required_checks": [
+    "cancel",
+    "cancel_actual_stop",
+    "map_to_odom_to_base",
+    "nominal_goal",
+    "scan_dropout_actual_stop",
+    "scan_dropout_stop",
+    "startup",
+    "tf_chain",
+    "unreachable"
+  ],
+  "initial_truth_xy": [
+    0.7172459363937378,
+    -2.440377950668335
+  ],
+  "initial_amcl_xy": [
+    0.68342376460407,
+    -2.4744031656689307
+  ],
+  "passed": false
+}

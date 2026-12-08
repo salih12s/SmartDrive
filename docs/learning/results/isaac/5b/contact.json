@@ -1,0 +1,2413 @@
+{
+  "checks": {
+    "four_wheel_ground_contact": false,
+    "measured_wheel_forces": true,
+    "deliberate_body_collision": true
+  },
+  "stats": {
+    "left": {
+      "samples": 84,
+      "contact_samples": 72,
+      "peak_force_n": 130.66668701171875,
+      "peak_contacts": 3
+    },
+    "right": {
+      "samples": 84,
+      "contact_samples": 74,
+      "peak_force_n": 134.7978057861328,
+      "peak_contacts": 3
+    },
+    "front": {
+      "samples": 84,
+      "contact_samples": 43,
+      "peak_force_n": 145.30140686035156,
+      "peak_contacts": 3
+    },
+    "rear": {
+      "samples": 84,
+      "contact_samples": 84,
+      "peak_force_n": 178.6578826904297,
+      "peak_contacts": 3
+    },
+    "body": {
+      "samples": 84,
+      "contact_samples": 34,
+      "peak_force_n": 60.33864212036133,
+      "peak_contacts": 4
+    }
+  },
+  "contact_rates": {
+    "left": {
+      "static": 1.0,
+      "moving": 0.8125
+    },
+    "right": {
+      "static": 1.0,
+      "moving": 0.8333333333333334
+    },
+    "front": {
+      "static": 0.5,
+      "moving": 0.3958333333333333
+    },
+    "rear": {
+      "static": 1.0,
+      "moving": 1.0
+    }
+  },
+  "first_body_contact_sim_s": 2.8,
+  "samples": [
+    {
+      "sim_s": 0.21666666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 121.97612762451172,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 126.40593719482422,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.035037994384766,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.3,
+      "left": {
+        "contact": true,
+        "force_n": 121.08103942871094,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 126.74369812011719,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 35.79228973388672,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.38333333333333336,
+      "left": {
+        "contact": true,
+        "force_n": 97.06375885009766,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 105.9008560180664,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 24.176603317260742,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 56.460044860839844,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.4666666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 92.16850280761719,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 100.92591857910156,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 29.37869644165039,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 61.25382614135742,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.55,
+      "left": {
+        "contact": true,
+        "force_n": 70.63914489746094,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 78.14876556396484,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 53.029972076416016,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 81.3387451171875,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.6333333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 123.77967834472656,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 124.82100677490234,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 34.83598709106445,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.7166666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 35.19568634033203,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 36.127784729003906,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 95.10923767089844,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 116.1917724609375,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.8,
+      "left": {
+        "contact": true,
+        "force_n": 123.93708038330078,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 125.49984741210938,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 34.30514907836914,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.8833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 21.000625610351562,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 16.991106033325195,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 113.25076293945312,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 130.5491943359375,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 0.9666666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 28.62360382080078,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 34.542545318603516,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 99.30330657958984,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 120.03196716308594,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.05,
+      "left": {
+        "contact": true,
+        "force_n": 119.08557891845703,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 127.96485137939453,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.62881851196289,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.1333333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 123.16417694091797,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 125.74791717529297,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 34.995399475097656,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.2166666666666666,
+      "left": {
+        "contact": true,
+        "force_n": 45.201332092285156,
+        "contacts": 2
+      },
+      "right": {
+        "contact": true,
+        "force_n": 50.96573257446289,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 67.15245056152344,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 118.96088409423828,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.3,
+      "left": {
+        "contact": true,
+        "force_n": 112.02459716796875,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 106.45330047607422,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 64.59022521972656,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.3833333333333333,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 3.9864373207092285,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 131.5803985595703,
+        "contacts": 2
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 150.67254638671875,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.4666666666666666,
+      "left": {
+        "contact": true,
+        "force_n": 18.074750900268555,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 31.761415481567383,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 104.39844512939453,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 126.70891571044922,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.55,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 135.12124633789062,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 148.7251434326172,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.6333333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 40.146697998046875,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 35.683738708496094,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 90.64433288574219,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 114.85751342773438,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.7166666666666666,
+      "left": {
+        "contact": true,
+        "force_n": 122.03787231445312,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 124.73651885986328,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 2
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 35.06120300292969,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.8,
+      "left": {
+        "contact": true,
+        "force_n": 54.988258361816406,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 58.319190979003906,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 70.11349487304688,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 100.0608901977539,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.8833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 120.81502532958984,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 123.81739044189453,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 38.003990173339844,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 1.9666666666666666,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 135.72962951660156,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 151.08615112304688,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.05,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 136.6621551513672,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 149.59152221679688,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.1333333333333333,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 133.19195556640625,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 149.8134002685547,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.216666666666667,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 1.4684252738952637,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 132.74525451660156,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 149.80523681640625,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.3,
+      "left": {
+        "contact": true,
+        "force_n": 3.0775492191314697,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 130.16712951660156,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 144.86634826660156,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.3833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 74.78792572021484,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 62.43498229980469,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 57.81001281738281,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 86.60214233398438,
+        "contacts": 2
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.466666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 117.3597412109375,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 128.9181365966797,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 37.4091682434082,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.55,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 145.30140686035156,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 178.6578826904297,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.6333333333333333,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 135.74002075195312,
+        "contacts": 2
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 161.09088134765625,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.716666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 117.45350646972656,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 128.53973388671875,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 0.1714315414428711,
+        "contacts": 2
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 39.21827697753906,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 0
+      }
+    },
+    {
+      "sim_s": 2.8,
+      "left": {
+        "contact": true,
+        "force_n": 76.38040924072266,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 66.74436950683594,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 109.64488220214844,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 60.33864212036133,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 2.8833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 107.33958435058594,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 86.84481048583984,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.9670639038086,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.73716354370117,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 2.966666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 108.92313385009766,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 99.1430892944336,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 78.2179183959961,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 54.93117904663086,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.05,
+      "left": {
+        "contact": true,
+        "force_n": 93.31681823730469,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 109.51025390625,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 81.32429504394531,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 55.19536590576172,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.1333333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 93.23916625976562,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 109.7428970336914,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 81.30464172363281,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 54.98643112182617,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.216666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 85.1299819946289,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 107.44877624511719,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 1.269303321838379,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 86.75968933105469,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 54.2481689453125,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.3,
+      "left": {
+        "contact": true,
+        "force_n": 93.12268829345703,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 109.80879211425781,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 79.62338256835938,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 49.89800262451172,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.3833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 93.31356811523438,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 110.31939697265625,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 79.13787841796875,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.00306701660156,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.466666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 93.00102233886719,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 109.34041595458984,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 81.2159194946289,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.719512939453125,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.55,
+      "left": {
+        "contact": true,
+        "force_n": 86.58060455322266,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 97.96558380126953,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 90.25223541259766,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.121009826660156,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.6333333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 93.50120544433594,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.39703369140625,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.2686996459961,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.98906707763672,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.716666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 92.06884002685547,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 101.25218963623047,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 86.31266021728516,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 55.15580368041992,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.8,
+      "left": {
+        "contact": true,
+        "force_n": 93.2518310546875,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.79358673095703,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.26445770263672,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 54.01240921020508,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.8833333333333333,
+      "left": {
+        "contact": true,
+        "force_n": 93.79562377929688,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.83992767333984,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.9293441772461,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.9200325012207,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 3.966666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 93.61219787597656,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.84288787841797,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.97799682617188,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.965667724609375,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.05,
+      "left": {
+        "contact": true,
+        "force_n": 93.5742416381836,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 101.26179504394531,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.6998519897461,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.04170227050781,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.133333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 91.61735534667969,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 100.97051239013672,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.97046661376953,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 49.938507080078125,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.216666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 105.28411865234375,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 91.09233856201172,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.16413116455078,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 54.008968353271484,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.3,
+      "left": {
+        "contact": true,
+        "force_n": 93.84883117675781,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 103.07466888427734,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 82.6231689453125,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.15125274658203,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.383333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 98.86896514892578,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 96.8788070678711,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.53160095214844,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.994327545166016,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.466666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 93.40422821044922,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.73561096191406,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 84.25873565673828,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.97183609008789,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.55,
+      "left": {
+        "contact": true,
+        "force_n": 93.4372787475586,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.86570739746094,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 82.87761688232422,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.14248275756836,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.633333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 93.60812377929688,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 103.02806854248047,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.93095397949219,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.9668083190918,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.716666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 92.49752044677734,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.04642486572266,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.87208557128906,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 49.96467971801758,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.8,
+      "left": {
+        "contact": true,
+        "force_n": 117.13375091552734,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 134.7978057861328,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 54.948421478271484,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 51.985191345214844,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.883333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 48.295265197753906,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 38.56692123413086,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 43.18672561645508,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 138.28822326660156,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 50.03129196166992,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 4.966666666666667,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 89.56192016601562,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 176.04737854003906,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 38.455692291259766,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.05,
+      "left": {
+        "contact": true,
+        "force_n": 92.81900024414062,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 89.73530578613281,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 13.115789413452148,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 89.24408721923828,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 46.142799377441406,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.133333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 96.98090362548828,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 100.77835083007812,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 83.26766204833984,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 53.936744689941406,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.216666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 100.59120178222656,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 102.9930191040039,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 21.697751998901367,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 58.39156723022461,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.3,
+      "left": {
+        "contact": true,
+        "force_n": 78.9383316040039,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 70.04478454589844,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 53.410648345947266,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 81.2308349609375,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 0.562423050403595,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.383333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 48.57147979736328,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 47.61522674560547,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 80.39026641845703,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 105.86672973632812,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.466666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 128.0177001953125,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 118.88610076904297,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.92963409423828,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.55,
+      "left": {
+        "contact": true,
+        "force_n": 23.339757919311523,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 19.25935935974121,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 110.51758575439453,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 129.25411987304688,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.633333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 105.824951171875,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 104.32256317138672,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 18.596561431884766,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 55.05728530883789,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.716666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 126.08567810058594,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 120.31349182128906,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 38.3941650390625,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.8,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 3.6578896045684814,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 132.1583251953125,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 147.85299682617188,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.883333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 99.85262298583984,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 115.86691284179688,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 17.1179256439209,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 50.65952682495117,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 5.966666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 127.5237045288086,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 120.07776641845703,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.460384368896484,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.05,
+      "left": {
+        "contact": true,
+        "force_n": 91.99466705322266,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 105.28536987304688,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 25.97983741760254,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 60.476463317871094,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 2.5913097858428955,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.133333333333334,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 135.24374389648438,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 149.26870727539062,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.216666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 91.59123992919922,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 105.08892059326172,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 25.24152946472168,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 62.5334358215332,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.3,
+      "left": {
+        "contact": true,
+        "force_n": 119.67784118652344,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 108.75016784667969,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 10.187202453613281,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 44.57857131958008,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.383333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 130.66668701171875,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 115.66957092285156,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 37.639625549316406,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.466666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 118.11568450927734,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 129.4508056640625,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.91694641113281,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.55,
+      "left": {
+        "contact": true,
+        "force_n": 120.53640747070312,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 114.47713470458984,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 3.4751601219177246,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 43.672088623046875,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 2.5858054161071777,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.633333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 110.34757232666016,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 126.96320343017578,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 5.618628025054932,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 41.20622634887695,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.716666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 106.24724578857422,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 101.15022277832031,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 21.122909545898438,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 54.90727615356445,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.8,
+      "left": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "right": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 130.9429931640625,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 152.93765258789062,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 4.6815690994262695,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.883333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 95.47891235351562,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 111.7890625,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 21.629487991333008,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 54.77928924560547,
+        "contacts": 3
+      },
+      "body": {
+        "contact": true,
+        "force_n": 0.8814771175384521,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 6.966666666666667,
+      "left": {
+        "contact": true,
+        "force_n": 124.5943832397461,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 123.6611328125,
+        "contacts": 3
+      },
+      "front": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 36.07273483276367,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 7.05,
+      "left": {
+        "contact": true,
+        "force_n": 105.20085906982422,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 111.14337921142578,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 15.334115028381348,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 51.952362060546875,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    },
+    {
+      "sim_s": 7.133333333333334,
+      "left": {
+        "contact": true,
+        "force_n": 122.86075592041016,
+        "contacts": 3
+      },
+      "right": {
+        "contact": true,
+        "force_n": 111.30216979980469,
+        "contacts": 3
+      },
+      "front": {
+        "contact": true,
+        "force_n": 8.08922004699707,
+        "contacts": 3
+      },
+      "rear": {
+        "contact": true,
+        "force_n": 42.32487106323242,
+        "contacts": 3
+      },
+      "body": {
+        "contact": false,
+        "force_n": 0.0,
+        "contacts": 4
+      }
+    }
+  ],
+  "passed": false
+}

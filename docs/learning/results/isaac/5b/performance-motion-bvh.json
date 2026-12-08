@@ -1,0 +1,1727 @@
+{
+  "completed": true,
+  "camera_enabled": false,
+  "motion_bvh_enabled": true,
+  "proximity_guard_enabled": false,
+  "frames": 18553,
+  "wall_s": 720.0309999999954,
+  "sim_s": 309.2166666666667,
+  "fps": 25.76694614537446,
+  "real_time_factor": 0.42944910242290774,
+  "gpu_samples": [
+    {
+      "wall_s": 34264.203,
+      "vram_used_mib": 2457.0,
+      "gpu_util_percent": 44.0
+    },
+    {
+      "wall_s": 34266.265,
+      "vram_used_mib": 2458.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34268.328,
+      "vram_used_mib": 2464.0,
+      "gpu_util_percent": 21.0
+    },
+    {
+      "wall_s": 34270.39,
+      "vram_used_mib": 2459.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34272.5,
+      "vram_used_mib": 2444.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34274.609,
+      "vram_used_mib": 2458.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34276.671,
+      "vram_used_mib": 2462.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34278.812,
+      "vram_used_mib": 2481.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34280.906,
+      "vram_used_mib": 2460.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34283.031,
+      "vram_used_mib": 2473.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34285.109,
+      "vram_used_mib": 2480.0,
+      "gpu_util_percent": 8.0
+    },
+    {
+      "wall_s": 34287.25,
+      "vram_used_mib": 2488.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34289.343,
+      "vram_used_mib": 2481.0,
+      "gpu_util_percent": 21.0
+    },
+    {
+      "wall_s": 34291.437,
+      "vram_used_mib": 2464.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34293.531,
+      "vram_used_mib": 2461.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34295.609,
+      "vram_used_mib": 2471.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34297.703,
+      "vram_used_mib": 2470.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34299.781,
+      "vram_used_mib": 2470.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34301.859,
+      "vram_used_mib": 2479.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34303.968,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34306.078,
+      "vram_used_mib": 2320.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34308.203,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34310.328,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34312.468,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34314.546,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 8.0
+    },
+    {
+      "wall_s": 34316.671,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34318.812,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34320.89,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34323.015,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34325.078,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34327.187,
+      "vram_used_mib": 2330.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34329.296,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34331.39,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34333.5,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34335.609,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34337.75,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34339.859,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34341.937,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34344.062,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34346.187,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34348.312,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34350.39,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34352.5,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34354.64,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34356.734,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34358.875,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34360.968,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34363.109,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34365.234,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34367.375,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34369.437,
+      "vram_used_mib": 2315.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34371.515,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34373.609,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34375.703,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34377.796,
+      "vram_used_mib": 2315.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34379.953,
+      "vram_used_mib": 2329.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34382.062,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34384.187,
+      "vram_used_mib": 2323.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34386.312,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34388.453,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34390.546,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34392.703,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 5.0
+    },
+    {
+      "wall_s": 34394.812,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34396.937,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34399.0,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34401.062,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34403.156,
+      "vram_used_mib": 2321.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34405.265,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34407.328,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34409.421,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34411.515,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34413.625,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 24.0
+    },
+    {
+      "wall_s": 34415.75,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34417.89,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34420.031,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34422.093,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34424.218,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34426.328,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34428.468,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 5.0
+    },
+    {
+      "wall_s": 34430.593,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34432.703,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34434.796,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34436.875,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34439.0,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34441.125,
+      "vram_used_mib": 2293.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34443.234,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34445.343,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34447.453,
+      "vram_used_mib": 2325.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34449.578,
+      "vram_used_mib": 2333.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34451.718,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34453.859,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34455.937,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34458.078,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34460.187,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34462.265,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34464.39,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34466.515,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34468.64,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34470.734,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34472.859,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34474.921,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34477.031,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34479.156,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34481.265,
+      "vram_used_mib": 2287.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34483.406,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34485.5,
+      "vram_used_mib": 2287.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34487.625,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34489.75,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34491.843,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34493.968,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34496.078,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34498.14,
+      "vram_used_mib": 2294.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34500.25,
+      "vram_used_mib": 2286.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34502.375,
+      "vram_used_mib": 2294.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34504.515,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34506.656,
+      "vram_used_mib": 2292.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34508.781,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34510.89,
+      "vram_used_mib": 2289.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34513.015,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34515.109,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34517.25,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34519.328,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34521.437,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34523.546,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34525.64,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34527.765,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34529.859,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34531.968,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34534.046,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34536.187,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34538.312,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34540.39,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34542.453,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34544.531,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34546.64,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34548.734,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34550.828,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34552.921,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34555.046,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34557.171,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34559.312,
+      "vram_used_mib": 2295.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34561.39,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34563.468,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34565.578,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34567.718,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34569.765,
+      "vram_used_mib": 2321.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34571.906,
+      "vram_used_mib": 2329.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34574.031,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34576.093,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34578.187,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34580.328,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34582.468,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34584.546,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34586.687,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34588.828,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34590.937,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34593.031,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34595.14,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34597.296,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34599.406,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34601.515,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34603.656,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34605.781,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34607.859,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34609.968,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 8.0
+    },
+    {
+      "wall_s": 34612.109,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34614.218,
+      "vram_used_mib": 2287.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34616.296,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34618.39,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34620.515,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 24.0
+    },
+    {
+      "wall_s": 34622.625,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34624.718,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34626.828,
+      "vram_used_mib": 2333.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34628.921,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34631.046,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34633.171,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34635.281,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34637.421,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34639.562,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34641.64,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34643.75,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34645.875,
+      "vram_used_mib": 2320.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34647.984,
+      "vram_used_mib": 2315.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34650.078,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 21.0
+    },
+    {
+      "wall_s": 34652.218,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34654.265,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34656.343,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 22.0
+    },
+    {
+      "wall_s": 34658.468,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34660.609,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34662.75,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 5.0
+    },
+    {
+      "wall_s": 34664.875,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34667.0,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34669.125,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34671.25,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34673.375,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34675.5,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34677.609,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34679.734,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34681.843,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34683.984,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34686.062,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34688.187,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34690.296,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34692.421,
+      "vram_used_mib": 2325.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34694.546,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34696.671,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34698.781,
+      "vram_used_mib": 2321.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34700.875,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34702.968,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34705.109,
+      "vram_used_mib": 2326.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34707.218,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34709.281,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34711.328,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34713.421,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34715.546,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34717.703,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34719.812,
+      "vram_used_mib": 2324.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34721.937,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34724.015,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34726.156,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34728.265,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34730.39,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34732.515,
+      "vram_used_mib": 2329.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34734.656,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34736.75,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 21.0
+    },
+    {
+      "wall_s": 34738.796,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34740.906,
+      "vram_used_mib": 2327.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34743.046,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34745.187,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34747.296,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34749.39,
+      "vram_used_mib": 2294.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34751.484,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34753.562,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34755.687,
+      "vram_used_mib": 2291.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34757.796,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34759.89,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34762.015,
+      "vram_used_mib": 2308.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34764.156,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34766.265,
+      "vram_used_mib": 2329.0,
+      "gpu_util_percent": 8.0
+    },
+    {
+      "wall_s": 34768.39,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34770.468,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34772.531,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34774.656,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34776.734,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34778.796,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34780.859,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34782.984,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34785.078,
+      "vram_used_mib": 2317.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34787.171,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34789.296,
+      "vram_used_mib": 2293.0,
+      "gpu_util_percent": 22.0
+    },
+    {
+      "wall_s": 34791.359,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34793.453,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34795.515,
+      "vram_used_mib": 2305.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34797.656,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34799.75,
+      "vram_used_mib": 2320.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34801.89,
+      "vram_used_mib": 2320.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34803.968,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 8.0
+    },
+    {
+      "wall_s": 34806.078,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34808.187,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34810.312,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34812.437,
+      "vram_used_mib": 2282.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34814.562,
+      "vram_used_mib": 2283.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34816.671,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34818.765,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34820.828,
+      "vram_used_mib": 2310.0,
+      "gpu_util_percent": 19.0
+    },
+    {
+      "wall_s": 34822.953,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34825.062,
+      "vram_used_mib": 2292.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34827.187,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34829.265,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34831.328,
+      "vram_used_mib": 2307.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34833.453,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34835.578,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 21.0
+    },
+    {
+      "wall_s": 34837.718,
+      "vram_used_mib": 2349.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34839.812,
+      "vram_used_mib": 2480.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34841.875,
+      "vram_used_mib": 2487.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34843.984,
+      "vram_used_mib": 2541.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34846.062,
+      "vram_used_mib": 2518.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34848.171,
+      "vram_used_mib": 2545.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34850.296,
+      "vram_used_mib": 2412.0,
+      "gpu_util_percent": 6.0
+    },
+    {
+      "wall_s": 34852.406,
+      "vram_used_mib": 2424.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34854.5,
+      "vram_used_mib": 2342.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34856.578,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34858.671,
+      "vram_used_mib": 2332.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34860.828,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34862.953,
+      "vram_used_mib": 2331.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34865.046,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34867.203,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34869.328,
+      "vram_used_mib": 2330.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34871.468,
+      "vram_used_mib": 2314.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34873.593,
+      "vram_used_mib": 2332.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34875.671,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34877.781,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34879.906,
+      "vram_used_mib": 2319.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34882.0,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34884.062,
+      "vram_used_mib": 2318.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34886.187,
+      "vram_used_mib": 2309.0,
+      "gpu_util_percent": 17.0
+    },
+    {
+      "wall_s": 34888.281,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34890.375,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 5.0
+    },
+    {
+      "wall_s": 34892.515,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34894.656,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34896.765,
+      "vram_used_mib": 2291.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34898.89,
+      "vram_used_mib": 2312.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34901.0,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34903.109,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34905.25,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34907.421,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34909.546,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34911.64,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 16.0
+    },
+    {
+      "wall_s": 34913.75,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34915.89,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34918.031,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34920.156,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34922.25,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34924.328,
+      "vram_used_mib": 2333.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34926.437,
+      "vram_used_mib": 2311.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34928.578,
+      "vram_used_mib": 2302.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34930.718,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34932.843,
+      "vram_used_mib": 2289.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34934.937,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34937.046,
+      "vram_used_mib": 2303.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34939.14,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34941.25,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34943.39,
+      "vram_used_mib": 2304.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34945.5,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 24.0
+    },
+    {
+      "wall_s": 34947.593,
+      "vram_used_mib": 2322.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34949.656,
+      "vram_used_mib": 2306.0,
+      "gpu_util_percent": 15.0
+    },
+    {
+      "wall_s": 34951.765,
+      "vram_used_mib": 2328.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34953.859,
+      "vram_used_mib": 2316.0,
+      "gpu_util_percent": 11.0
+    },
+    {
+      "wall_s": 34955.937,
+      "vram_used_mib": 2313.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34958.015,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34960.109,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 7.0
+    },
+    {
+      "wall_s": 34962.187,
+      "vram_used_mib": 2286.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34964.328,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 9.0
+    },
+    {
+      "wall_s": 34966.437,
+      "vram_used_mib": 2294.0,
+      "gpu_util_percent": 20.0
+    },
+    {
+      "wall_s": 34968.546,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 14.0
+    },
+    {
+      "wall_s": 34970.609,
+      "vram_used_mib": 2299.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34972.734,
+      "vram_used_mib": 2298.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34974.859,
+      "vram_used_mib": 2315.0,
+      "gpu_util_percent": 12.0
+    },
+    {
+      "wall_s": 34976.968,
+      "vram_used_mib": 2297.0,
+      "gpu_util_percent": 10.0
+    },
+    {
+      "wall_s": 34979.062,
+      "vram_used_mib": 2301.0,
+      "gpu_util_percent": 13.0
+    },
+    {
+      "wall_s": 34981.171,
+      "vram_used_mib": 2295.0,
+      "gpu_util_percent": 18.0
+    },
+    {
+      "wall_s": 34983.312,
+      "vram_used_mib": 2300.0,
+      "gpu_util_percent": 10.0
+    }
+  ],
+  "peak_vram_mib": 2545.0,
+  "peak_gpu_util_percent": 44.0,
+  "commands": 1405,
+  "scans": 3093
+}
