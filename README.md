@@ -231,6 +231,9 @@ missions, moving obstacle detection and replanning, actual robot speed after
 cancel or scan loss, PhysX wheel contacts, and virtual low obstacle protection.
 Isaac navigation uses Smac 2D after a measured Navfn `NO_VALID_PATH` failure;
 Gazebo and STM32 retain their existing planner settings.
+The live Motion BVH cart run passed the LiDAR, costmap, replanning and goal
+checks; the strict four-wheel PhysX contact check still fails at the front
+caster, and the ten-mission series retains its first timeout.
 Missing checks or exceptions make a report fail. See the [Turkish 5B guide](docs/learning/milestone-05-isaac-sim.md#milestone-5b-güvenilirlik-ve-kabul-ölçümleri)
 and [5B measured results](docs/learning/results/isaac/5b/report.md).
 The Isaac, Gazebo and STM32 backends remain separate; no physical card test is

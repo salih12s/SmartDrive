@@ -89,6 +89,8 @@ RTX 5060'ın 8 GB sınırında navigasyon için kamera grafiği `-NoCamera` ile 
 
 RTX LiDAR'ın hareketli nesnelerde ışın zamanlamasını doğru işleyebilmesi için `-MotionBVH` seçeneği eklendi. [Isaac Sim 6.2 RTX sensör dokümanı](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_rtx.html) Motion BVH'nin varsayılan olarak kapalı olduğunu ve bellek/işleme maliyeti getirdiğini belirtir. Bu yüzden 8 GB kartta açık ve kapalı koşuların ayrı VRAM/FPS ölçümü gerekir. [Hareketli engel probu](../../tools/isaac/moving_obstacle_test.py), cart'ın USD pozu ile LiDAR dönüşünü, global costmap hücresini, yeni planı ve görevin gerçek pozunu birlikte arar. Yalnızca nesnenin hareket etmesi yeniden planlama başarısı sayılmaz.
 
+Canlı Motion BVH tekrarında bu zincirin 5/5 kontrolü geçti: cart 2,8 m hareket etti, LiDAR ve costmap tarafından algılandı, yol engel çevresinde yeniden planlandı ve Nav2 hedefe 0,232 m gerçek hata ile ulaştı. Süre 32,85 s simülasyon ve 63,98 s duvardı. [Ham başarı raporu](results/isaac/5b/moving-loop-retest.json) ile [önceki başarısız deneme](results/isaac/5b/moving-loop-first-threshold-failed.json) ayrı saklanır. Tek başarılı koşu, farklı cart fazlarındaki güvenilirlik için yeterli istatistik değildir.
+
 İlk uzun Isaac Nav2 serisinde Navfn planner, serbest alt koridor çizgisinde bile `NO_VALID_PATH (208)` verdi; günlüğünde “legal potential bulunduğu halde plan oluşturulamadı” hatası vardı. [Factory launch](../../src/smartdrive_navigation/launch/factory.launch.py) bu nedenle **yalnız Isaac** için [Jazzy Smac Planner 2D](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/planners_plugins/smac/smac_2d/configuring_smac_2d/) seçer. Gazebo ve STM32 hâlâ mevcut Navfn yapılandırmasını kullanır. Yerel bağımlılık çıkarımında `libompl.so.18` `$PWD/build/navigation/deps/root/opt/ros/jazzy/lib/x86_64-linux-gnu` dizinindedir; Smac kullanılan terminalde bu dizin `LD_LIBRARY_PATH` başına eklenir. Normal sistem kurulumu kütüphane yolunu zaten sağlamalıdır. Planner değişikliği geçişi kanıtlamak için gerçek uzun hedef koşusuna tabidir.
 
 [PhysX temas probu](../../tools/isaac/contact_probe.py), her tahrik ve destek tekeri ile gövdeye ayrı sensör koyar; durağan ve hareketli örneklerde temas oranını, temas sayısını ve tepe kuvveti ölçer. [Isaac Sim 6.2 Contact Sensor API](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_physics_contact.html) bu alanları sağlar. Dört nokta için durağan örneklerin en az %90'ında ve hareketli örneklerin en az %70'inde temas aranır. Tek bir anda görülen kuvvet sürekli denge kanıtı değildir.
@@ -98,7 +100,18 @@ RevF1'in 2B LiDAR'ı öne bakar ve 270° tarama yayı arka 90° bölgeyi bırak�
 WSL'de ROS 2 Jazzy ve çalışma alanı kaynaklandıktan, `ROS_DOMAIN_ID=47`, `RMW_IMPLEMENTATION=rmw_fastrtps_cpp` ve `FASTRTPS_DEFAULT_PROFILES_FILE=$PWD/build/isaac/fastdds.xml` ayarlandıktan sonra örnek komutlar:
 
 ```bash
-export LD_LIBRARY_PATH="$PWD/build/navigation/deps/root/opt/ros/jazzy/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
+source /opt/ros/jazzy/setup.bash
+source build/hardware/ros-install/setup.bash
+export ROS_DOMAIN_ID=47 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+export FASTRTPS_DEFAULT_PROFILES_FILE="$PWD/build/isaac/fastdds.xml"
+# Bu çalışma alanında Nav2, sistem kurulumundan ayrı çıkarılmıştır.
+deps="$PWD/build/navigation/deps/root"
+if [ -d "$deps/opt/ros/jazzy" ]; then
+  export AMENT_PREFIX_PATH="$deps/opt/ros/jazzy:$AMENT_PREFIX_PATH"
+  export PYTHONPATH="$deps/opt/ros/jazzy/lib/python3.12/site-packages:$PYTHONPATH"
+  export LD_LIBRARY_PATH="$deps/usr/lib:$deps/usr/lib/x86_64-linux-gnu:$deps/opt/ros/jazzy/lib:$deps/opt/ros/jazzy/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
+  export PATH="$deps/opt/ros/jazzy/bin:$PATH"
+fi
 ```
 
 ```bash
