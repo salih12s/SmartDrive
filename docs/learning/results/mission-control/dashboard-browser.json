@@ -1,0 +1,11 @@
+{
+  "category": "Real Edge browser + live Mission Control API/ROS telemetry",
+  "checks": {
+    "authenticated_dashboard": true,
+    "live_ros_map": true,
+    "real_backend_label": true,
+    "responsive_capture": true
+  },
+  "error": null,
+  "passed": true
+}

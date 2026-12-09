@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartdrive
+      POSTGRES_USER: smartdrive
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - mission_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartdrive -d smartdrive"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./server/MissionControl.Api
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=smartdrive;Username=smartdrive;Password=${POSTGRES_PASSWORD}
+      Mission__Backend: ${MISSION_BACKEND:-gazebo}
+      Mission__OperatorKey: ${MISSION_OPERATOR_KEY:?set MISSION_OPERATOR_KEY in .env}
+      Mission__GatewayKey: ${MISSION_GATEWAY_KEY:?set MISSION_GATEWAY_KEY in .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:3000:80"
+volumes:
+  mission_db:

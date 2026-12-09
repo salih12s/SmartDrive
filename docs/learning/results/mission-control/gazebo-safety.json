@@ -1,0 +1,20 @@
+{
+  "category": "REAL Gazebo/Nav2 Mission Control safety scenarios",
+  "checks": {
+    "moving_before_cancel": true,
+    "cancelled_and_disarmed": true,
+    "measured_stop_after_cancel": true,
+    "unreachable_nav2_aborted": true,
+    "failure_disarmed": true
+  },
+  "error": null,
+  "passed": true,
+  "cancel_mission_id": "0274e569-c9d3-4589-ba4f-7377a73d1bce",
+  "stop_wall_s": 3.0909587539999848,
+  "final_linear_speed_mps": -0.0014076606998969677,
+  "unreachable_mission_id": "00d97e55-db70-4e83-b018-35ec74e25bcc",
+  "unreachable_result": {
+    "state": "FAILED",
+    "reason": "Nav2 ABORTED: 204"
+  }
+}

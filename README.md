@@ -238,3 +238,19 @@ Missing checks or exceptions make a report fail. See the [Turkish 5B guide](docs
 and [5B measured results](docs/learning/results/isaac/5b/report.md).
 The Isaac, Gazebo and STM32 backends remain separate; no physical card test is
 claimed.
+
+### Milestone 6 Mission Control
+
+The single-robot RevF1 Mission Control runs an ASP.NET Core/EF Core API with
+PostgreSQL, a React/TypeScript operator panel and a Python ROS 2 gateway. Tasks
+are queued by priority, navigate via Nav2, pause for operator load/unload
+confirmation, and record outcomes and durations. SignalR updates the live
+dashboard from real ROS map, pose, route, speed and diagnostics. Reconnects and
+process restarts require explicit operator re-arm; the dashboard cannot send
+motor commands. The STM32 backend is excluded from simulation mission dispatch.
+See the [setup guide](mission-control/README.md), [Turkish architecture and
+education](docs/learning/milestone-06-mission-control.md), [test report](docs/learning/results/mission-control/report.md),
+and [desktop](docs/learning/figures/mission-control/dashboard-desktop.png) /
+[mobile](docs/learning/figures/mission-control/dashboard-mobile.png) captures.
+Milestone 5B's failed long-run series, front caster contact gap and intermittent
+Gazebo issue remain open; no physical STM32 validation is claimed.

@@ -65,6 +65,11 @@ def factory(context, share):
     hardware = backend == 'stm32'
     isaac = backend == 'isaac'
     sim_time = not hardware
+    # A live, latched identity guards Mission Control from attaching its
+    # simulation goal dispatcher to a physical STM32 launch by mistake.
+    identity = Node(package='smartdrive_navigation', executable='backend_identity.py',
+                    name='smartdrive_backend_identity', output='screen',
+                    parameters=[{'backend': backend}])
 
     def manager(group, names):
         return Node(
@@ -210,7 +215,7 @@ def factory(context, share):
                                  ('revf1_factory.rviz' if revf1 else 'factory.rviz'))],
             parameters=[{'use_sim_time': sim_time}],
         ))
-    return actions
+    return [identity, *actions]
 
 
 def generate_launch_description():

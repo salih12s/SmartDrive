@@ -1,0 +1,36 @@
+{
+  "category": "API + PostgreSQL + emulated gateway",
+  "checks": {
+    "authentication": true,
+    "physical_backend_rejected": true,
+    "reconnect_disarmed": true,
+    "idempotency": true,
+    "concurrent_assignment_prevented": true,
+    "pickup_command": true,
+    "feedback": true,
+    "load_wait": true,
+    "dropoff_command": true,
+    "unload_wait": true,
+    "completed_and_history": true,
+    "priority_queue": true,
+    "cancel_command_and_disarm": true,
+    "stale_result_ignored": true,
+    "no_automatic_next_after_cancel": true,
+    "unreachable_failed_and_disarmed": true,
+    "reconnect_fails_active_and_disarms": true,
+    "no_automatic_motion_on_reconnect": true,
+    "explicit_rearm_dispatch": true,
+    "heartbeat_timeout": true,
+    "diagnostic_fault_latched": true
+  },
+  "error": null,
+  "passed": true,
+  "ids": {
+    "completed": "cb5c59ab-a537-46fb-8a40-1e133b4a8c52",
+    "cancelled": "4928d28c-9433-4230-b264-3f39356e0389",
+    "unreachable": "332c603d-596f-4cff-9a78-b3bdeeb61519",
+    "reconnected": "bb7b1457-655a-435a-88fe-40a06dd20cd2",
+    "timed_out": "bdeb34db-5c85-4646-a8cf-ace1d5685f56",
+    "diagnostic_fault": "4f59e90c-064a-4b80-84a3-b27c67915cb9"
+  }
+}

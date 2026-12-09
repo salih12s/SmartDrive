@@ -1,0 +1,60 @@
+{
+  "category": "REAL Gazebo Harmonic + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [
+    {
+      "index": 1,
+      "pickup": "pickup-west",
+      "dropoff": "dropoff-east",
+      "passed": true,
+      "checks": {
+        "pickup_nav2": true,
+        "dropoff_nav2": true,
+        "telemetry_from_ros": true,
+        "map_from_ros": true,
+        "operator_confirmations": true
+      },
+      "error": null,
+      "mission_id": "f1909153-1a0b-4035-b117-e54775b56d21",
+      "pickup_wall_s": 2.035105762999592,
+      "pickup_error_amcl_m": 0.18927518366656318,
+      "dropoff_wall_s": 68.88905533000025,
+      "dropoff_error_amcl_m": 0.19943259163944235,
+      "task_duration_wall_s": 71.00983861800023,
+      "started_at": "2026-12-09T00:01:23.752347Z",
+      "completed_at": "2026-12-09T00:02:34.737937Z",
+      "start_pose_amcl_xy": [
+        -2.5131397707215335,
+        -1.5192545496246357
+      ],
+      "end_pose_amcl_xy": [
+        2.975967900029143,
+        -1.5526029426124266
+      ]
+    },
+    {
+      "index": 2,
+      "pickup": "pickup-east",
+      "dropoff": "dropoff-west",
+      "passed": false,
+      "checks": {
+        "pickup_nav2": true
+      },
+      "error": "KeyboardInterrupt: ",
+      "mission_id": "92bb0594-8893-42de-8ace-41950f20d48d",
+      "pickup_wall_s": 1.0234615409999606,
+      "pickup_error_amcl_m": 0.19943259158436547
+    }
+  ],
+  "required": 3,
+  "error": null,
+  "passed": false,
+  "startup": {
+    "backend": "gazebo",
+    "robot_status": "IDLE",
+    "map_available": true,
+    "pose_xy": [
+      -2.5131397707215335,
+      -1.5192545496246357
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "category": "REAL Gazebo + API outage/reconnect",
+  "checks": {
+    "moving_before_outage": true,
+    "mission_failed_after_restart": true,
+    "robot_disarmed_after_restart": true,
+    "new_session_requires_rearm": true,
+    "measured_stop_after_outage": true
+  },
+  "error": null,
+  "passed": true,
+  "mission_id": "7ebaa10d-01bd-40bc-9b66-9caac0f7ae52",
+  "speed_before_mps": 0.3010451200200285,
+  "speed_after_mps": -1.4101010588280989e-05,
+  "mission_state": "FAILED"
+}

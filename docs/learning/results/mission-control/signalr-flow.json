@@ -1,0 +1,10 @@
+{
+  "category": "SignalR + PostgreSQL/API integration",
+  "checks": {
+    "authenticated_connection": true,
+    "api_write": true,
+    "live_change_event": true
+  },
+  "error": null,
+  "passed": true
+}

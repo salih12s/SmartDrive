@@ -1,0 +1,7 @@
+{
+  "category": "REAL Gazebo Harmonic + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [],
+  "required": 3,
+  "error": "KeyboardInterrupt: ",
+  "passed": false
+}
