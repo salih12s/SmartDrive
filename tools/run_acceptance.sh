@@ -221,8 +221,53 @@ PY
         else
             map="${SMARTDRIVE_MAP:-$root/src/smartdrive_navigation/maps/factory.yaml}"
         fi
-        exec ros2 launch smartdrive_navigation factory.launch.py backend:="$profile" robot_variant:=revf1 \
-            mode:="$mode" map:="$map" headless:="$headless" rviz:="$rviz"
+        exec python3 - ros2 launch smartdrive_navigation factory.launch.py backend:="$profile" robot_variant:=revf1 \
+            mode:="$mode" map:="$map" headless:="$headless" rviz:="$rviz" <<'PY'
+import os
+import signal
+import subprocess
+import sys
+import time
+
+# ROS launch can exit on startup errors while its children keep running.
+# Only this supervisor keeps the acceptance lock, until its process group stops.
+stop_signal = None
+
+def request_stop(signum, _frame):
+    global stop_signal
+    stop_signal = signum
+
+signal.signal(signal.SIGINT, request_stop)
+signal.signal(signal.SIGTERM, request_stop)
+process = subprocess.Popen(sys.argv[1:], start_new_session=True, close_fds=True)
+
+def signal_group(signum):
+    try:
+        os.killpg(process.pid, signum)
+    except ProcessLookupError:
+        return False
+    return True
+
+while process.poll() is None and stop_signal is None:
+    time.sleep(0.1)
+
+for signum, grace in ((stop_signal or signal.SIGINT, 5), (signal.SIGTERM, 3)):
+    if not signal_group(signum):
+        break
+    deadline = time.monotonic() + grace
+    while time.monotonic() < deadline and signal_group(0):
+        process.poll()
+        time.sleep(0.1)
+    if not signal_group(0):
+        break
+else:
+    signal_group(signal.SIGKILL)
+
+status = process.wait()
+if stop_signal is not None:
+    raise SystemExit(128 + stop_signal)
+raise SystemExit(status if status >= 0 else 128 - status)
+PY
         ;;
     gateway)
         lock "$profile-gateway"
