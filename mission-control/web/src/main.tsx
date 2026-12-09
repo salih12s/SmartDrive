@@ -1,9 +1,10 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HubConnectionBuilder, HubConnectionState } from '@microsoft/signalr';
 import { MapView } from './MapView';
+import { Icon } from './Icon';
 import type { CameraMode, Quality } from './Factory3D';
-import { activeStates, duration, labels } from './types';
+import { activeStates, duration, labels, routeToStation } from './types';
 import type { Grid, Mission, Robot, Snapshot } from './types';
 import './style.css';
 
@@ -52,6 +53,25 @@ function App() {
   const [focusId, setFocusId] = useState<string | null>(null);
   const [zoomStep, setZoomStep] = useState(0);
   const [resetToken, setResetToken] = useState(0);
+  const [collapsed, setCollapsed] = useState(false);
+  const [inspector, setInspector] = useState<'tasks' | 'robot' | 'health'>('tasks');
+  const [records, setRecords] = useState<'queue' | 'history' | 'events'>('queue');
+  const [recordsOpen, setRecordsOpen] = useState(true);
+  const [full, setFull] = useState(false);
+  const factory = useRef<HTMLElement>(null);
+  const inspectorPanel = useRef<HTMLElement>(null);
+  const recordsPanel = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function syncFullscreen() { if (!document.fullscreenElement) setFull(false); }
+    function escape(event: KeyboardEvent) { if (event.key === 'Escape') setFull(false); }
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    window.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      window.removeEventListener('keydown', escape);
+    };
+  }, []);
 
   const request = useCallback(async (path: string, method = 'GET', body?: unknown, idempotency?: string) => {
     const response = await fetch(apiBase + path, {
@@ -68,7 +88,7 @@ function App() {
   }, [key]);
 
   const refresh = useCallback(async () => {
-    if (!key) return;
+      if (!key) return;
     try {
       const snapshot = await request('/api/state') as Snapshot;
       setState(snapshot); setError('');
@@ -128,131 +148,244 @@ function App() {
   const selectStation = (id: string) => { setFocusId(id); setCameraMode('iso'); setResetToken(value => value + 1); };
   const resetCamera = () => { setFocusId(null); setCameraMode('iso'); setResetToken(value => value + 1); };
 
-  if (!key) return <div className="auth-screen"><div className="auth-card">
-    <div className="brand-mark">S<span>·</span>D</div>
-    <p className="eyebrow">SAYDAM TEKNOLOJİ · SMARTDRIVE</p>
-    <h1>Mission Control</h1>
-    <p className="muted">RevF1 görev yönetimi ve canlı operatör paneli</p>
-    <form onSubmit={event => { event.preventDefault(); sessionStorage.setItem('smartdrive-operator-key', draftKey); setKey(draftKey); }}>
-      <label>Operatör API anahtarı<input type="password" value={draftKey} onChange={event => setDraftKey(event.target.value)} required minLength={24} autoComplete="off" /></label>
-      <button type="submit" className="primary">Panele bağlan <span>→</span></button>
-    </form>
-    <small>Anahtar yalnız bu tarayıcı oturumunda tutulur. Fiziksel donanım yönetimi bu panelde etkin değildir.</small>
-  </div></div>;
 
-  return <div className="shell">
+  // The manifest is selected only after the API identifies the simulation backend.
+  const backendId = state?.backend === 'gazebo' || state?.backend === 'isaac' ? state.backend : null;
+  const navigating = active?.state === 'NAVIGATING_TO_PICKUP' || active?.state === 'NAVIGATING_TO_DROPOFF';
+  const routeTarget = navigating && state?.stations.find(station =>
+    station.id === (active.state === 'NAVIGATING_TO_PICKUP' ? active.pickupStationId : active.dropoffStationId));
+  const points = useMemo(() => routeToStation(robot.routeJson, routeTarget || undefined), [robot.routeJson, routeTarget]);
+  const history = state?.missions.filter(mission => !activeStates.has(mission.state) && mission.state !== 'QUEUED') ?? [];
+  const mobileScroll = (node: HTMLElement | null) => {
+    if (window.matchMedia('(max-width: 880px)').matches) node?.scrollIntoView({ block: 'start' });
+  };
+  const openInspector = (tab: typeof inspector) => {
+    setInspector(tab);
+    mobileScroll(inspectorPanel.current);
+  };
+  const openRecords = (tab: typeof records) => {
+    setRecords(tab);
+    setRecordsOpen(true);
+    mobileScroll(recordsPanel.current);
+  };
+  const toggleFullscreen = async () => {
+    if (full) {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      setFull(false);
+      return;
+    }
+    setFull(true);
+    await factory.current?.requestFullscreen?.().catch(() => {});
+  };
+  const setCamera = (mode: CameraMode) => {
+    setFocusId(null);
+    setCameraMode(mode);
+    setResetToken(value => value + 1);
+  };
+  const logout = () => {
+    sessionStorage.removeItem('smartdrive-operator-key');
+    setKey('');
+    setState(null);
+    setGrid(null);
+    setSignal(false);
+  };
+  const brand = <><span className="brand-mark"><Icon name="cube" /></span>
+    <span className="brand-type"><strong>SmartDrive</strong><small>Saydam Teknoloji</small></span></>;
+
+  if (!key) return <div className="auth-screen">
+    <section className="auth-card">
+      <div className="brand">{brand}</div>
+      <h1>Mission Control</h1>
+      <p>RevF1 operatör istasyonu</p>
+      <form onSubmit={event => {
+        event.preventDefault();
+        sessionStorage.setItem('smartdrive-operator-key', draftKey);
+        setKey(draftKey);
+      }}>
+        <label>Operatör API anahtarı<input type="password" value={draftKey} onChange={event => setDraftKey(event.target.value)}
+          required minLength={24} autoComplete="off" /></label>
+        <button type="submit" className="primary">Panele bağlan <Icon name="arrow" /></button>
+      </form>
+    </section>
+  </div>;
+
+  return <div className={`shell ${collapsed ? 'rail-collapsed' : ''} ${recordsOpen ? '' : 'records-collapsed'}`}>
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark">S<span>·</span>D</div><div><strong>SMARTDRIVE</strong><small>MISSION CONTROL</small></div></div>
+      <div className="brand">{brand}</div>
       <nav aria-label="Ana menü">
-        <a className="selected" href="#overview"><span aria-hidden="true">▦</span><span>Genel bakış</span></a>
-        <a href="#factory"><span aria-hidden="true">⌗</span><span>Dijital ikiz</span></a>
-        <a href="#missions"><span aria-hidden="true">▤</span><span>Görevler</span></a>
-        <a href="#telemetry"><span aria-hidden="true">◉</span><span>Telemetri</span></a>
-        <a href="#history"><span aria-hidden="true">◷</span><span>Geçmiş</span></a>
+        <button className="nav-map" title="Operasyon" onClick={() => { resetCamera(); mobileScroll(factory.current); }}>
+          <Icon name="layout" /><span>Operasyon</span>
+        </button>
+        <button title="Görevler" onClick={() => openInspector('tasks')}><Icon name="tasks" /><span>Görevler</span></button>
+        <button title="RevF1" onClick={() => openInspector('robot')}><Icon name="robot" /><span>RevF1</span></button>
+        <button title="Diagnostik" onClick={() => openInspector('health')}><Icon name="pulse" /><span>Diagnostik</span></button>
+        <button title="Geçmiş" onClick={() => openRecords('history')}><Icon name="clock" /><span>Geçmiş</span></button>
       </nav>
-      <div className="sidebar-bottom"><span className="micro-label">SİSTEM MODU</span><div className="mode"><span className="mode-icon">⬡</span><div><strong>{backend}</strong><small>Simülasyon backend</small></div></div><p>V1 · Tek RevF1 robotu</p></div>
+      <div className="rail-end">
+        <button className="rail-toggle" aria-label={collapsed ? 'Menüyü genişlet' : 'Menüyü daralt'} aria-expanded={!collapsed}
+          onClick={() => setCollapsed(value => !value)}><Icon name="chevron" /><span>Daralt</span></button>
+        <button title="Oturumu kapat" onClick={logout}><Icon name="exit" /><span>Çıkış</span></button>
+      </div>
     </aside>
-    <main>
-      <header className="topbar"><div><p className="eyebrow">OPERASYON MERKEZİ / REVF1</p><h1>Canlı Operasyon</h1></div>
-        <div className="header-actions"><span className="backend-badge">{backend}</span>
-          <span className={'connection ' + (online ? 'online' : 'offline')}><i />{online ? 'Robot bağlı' : 'Robot çevrimdışı'}</span>
-          <span className={'connection ' + (signal ? 'online' : 'offline')}><i />{signal ? 'Canlı bağlantı' : 'Yeniden bağlanıyor'}</span>
-          <button className="text-button" onClick={() => { sessionStorage.removeItem('smartdrive-operator-key'); setKey(''); setState(null); }}>Çıkış</button>
-        </div>
-      </header>
+
+    <header className="topbar">
+      <h1>Canlı Operasyon</h1>
       {error && <div className="alert" role="alert">{error}</div>}
-      <section id="overview" className="metrics">
-        <div className="metric"><span>ROBOT DURUMU</span><strong>{labels[robot.status] || robot.status}</strong><small>{robot.armed ? 'Görev kabulüne açık' : 'Operatör etkinleştirmesi gerekiyor'}</small></div>
-        <div className="metric"><span>AKTİF GÖREV</span><strong>{active ? shortId(active.id) : '—'}</strong><small>{active ? labels[active.state] : 'Şu anda görev yok'}</small></div>
-        <div className="metric"><span>KUYRUKTA</span><strong>{queued.length.toString().padStart(2, '0')}</strong><small>Öncelik sırasına göre atanır</small></div>
-        <div className="metric"><span>TAMAMLANAN</span><strong>{finished.length.toString().padStart(2, '0')}</strong><small>PostgreSQL görev geçmişi</small></div>
-      </section>
-      <div className="operations-grid">
-        <section className="card visual-card" id="factory">
-          <div className="card-head scene-head"><div><span className="eyebrow">DİJİTAL İKİZ · GÖRSEL KATMAN</span><h2>Fabrika operasyon sahnesi</h2><p className="card-subtitle">Canlı robot pozu, Nav2 rotası ve istasyonlar · Harita koordinatları</p></div>
-            <div className="view-tabs" role="tablist" aria-label="Harita görünümü">
-              <button role="tab" aria-selected={view === '3d'} className={view === '3d' ? 'selected' : ''} onClick={() => selectView('3d')}>3D sahne</button>
-              <button role="tab" aria-selected={view === '2d'} className={view === '2d' ? 'selected' : ''} onClick={() => selectView('2d')}>2D harita</button>
+      <div className="system-status">
+        <span className="backend-badge"><Icon name="layers" /><strong>{backend}</strong></span>
+        <span className="connection"><i className={online ? 'online' : 'offline'} />{online ? 'Robot bağlı' : 'Robot çevrimdışı'}</span>
+        <span className="connection signal"><i className={signal ? 'online' : 'offline'} />{signal ? 'SignalR canlı' : 'SignalR bekleniyor'}</span>
+      </div>
+    </header>
+
+    <main className="workspace">
+      <section className={`visual-card ${full ? 'is-full' : ''}`} ref={factory} id="factory" aria-label="Dijital ikiz">
+        <header className="scene-header">
+          <div><h2>Fabrika sahası</h2><small>{backendId === 'isaac' ? 'Isaac / USD' : backendId === 'gazebo' ? 'Gazebo / SDF' : 'Backend bekleniyor'} <span>·</span> map</small></div>
+          <div className="scene-actions">
+            <div className="switch" role="tablist" aria-label="Harita görünümü">
+              <button role="tab" aria-selected={view === '3d'} aria-label="3D sahne" onClick={() => selectView('3d')}>3B</button>
+              <button role="tab" aria-selected={view === '2d'} aria-label="2D harita" onClick={() => selectView('2d')}>2B</button>
             </div>
-          </div>
-          <div className="scene-toolbar">
-            <div className="scene-actions" aria-label="Kamera kontrolleri">
-              <button disabled={view !== '3d'} className={cameraMode === 'iso' ? 'active' : ''} onClick={() => setCameraMode('iso')}>İzometrik</button>
-              <button disabled={view !== '3d'} className={cameraMode === 'top' ? 'active' : ''} onClick={() => setCameraMode('top')}>Üstten</button>
-              <button disabled={view !== '3d' || robot.x === null} className={cameraMode === 'follow' ? 'active' : ''} onClick={() => { setFocusId(null); setCameraMode('follow'); }}>Robot takibi</button>
-              <button disabled={view !== '3d'} onClick={() => setZoomStep(value => value + 1)} title="Yakınlaştır">＋</button>
-              <button disabled={view !== '3d'} onClick={() => setZoomStep(value => value - 1)} title="Uzaklaştır">－</button>
-              <button disabled={view !== '3d'} onClick={resetCamera}>Sıfırla</button>
-            </div>
-            <button className="quality-button" disabled={view !== '3d'} onClick={() => setQuality(value => value === 'high' ? 'low' : 'high')}>
-              {quality === 'low' ? 'Düşük kalite' : 'Standart kalite'}
+            <button className="icon-button fullscreen" aria-label={full ? 'Tam ekrandan çık' : 'Tam ekran'}
+              title={full ? 'Tam ekrandan çık' : 'Tam ekran'} onClick={() => void toggleFullscreen()}>
+              <Icon name={full ? 'close' : 'expand'} />
             </button>
           </div>
-          {fallback && <p className="fallback-note" role="status">{fallback}</p>}
-          <div className="scene-frame">
-            {view === '3d' ? <SceneErrorBoundary onFailure={() => { setSceneFault(true); setView('2d'); setFallback('3D render hatası; canlı 2D harita açık.'); }}>
-              <Suspense fallback={<div className="scene-loading">3D fabrika sahnesi hazırlanıyor…</div>}>
-                <Factory3D grid={grid} robot={robot} stations={state?.stations || []} active={active} online={online}
+        </header>
+        {fallback && <p className="fallback-note" role="status">{fallback}</p>}
+        <div className="scene-frame">
+          {view === '3d' ? backendId
+            ? <SceneErrorBoundary onFailure={() => { setSceneFault(true); setView('2d'); setFallback('3B görüntüleme hatası. Canlı 2B harita açık.'); }}>
+              <Suspense fallback={<div className="scene-loading">3B sahne hazırlanıyor…</div>}>
+                <Factory3D grid={grid} robot={robot} stations={state?.stations ?? []} active={active} online={online} points={points}
                   quality={quality} cameraMode={cameraMode} focus={focus} zoomStep={zoomStep} resetToken={resetToken}
-                  onSelectStation={selectStation} onContextLost={() => { setSceneFault(true); setView('2d'); setFallback('WebGL bağlamı kayboldu; canlı 2D haritaya geçildi.'); }} />
+                  backend={backendId} onSelectStation={selectStation}
+                  onSelectRobot={() => { if (full) void toggleFullscreen(); openInspector('robot'); }}
+                  onContextLost={() => { setSceneFault(true); setView('2d'); setFallback('WebGL bağlamı kayboldu. Canlı 2B harita açık.'); }} />
               </Suspense>
-            </SceneErrorBoundary> : <MapView grid={grid} robot={robot} stations={state?.stations || []}
-              showRoute={active?.state === 'NAVIGATING_TO_PICKUP' || active?.state === 'NAVIGATING_TO_DROPOFF'} />}
-          </div>
-          <div className="station-strip"><span>İSTASYON ODAĞI</span>{state?.stations.map(station => <button key={station.id}
-            className={(focusId === station.id ? 'focused ' : '') + station.kind}
-            onClick={() => { if (view === '3d') selectStation(station.id); else if (station.kind === 'pickup') setPickup(station.id); else setDropoff(station.id); }}>
-            <i />{station.name}
-          </button>)}</div>
-          <div className="map-foot"><span>Koordinat çerçevesi: <b>map</b> · Orbit için sürükle, yakınlaştırmak için kaydır</span>
-            <span>Son telemetri: <b>{time(robot.telemetryAt)}</b></span></div>
-        </section>
-
-        <div className="control-column">
-          <section className="card task-card" id="missions"><div className="card-head"><div><span className="eyebrow">GÖREV YÖNETİMİ</span><h2>Taşıma görevi</h2></div><span className="pill">TEK ROBOT</span></div>
-            {active && <div className="active-task"><span className="eyebrow">AKTİF · {shortId(active.id)}</span><h3>{labels[active.state]}</h3>
-              <p>{stationName(active.pickupStationId)} <span>→</span> {stationName(active.dropoffStationId)}</p>
-              <div className="progress"><i style={{ width: active.state === 'WAITING_FOR_UNLOAD' ? '95%' : active.state === 'NAVIGATING_TO_DROPOFF' ? '65%' : active.state === 'WAITING_FOR_LOAD' ? '45%' : '20%' }} /></div>
-              <small>Nav2 kalan mesafe: {fmt(active.lastDistanceRemainingM)} m</small>
-              <div className="task-actions">{active.state === 'WAITING_FOR_LOAD' && <button className="primary" disabled={busy} onClick={() => void act(`/api/missions/${active.id}/confirm-load`)}>Yüklemeyi onayla</button>}
-                {active.state === 'WAITING_FOR_UNLOAD' && <button className="primary" disabled={busy} onClick={() => void act(`/api/missions/${active.id}/confirm-unload`)}>Boşaltmayı onayla</button>}
-                <button className="outline danger" disabled={busy} onClick={() => void act(`/api/missions/${active.id}/cancel`)}>Görevi iptal et</button></div>
-            </div>}
-            {!active && <div className="task-idle"><span className="idle-orbit">◎</span><strong>Görev bekleniyor</strong><small>Yeni taşıma görevi oluşturun veya kuyruktan atanmasını bekleyin.</small></div>}
-            <form onSubmit={event => { event.preventDefault(); void act('/api/missions', { pickupStationId: pickup, dropoffStationId: dropoff, priority }, crypto.randomUUID()); }}>
-              <div className="form-row"><label>Yükleme istasyonu<select value={pickup} onChange={event => setPickup(event.target.value)}>{state?.stations.filter(station => station.kind === 'pickup').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}</select></label>
-                <label>Teslimat istasyonu<select value={dropoff} onChange={event => setDropoff(event.target.value)}>{state?.stations.filter(station => station.kind === 'dropoff').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}</select></label></div>
-              <label>Öncelik <span className="field-value">{priority}</span><input type="range" min="0" max="100" value={priority} onChange={event => setPriority(Number(event.target.value))} /></label>
-              <button className="primary" type="submit" disabled={busy || !state}>Görev oluştur <span>↗</span></button>
-            </form>
-            <div className="arm-row"><div><strong>Görev gönderimi</strong><small>Bağlantı sonrası elle etkinleştirilir.</small></div>
-              <button disabled={busy || !online} className={robot.armed ? 'outline danger' : 'outline'} onClick={() => void act(robot.armed ? '/api/robot/disarm' : '/api/robot/arm')}>
-                {robot.armed ? 'Devre dışı bırak' : 'Robotu etkinleştir'}</button></div>
-          </section>
-          <section className="card telemetry-card" id="telemetry"><div className="card-head"><div><span className="eyebrow">ROS 2 / CANLI</span><h2>Robot telemetrisi</h2></div><span className="live-dot" /></div>
-            <div className="telemetry-grid"><div><span>Konum X / Y</span><strong>{fmt(robot.x)} / {fmt(robot.y)} m</strong></div>
-              <div><span>Yön</span><strong>{fmt(robot.yaw)} rad</strong></div>
-              <div><span>Doğrusal hız</span><strong>{fmt(robot.linearSpeedMps)} m/s</strong></div>
-              <div><span>Açısal hız</span><strong>{fmt(robot.angularSpeedRadps)} rad/s</strong></div>
-              <div><span>Batarya / akım</span><strong>Mevcut değil</strong></div>
-              <div><span>Fiziksel donanım</span><strong>Doğrulanmadı</strong></div></div>
-          </section>
-          <section className="card diagnostics-card"><div className="card-head"><div><span className="eyebrow">SAĞLIK VE OLAYLAR</span><h2>Diagnostik</h2></div></div>
-            {diagnostics && Object.keys(diagnostics).length ? <div className="diagnostics">{Object.entries(diagnostics).slice(0, 8).map(([name, value]) => <div key={name}><span>{name}</span><strong>{value}</strong></div>)}</div> : <p className="empty">ROS diagnostik verisi mevcut değil.</p>}
-            <h3>Son olaylar</h3><div className="event-list">{state?.events.slice(0, 4).map(event => <div key={event.id}><span>{event.type.replaceAll('_', ' ')}</span><small>{time(event.at)}</small></div>)}</div>
-          </section>
+            </SceneErrorBoundary>
+            : <div className="scene-loading">Simülasyon backend’i bekleniyor</div>
+            : <MapView grid={grid} robot={robot} stations={state?.stations ?? []} route={points} />}
+          {view === '3d' && backendId && <div className="viewport-tools">
+            <button className="icon-button" aria-label="Yakınlaştır" title="Yakınlaştır" onClick={() => setZoomStep(v => v + 1)}><Icon name="plus" /></button>
+            <button className="icon-button" aria-label="Uzaklaştır" title="Uzaklaştır" onClick={() => setZoomStep(v => v - 1)}><Icon name="minus" /></button>
+            <button className="icon-button" aria-label="Kamerayı sıfırla" title="Kamerayı sıfırla" onClick={resetCamera}><Icon name="reset" /></button>
+          </div>}
         </div>
-      </div>
-      <div className="lower-grid">
-        <section className="card queue-card"><div className="card-head"><div><span className="eyebrow">ÖNCELİK SIRASI</span><h2>Görev kuyruğu</h2></div><span className="count">{queued.length}</span></div>
-          {queued.length ? <div className="queue-list">{queued.map((mission: Mission) => <div className="queue-item" key={mission.id}><div><strong>#{shortId(mission.id)}</strong><small>{stationName(mission.pickupStationId)} → {stationName(mission.dropoffStationId)}</small></div><span className="priority">P{mission.priority}</span><button className="icon-button" title="Kuyruktan çıkar" onClick={() => void act(`/api/missions/${mission.id}/cancel`)}>×</button></div>)}</div> : <p className="empty">Kuyruk boş. Yeni görevler burada görünecek.</p>}</section>
-        <section className="card history-card" id="history"><div className="card-head"><div><span className="eyebrow">KAYITLAR</span><h2>Görev geçmişi</h2></div></div>
-          <div className="table-scroll"><table><thead><tr><th>Görev</th><th>Rota</th><th>Durum</th><th>Süre</th><th>Oluşturma</th></tr></thead><tbody>{state?.missions.filter(mission => !activeStates.has(mission.state) && mission.state !== 'QUEUED').slice(0, 20).map(mission => <tr key={mission.id}><td>#{shortId(mission.id)}</td><td>{stationName(mission.pickupStationId)} → {stationName(mission.dropoffStationId)}</td><td><span className={'status ' + mission.state.toLowerCase()}>{labels[mission.state]}</span>{mission.failureReason && <small className="failure">{mission.failureReason}</small>}</td><td>{duration(mission)}</td><td>{time(mission.createdAt)}</td></tr>)}</tbody></table></div>
-          {!state?.missions.some(mission => !activeStates.has(mission.state) && mission.state !== 'QUEUED') && <p className="empty">Henüz tamamlanan veya sonlandırılan görev yok.</p>}
-        </section>
-      </div>
-      <footer>SMARTDRIVE MISSION CONTROL · V1 <span>3D sahne görsel katmandır · Sertifikalı acil durdurma sistemi değildir</span></footer>
+        <div className="scene-footer">
+          {view === '3d' && <><div className="camera-modes" aria-label="Kamera modu">
+            {([['iso', 'İzometrik'], ['top', 'Üstten'], ['follow', 'Robot takibi'], ['free', 'Serbest']] as const).map(([mode, name]) =>
+              <button key={mode} disabled={mode === 'follow' && robot.x === null} aria-pressed={cameraMode === mode}
+                onClick={() => setCamera(mode)}>{name}</button>)}
+          </div>
+          <button className="quality-button" onClick={() => setQuality(value => value === 'high' ? 'low' : 'high')}>
+            {quality === 'high' ? 'Yüksek kalite' : 'Düşük kalite'}
+          </button>
+          <select aria-label="İstasyona odaklan" value={focusId ?? ''} onChange={event => event.target.value ? selectStation(event.target.value) : resetCamera()}>
+            <option value="">İstasyon odağı</option>
+            {state?.stations.map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
+          </select></>}
+          {view === '2d' && <small>ROS doluluk haritası · map</small>}
+        </div>
+      </section>
+
+      <aside className="inspector" ref={inspectorPanel} aria-label="Robot ve görev yönetimi">
+        <header className="inspector-header"><span className="inspector-mark"><Icon name="robot" /></span>
+          <div><h2>SmartDrive RevF1</h2><small>{labels[robot.status] ?? robot.status}</small></div>
+          <span className="status-light"><i className={online ? 'online' : 'offline'} /></span>
+        </header>
+        <div className="panel-tabs" role="tablist" aria-label="Robot ve görev detayları">
+          <button role="tab" aria-selected={inspector === 'tasks'} onClick={() => setInspector('tasks')}>Görev</button>
+          <button role="tab" aria-selected={inspector === 'robot'} onClick={() => setInspector('robot')}>Telemetri</button>
+          <button role="tab" aria-selected={inspector === 'health'} onClick={() => setInspector('health')}>Diagnostik</button>
+        </div>
+        <div className="inspector-body">
+          {inspector === 'tasks' && <div className="task-card">
+            <div className="section-title"><h3>Aktif görev</h3>{active && <code>#{shortId(active.id)}</code>}</div>
+            {active ? <div className="active-task">
+              <strong>{labels[active.state] ?? active.state}</strong>
+              <div className="active-route"><span>{stationName(active.pickupStationId)}</span><Icon name="arrow" /><span>{stationName(active.dropoffStationId)}</span></div>
+              {active.lastDistanceRemainingM !== null && <small>Kalan mesafe <b>{fmt(active.lastDistanceRemainingM)} m</b></small>}
+              <div className="task-actions">
+                {active.state === 'WAITING_FOR_LOAD' && <button className="primary" disabled={busy}
+                  onClick={() => void act(`/api/missions/${active.id}/confirm-load`)}>Yüklemeyi onayla</button>}
+                {active.state === 'WAITING_FOR_UNLOAD' && <button className="primary" disabled={busy}
+                  onClick={() => void act(`/api/missions/${active.id}/confirm-unload`)}>Boşaltmayı onayla</button>}
+                <button className="outline danger" disabled={busy} onClick={() => void act(`/api/missions/${active.id}/cancel`)}>Görevi iptal et</button>
+              </div>
+            </div> : <p className="task-idle"><Icon name="tasks" />Aktif taşıma görevi yok.</p>}
+            <form className="mission-form" onSubmit={event => {
+              event.preventDefault();
+              void act('/api/missions', { pickupStationId: pickup, dropoffStationId: dropoff, priority }, crypto.randomUUID());
+            }}>
+              <h3>Yeni taşıma görevi</h3>
+              <label>Yükleme istasyonu<select value={pickup} onChange={event => setPickup(event.target.value)}>
+                {state?.stations.filter(station => station.kind === 'pickup').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
+              </select></label>
+              <label>Teslimat istasyonu<select value={dropoff} onChange={event => setDropoff(event.target.value)}>
+                {state?.stations.filter(station => station.kind === 'dropoff').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
+              </select></label>
+              <label>Öncelik <output>{priority}</output><input type="range" min="0" max="100" value={priority}
+                onChange={event => setPriority(Number(event.target.value))} /></label>
+              <button className="primary" type="submit" disabled={busy || !state}><Icon name="plus" />Görev oluştur</button>
+            </form>
+          </div>}
+          {inspector === 'robot' && <div className="telemetry-card">
+            <div className="section-title"><h3>Robot telemetrisi</h3><button className="icon-button" aria-label="Robotu sahnede izle"
+              disabled={view !== '3d' || robot.x === null} onClick={() => setCamera('follow')}><Icon name="focus" /></button></div>
+            <dl className="telemetry">
+              <div><dt>Konum X / Y</dt><dd>{robot.x === null || robot.y === null ? '—' : `${fmt(robot.x)} / ${fmt(robot.y)} m`}</dd></div>
+              <div><dt>Yön</dt><dd>{robot.yaw === null ? '—' : `${fmt(robot.yaw)} rad`}</dd></div>
+              <div><dt>Doğrusal hız</dt><dd>{robot.linearSpeedMps === null ? '—' : `${fmt(robot.linearSpeedMps)} m/s`}</dd></div>
+              <div><dt>Açısal hız</dt><dd>{robot.angularSpeedRadps === null ? '—' : `${fmt(robot.angularSpeedRadps)} rad/s`}</dd></div>
+              <div><dt>Batarya / akım</dt><dd>Mevcut değil</dd></div>
+              <div><dt>Son telemetri</dt><dd>{time(robot.telemetryAt)}</dd></div>
+            </dl>
+          </div>}
+          {inspector === 'health' && <div className="diagnostics-card">
+            <h3>ROS diagnostik</h3>
+            {diagnostics && Object.keys(diagnostics).length
+              ? <dl className="diagnostics">{Object.entries(diagnostics).map(([name, value]) =>
+                <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+              : <p className="empty">ROS diagnostik verisi bekleniyor.</p>}
+          </div>}
+        </div>
+        <div className="arm-row"><span><Icon name="shield" />{robot.armed ? 'Gönderim etkin' : 'Gönderim kapalı'}</span>
+          <button disabled={busy || !online} className={robot.armed ? 'outline danger' : 'outline'}
+            onClick={() => void act(robot.armed ? '/api/robot/disarm' : '/api/robot/arm')}>
+            {robot.armed ? 'Devre dışı bırak' : 'Robotu etkinleştir'}
+          </button>
+        </div>
+      </aside>
     </main>
+
+    <section className="records" ref={recordsPanel} aria-label="Operasyon kayıtları">
+      <div className="records-header">
+        <div className="panel-tabs" role="tablist" aria-label="Kayıt türü">
+          <button role="tab" aria-selected={records === 'queue'} onClick={() => openRecords('queue')}>Kuyruk <span>{queued.length}</span></button>
+          <button role="tab" aria-selected={records === 'history'} onClick={() => openRecords('history')}>Geçmiş <span>{finished.length}</span></button>
+          <button role="tab" aria-selected={records === 'events'} onClick={() => openRecords('events')}>Olaylar</button>
+        </div>
+        <button className="icon-button" aria-label={recordsOpen ? 'Kayıtları daralt' : 'Kayıtları aç'} aria-expanded={recordsOpen}
+          onClick={() => setRecordsOpen(value => !value)}><Icon name="down" /></button>
+      </div>
+      {recordsOpen && <div className="records-body">
+        {records === 'events' ? <table><thead><tr><th>Olay</th><th>Görev</th><th>Açıklama</th><th>Zaman</th></tr></thead>
+          <tbody>{state?.events.map(event => <tr key={event.id}><td>{event.type}</td><td>{event.missionId ? shortId(event.missionId) : '—'}</td><td>{event.message}</td><td>{time(event.at)}</td></tr>)}</tbody></table>
+          : <table><thead><tr><th>Görev</th><th>Yükleme → Teslimat</th><th>Durum</th><th>{records === 'queue' ? 'Öncelik' : 'Süre'}</th><th>Oluşturma</th>{records === 'queue' && <th>İşlem</th>}</tr></thead>
+            <tbody>{(records === 'queue' ? queued : history).map(mission => <tr key={mission.id}>
+              <td><code>#{shortId(mission.id)}</code></td><td>{stationName(mission.pickupStationId)} → {stationName(mission.dropoffStationId)}</td>
+              <td><span className={`status ${mission.state.toLowerCase()}`}>{labels[mission.state]}</span>{mission.failureReason && <small className="failure">{mission.failureReason}</small>}</td>
+              <td>{records === 'queue' ? mission.priority : duration(mission)}</td><td>{time(mission.createdAt)}</td>
+              {records === 'queue' && <td><button className="outline danger" disabled={busy}
+                onClick={() => void act(`/api/missions/${mission.id}/cancel`)}>İptal</button></td>}
+            </tr>)}</tbody></table>}
+        {records === 'queue' && !queued.length && <p className="empty">Kuyruk boş.</p>}
+        {records === 'history' && !history.length && <p className="empty">Sonlandırılmış görev yok.</p>}
+        {records === 'events' && !state?.events.length && <p className="empty">Olay kaydı yok.</p>}
+      </div>}
+    </section>
   </div>;
 }
 

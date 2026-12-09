@@ -39,3 +39,7 @@ Isaac PhysX ön destek tekeri temas sürekliliği başarısızdır. Isaac uzun g
 ## 9 Aralık 2026 görsel son düzenleme eki
 
 Bu raporun yukarıdaki sonuçları tarihsel V1 release adayı kanıtı olarak korunur. Sonraki [3B Mission Control raporunda](visual-polish/report.md) yeni koyu panel, 2B/3B geçişi, üç ek gerçek Gazebo taşıma görevi (**3/3 PASS**), canlı Edge sahne/API kontrolü (**10/10 PASS**), ekran görüntüleri ve PostgreSQL doğrudan kayıt sorgusu bulunur. Temiz ROS derlemesi yeniden denendi: `pal_statistics_msgs` kurulduktan sonra `pal_statistics` paketi eksik olduğu için **yine BLOKE**. Yeni çalışma Isaac veya fiziksel donanım kabulünü değiştirmedi.
+
+## Mission Control yeniden tasarımı
+
+[Son tasarım doğrulaması](premium-dashboard/report.md), CAD kaynaklı RevF1 GLB’yi, backend’e göre fabrika manifestlerini ve yeni operatör iş alanını kapsar. Son gerçek Gazebo ve Edge koşusu **19/19** geçti. Önceki mühendislik kayıtları ve temiz ROS derlemesinin eksik bağımlılık durumu korunur.

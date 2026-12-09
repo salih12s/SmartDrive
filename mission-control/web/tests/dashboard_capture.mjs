@@ -22,7 +22,7 @@ try {
   await page.locator('.map-canvas').waitFor({ timeout: 15000 });
   report.checks.authenticated_dashboard = true;
   report.checks.live_ros_map = await page.locator('.map-canvas').count() === 1;
-  report.checks.real_backend_label = (await page.locator('.mode strong').innerText()) === 'GAZEBO';
+  report.checks.real_backend_label = (await page.locator('.backend-badge strong').innerText()) === 'GAZEBO';
   await page.screenshot({ path: `${output}/dashboard-desktop.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${output}/dashboard-mobile.png`, fullPage: true });

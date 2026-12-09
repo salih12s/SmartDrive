@@ -2,7 +2,9 @@
 
 Tek RevF1 robot için ASP.NET Core 10 API, EF Core/PostgreSQL görev kaydı, React/TypeScript paneli, SignalR canlı bildirimleri, Three.js/React Three Fiber 3B fabrika görünümü ve ROS 2 Jazzy `rclpy` gateway. Gazebo ana doğrulama ortamıdır. Isaac Sim aynı gateway ile ayrı backend/ROS domain ve ayrı veritabanı dağıtımı olarak kullanılabilir. STM32 görev dispatch'i kod düzeyinde kapalıdır.
 
-Masaüstünde 3B fabrika sahnesi varsayılandır; mobilde 2B ROS haritası açılır. **3D sahne / 2D harita** sekmeleriyle geçiş yapılır. 3B sahnede orbit, izometrik/üstten/robot takip kamerası, yakınlaştırma, istasyon odağı ve düşük kalite modu vardır. WebGL2 kullanılamazsa 2B haritaya düşer. Geometri SDF'den alınmış **sunum katmanıdır**; robot pozu, yönü, rota, istasyonlar ve görev durumu canlı API/ROS verisidir. 3B çizimler Gazebo collision veya Nav2 costmap girdisi değildir.
+Masaüstü yerleşiminde tam ekran açılabilen fabrika sahasının yanında görev, telemetri ve diagnostik sekmeleri bulunur. Kuyruk, geçmiş ve olaylar alt panelde açılır. **3B / 2B** seçimi ile sahne veya ROS doluluk haritası açılır. Mobil 2B başlar. RevF1 GLB, CAD OBJ parçalarından üretilir. Her backend kendi statik fabrika manifestini seçer. İstasyona tıklamak kamerayı o istasyona götürür, robotu seçmek telemetriyi açar.
+
+Varlıkları depo kökünden `python3 tools/revf1/prepare_dashboard.py` ile üretin. `--check` seçeneği derlenen GLB ve manifestin kaynaklarla eşleştiğini doğrular. Edge ile gerçek görev testi için servisleri ve gateway’i başlattıktan sonra `mission-control/web` dizininden `node tests/premium_dashboard.mjs` çalıştırın. Test gerçek bir taşıma görevi açar, dolayısıyla boş görev kuyruğu olan bir test veritabanı kullanın.
 
 ## Kurulum
 

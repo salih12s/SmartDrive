@@ -8,11 +8,11 @@ SmartDrive is a reproducible **simulation prototype** of a differential drive au
 |---|---|
 | ![Gazebo RevF1 navigation](docs/learning/results/revf1/gazebo-navigation.png) | ![Isaac Sim factory](docs/learning/results/isaac/overview.png) |
 
-| Mission Control 3D factory, live Gazebo job | Preserved 2D ROS map | Responsive mobile panel |
-|---|---|---|
-| ![3D Mission Control](docs/learning/figures/v1-release/mission-3d-desktop.png) | ![2D Mission Control](docs/learning/figures/v1-release/mission-2d-desktop.png) | ![Mobile Mission Control](docs/learning/figures/v1-release/mission-mobile.png) |
+![Live Gazebo transport in the Mission Control operations workspace](docs/learning/figures/v1-release/premium-dashboard/desktop-1440.png)
 
-The dark operator panel loads a lightweight Three.js/React Three Fiber factory scene on desktop. It uses the Gazebo SDF envelope for presentation, API station coordinates, AMCL pose, Nav2 route and live mission state. The 3D robot has visual trim and status lights; **CAD, collision geometry, costmaps and sensor physics are unchanged**. Operators can switch to the original 2D ROS map, use orbit/top/isometric/follow cameras, focus a station, or select low quality rendering. Mobile starts in 2D; missing WebGL2 falls back to 2D. These views display data and never send motor commands.
+[Wide workspace](docs/learning/figures/v1-release/premium-dashboard/desktop-1920.png) · [Full screen factory](docs/learning/figures/v1-release/premium-dashboard/factory-fullscreen.png) · [RevF1 CAD close-up](docs/learning/figures/v1-release/premium-dashboard/robot-closeup.png) · [Mobile](docs/learning/figures/v1-release/premium-dashboard/mobile.png)
+
+Mission Control combines a factory viewport, a tabbed robot and mission inspector, and an expandable operations log. The browser loads a GLB assembled from the RevF1 CAD meshes. Static layouts are generated from Gazebo SDF and Isaac USDA, while AMCL pose, station coordinates, mission state and Nav2 paths come from live telemetry.
 
 ## V1 scope and technology
 
@@ -75,7 +75,7 @@ python3 mission-control/gateway/mission_gateway.py
 
 Open `http://127.0.0.1:3000` and sign in with the locally generated `MISSION_OPERATOR_KEY`. Select **Robotu etkinleştir**, create a pickup/dropoff job, then confirm load and unload. Credentials stay in the ignored `mission-control/.env`. The database uses a named Compose volume, so normal container restarts retain history. For mapping, use `mode:=mapping` and the [navigation guide](docs/learning/milestone-04-navigation.md).
 
-On desktop the panel opens in **3D sahne**. Choose **2D harita** for the live occupancy map; the 3D toolbar includes quality and camera controls. The 3D bundle is lazy loaded. Its decorative geometry is a visual reference, while the 2D map remains the authoritative SLAM/map-server view. See the [visual polish test report](docs/learning/results/v1-release/visual-polish/report.md) for exact verification limits.
+The desktop panel starts in **3B**. Use **2B** to open the ROS occupancy grid and the expand button for full screen 3D. Camera controls include isometric, top, free and robot tracking. Selecting the robot opens telemetry. Mobile starts with 2D. The [dashboard validation report](docs/learning/results/v1-release/premium-dashboard/report.md) records the browser and Gazebo results, performance measurements and model generation commands.
 
 Isaac Sim requires its installed Windows application, a separate ROS domain, Fast DDS peer profile, separate Compose project/database and the [Isaac run guide](docs/learning/milestone-05-isaac-sim.md). Never point an Isaac gateway at the Gazebo database. STM32 integration and commissioning gaps are in the [hardware guide](docs/learning/milestone-04d-hardware.md).
 
@@ -110,6 +110,7 @@ docs/learning/              Turkish guides, figures and raw test records
 
 ## Open engineering work
 
+- The Isaac Sim Mission Control acceptance attempt ended with Nav2 `ABORTED: 105`.
 - Isaac Sim's front support wheel does not maintain continuous PhysX contact. Its strict four point contact test failed; inertia and load distribution remain estimates.
 - Gazebo has an intermittent Nav2 replanning failure; a successful regression does not close it.
 - The Isaac long mission series is **10/11**, not a passing reliability series. The 8 GB RTX 5060 is below Isaac Sim 6.2's published minimum and reduces real time performance.

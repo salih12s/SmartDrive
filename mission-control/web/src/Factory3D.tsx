@@ -1,270 +1,359 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import {
+  BufferGeometry, CanvasTexture, Float32BufferAttribute, InstancedMesh, Object3D,
+  RepeatWrapping, SRGBColorSpace, Vector3
+} from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CanvasTexture, CatmullRomCurve3, Color, Vector3 } from 'three';
-import type { Grid, Mission, Robot, Station } from './types';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import layouts from './factory-layout.json';
+import type { Grid, Mission, Robot, RoutePoint, Station } from './types';
 
-export type CameraMode = 'iso' | 'top' | 'follow';
+export type CameraMode = 'iso' | 'top' | 'follow' | 'free';
 export type Quality = 'high' | 'low';
-
-// Coordinates and collision envelopes mirror smartdrive_factory.sdf. The extra
-// rack trim, crates, lights and painted lanes are presentation only: they are
-// never fed into Gazebo, Isaac, SLAM, costmaps or collision checking.
-const walls = [
-  { x: 4.5, y: 0, width: 0.16, depth: 7.2 },
-  { x: -4.5, y: 0, width: 0.16, depth: 7.2 },
-  { x: 0, y: 3.5, width: 9, depth: 0.16 },
-  { x: 0, y: -3.5, width: 9, depth: 0.16 }
-];
-const rackCenters = [0.95, 2.6];
+type Box = { name: string; center: number[]; size: number[] };
+type BatchItem = { center: number[]; size: number[] };
+type Label = { id: string; position: [number, number, number] };
 
 function CameraRig({ mode, focus, robot, zoomStep, resetToken }: {
   mode: CameraMode; focus: Station | null; robot: Robot; zoomStep: number; resetToken: number;
 }) {
-  const { camera, gl, invalidate } = useThree();
+  const { camera, gl, invalidate, size } = useThree();
   const controls = useRef<OrbitControls | null>(null);
-  const targetX = mode === 'follow' ? (robot.x ?? 0) : (focus?.x ?? 0);
+  const lastZoom = useRef(zoomStep);
+  const initialMode = useRef<CameraMode | null>(null);
+  const targetX = mode === 'follow' ? robot.x ?? 0 : focus?.x ?? 0;
   const targetZ = mode === 'follow' ? -(robot.y ?? 0) : -(focus?.y ?? 0);
-  const target = useMemo(() => new Vector3(targetX, 0, targetZ), [targetX, targetZ]);
-
+  const aspect = size.width / Math.max(1, size.height);
   useEffect(() => {
     const orbit = new OrbitControls(camera, gl.domElement);
-    orbit.enableDamping = false;
-    orbit.enablePan = true;
-    orbit.minDistance = 2;
-    orbit.maxDistance = 25;
-    orbit.maxPolarAngle = Math.PI * 0.49;
-    const changed = () => invalidate();
-    orbit.addEventListener('change', changed);
+    orbit.minDistance = 0.95;
+    orbit.maxDistance = 45;
+    orbit.maxPolarAngle = Math.PI * 0.48;
+    orbit.addEventListener('change', invalidateFrame);
     controls.current = orbit;
-    return () => { orbit.removeEventListener('change', changed); orbit.dispose(); controls.current = null; };
+    function invalidateFrame() { invalidate(); }
+    return () => { orbit.dispose(); controls.current = null; };
   }, [camera, gl, invalidate]);
 
   useEffect(() => {
     const orbit = controls.current;
-    if (!orbit) return;
-    const current = orbit.target.clone();
-    if (mode === 'follow') camera.position.add(target.clone().sub(current));
-    else if (mode === 'top') camera.position.copy(target.clone().add(new Vector3(0, 10.5, 0.001)));
-    else camera.position.copy(target.clone().add(new Vector3(6.8, 7.8, 8.6)));
+    if (!orbit || mode === 'free') { initialMode.current = mode; return; }
+    const target = new Vector3(targetX, mode === 'follow' ? 0.2 : 0, targetZ);
+    if (mode === 'follow' && initialMode.current === 'follow') {
+      camera.position.add(target.clone().sub(orbit.target));
+    } else {
+      const offset = mode === 'top' ? new Vector3(0, 11.9, 0.01)
+        : mode === 'follow' ? new Vector3(1.3, 1.05, 1.4)
+          : focus ? new Vector3(2.5, 2.7, 3.3) : new Vector3(3.2, 9.25, 8.1);
+      if (!focus && mode !== 'follow') offset.multiplyScalar(Math.max(1.015, 1.22 / Math.max(0.55, aspect)));
+      camera.position.copy(target).add(offset);
+    }
+    initialMode.current = mode;
     orbit.target.copy(target);
     orbit.update();
     invalidate();
-  }, [mode, target, resetToken, camera, invalidate]);
+  }, [mode, targetX, targetZ, focus, resetToken, camera, invalidate, aspect]);
 
   useEffect(() => {
-    if (!zoomStep || !controls.current) return;
     const orbit = controls.current;
-    camera.position.sub(orbit.target).multiplyScalar(zoomStep > 0 ? 0.8 : 1.25).add(orbit.target);
+    const delta = zoomStep - lastZoom.current;
+    lastZoom.current = zoomStep;
+    if (!orbit || !delta) return;
+    camera.position.sub(orbit.target).multiplyScalar(0.8 ** delta).add(orbit.target);
     orbit.update();
     invalidate();
   }, [zoomStep, camera, invalidate]);
   return null;
 }
 
-function Floor({ quality }: { quality: Quality }) {
-  const dashes = useMemo(() => Array.from({ length: 14 }, (_, i) => -3.9 + i * 0.6), []);
-  return <group>
-    <mesh position={[0, -0.055, 0]} receiveShadow={quality === 'high'}>
-      <boxGeometry args={[9.1, 0.1, 7.1]} />
-      <meshStandardMaterial color="#26313a" roughness={0.88} />
-    </mesh>
-    <mesh position={[0, 0.001, 1.65]}>
-      <boxGeometry args={[8.75, 0.004, 1.25]} />
-      <meshStandardMaterial color="#303c43" roughness={0.9} />
-    </mesh>
-    {[-2.36, -0.94].map(z => <mesh key={z} position={[0, 0.006, z * -1]}>
-      <boxGeometry args={[8.55, 0.007, 0.025]} />
-      <meshBasicMaterial color="#a47839" />
-    </mesh>)}
-    {dashes.map(x => <mesh key={x} position={[x, 0.008, 1.65]}>
-      <boxGeometry args={[0.28, 0.008, 0.022]} />
-      <meshBasicMaterial color="#d1aa5f" />
-    </mesh>)}
-    {[-3.4, -2.2, -1, 0.2, 1.4, 2.6, 3.8].map(x => <mesh key={x} position={[x, 0.004, -2.8]}>
-      <boxGeometry args={[0.012, 0.006, 0.55]} />
-      <meshBasicMaterial color="#607078" />
-    </mesh>)}
-  </group>;
+function Instances({ items, color, metal = 0, shadow = false }: {
+  items: BatchItem[]; color: string; metal?: number; shadow?: boolean;
+}) {
+  const ref = useRef<InstancedMesh>(null!);
+  useLayoutEffect(() => {
+    if (!ref.current) return;
+    const transform = new Object3D();
+    items.forEach(({ center, size }, index) => {
+      transform.position.set(center[0], center[2], -center[1]);
+      transform.scale.set(size[0], size[2], size[1]);
+      transform.updateMatrix();
+      ref.current.setMatrixAt(index, transform.matrix);
+    });
+    ref.current.instanceMatrix.needsUpdate = true;
+    ref.current.computeBoundingSphere();
+  }, [items]);
+  if (!items.length) return null;
+  return <instancedMesh key={items.length} ref={ref} args={[undefined, undefined, items.length]} castShadow={shadow}>
+    <boxGeometry /><meshStandardMaterial color={color} metalness={metal} roughness={0.68} />
+  </instancedMesh>;
 }
 
-function Wall({ x, y, width, depth }: { x: number; y: number; width: number; depth: number }) {
-  return <group position={[x, 0, -y]}>
-    <mesh position={[0, 0.6, 0]} castShadow receiveShadow>
-      <boxGeometry args={[width, 1.2, depth]} />
-      <meshStandardMaterial color="#41545b" metalness={0.35} roughness={0.62} />
+function Factory({ boxes, quality }: { boxes: Box[]; quality: Quality }) {
+  const floor = boxes.find(box => box.name === 'Floor');
+  const floorSize = floor?.size ?? [9.2, 7.17, 0.15];
+  const batch = useMemo(() => {
+    const paint: BatchItem[] = [], concrete: BatchItem[] = [], rails: BatchItem[] = [];
+    const steel: BatchItem[] = [], beams: BatchItem[] = [], cartons: BatchItem[] = [];
+    const timber: BatchItem[] = [], labels: BatchItem[] = [], crossings: BatchItem[] = [];
+    const add = (list: BatchItem[], x: number, y: number, z: number, w: number, d: number, h: number) =>
+      list.push({ center: [x, y, z], size: [w, d, h] });
+    for (const box of boxes) {
+      const name = box.name.toLowerCase();
+      const [x, y, z] = box.center;
+      const [w, d, h] = box.size;
+      if (name.includes('wall')) {
+        // Short presentation cutaway on the camera-facing walls.
+        const height = name.includes('south') || name.includes('east') ? 0.31 : h;
+        add(concrete, x, y, height / 2, w, d, height);
+        add(rails, x, y, height, w + 0.035, d + 0.035, 0.075);
+        for (const along of [-0.4, -0.2, 0, 0.2, 0.4]) {
+          add(steel, x + (w > d ? w * along : 0), y + (d > w ? d * along : 0), height / 2,
+            w > d ? 0.075 : w + 0.035, d > w ? 0.075 : d + 0.035, height);
+        }
+      } else if (name.includes('rack')) {
+        for (const side of [-1, 1]) for (const end of [-1, 0, 1])
+          add(steel, x + side * (w / 2 - 0.025), y + end * (d / 2 - 0.035), h / 2, 0.049, 0.06, h);
+        for (const shelf of [0.12, 0.54, 0.97, 1.32]) {
+          add(steel, x, y, shelf, w, d, 0.042);
+          for (const side of [-1, 1]) add(beams, x + side * (w / 2 - 0.012), y, shelf, 0.024, d, 0.055);
+          if (shelf > 1) continue;
+          for (let slot = 0; slot < 6; slot++) {
+            if ((slot + Math.round(shelf * 10)) % 6 === 4) continue;
+            const height = 0.14 + (slot % 3) * 0.05;
+            const slotY = y + (slot - 2.5) * (d / 6);
+            add(cartons, x, slotY, shelf + height / 2 + 0.022, w * 0.81, d / 7.3, height);
+            add(labels, x - w * 0.411, slotY, shelf + 0.10, 0.008, d / 23, 0.039);
+          }
+        }
+      } else if (name === 'crate' || name === 'pallet') {
+        for (const side of [-1, 0, 1]) add(timber, x + side * w * 0.28, y, 0.055, w * 0.24, d, 0.11);
+        add(timber, x, y, 0.124, w, d, 0.035);
+        add(cartons, x, y, (h + 0.14) / 2, w * 0.95, d * 0.94, h - 0.14);
+        for (const strap of [-0.25, 0.25]) add(steel, x + strap * w, y, h + 0.005, 0.035, d * 0.93, 0.01);
+      } else if (name !== 'floor') {
+        (name.includes('dock') || name.includes('obstacle') ? beams : concrete).push({ center: [x, y, z], size: box.size });
+      }
+    }
+    for (const y of [-2.28, -0.91]) add(paint, 0, y, 0.007, 8.59, 0.028, 0.008);
+    for (let i = 0; i < 14; i++) add(paint, -3.93 + i * 0.603, -1.59, 0.009, 0.29, 0.026, 0.008);
+    for (let i = 0; i < 7; i++) add(crossings, -0.98, -2.18 + i * 0.193, 0.016, 0.67, 0.102, 0.006);
+    for (const x of [-3.95, 3.95]) {
+      add(paint, x, -2.84, 0.009, 0.74, 0.028, 0.01);
+      add(paint, x, -2.59, 0.009, 0.74, 0.028, 0.01);
+      for (const end of [-0.37, 0.37]) add(paint, x + end, -2.715, 0.009, 0.025, 0.25, 0.01);
+    }
+    return { paint, concrete, rails, steel, beams, cartons, timber, labels, crossings };
+  }, [boxes]);
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const context = canvas.getContext('2d')!;
+    const pixels = context.createImageData(128, 128);
+    let seed = 42;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const value = 139 + (seed >>> 27);
+      pixels.data.set([value, value + 3, value + 6, 255], i);
+    }
+    context.putImageData(pixels, 0, 0);
+    context.fillStyle = '#666b71';
+    context.fillRect(0, 0, 1, 128);
+    context.fillRect(0, 0, 128, 1);
+    const map = new CanvasTexture(canvas);
+    map.colorSpace = SRGBColorSpace;
+    map.wrapS = map.wrapT = RepeatWrapping;
+    map.repeat.set(8, 6);
+    map.anisotropy = 4;
+    return map;
+  }, []);
+  useEffect(() => () => texture.dispose(), [texture]);
+  const shadow = quality === 'high';
+  return <>
+    <mesh position={[0, -floorSize[2] / 2, 0]} receiveShadow={shadow}>
+      <boxGeometry args={[floorSize[0], floorSize[2], floorSize[1]]} />
+      <meshStandardMaterial map={texture} color="#dce2eb" roughness={0.89} />
     </mesh>
-    <mesh position={[0, 1.2, 0]}>
-      <boxGeometry args={[width + 0.03, 0.035, depth + 0.03]} />
-      <meshStandardMaterial color="#55a9ab" metalness={0.6} roughness={0.38} />
-    </mesh>
-  </group>;
+    <Instances items={batch.concrete} color="#6f7b88" shadow={shadow} />
+    <Instances items={batch.rails} color="#a3aebc" metal={0.4} />
+    <Instances items={batch.steel} color="#314459" metal={0.42} shadow={shadow} />
+    <Instances items={batch.beams} color="#b27736" metal={0.26} shadow={shadow} />
+    <Instances items={batch.cartons} color="#ad855c" shadow={shadow} />
+    <Instances items={batch.timber} color="#826249" shadow={shadow} />
+    <Instances items={batch.labels} color="#e2d9c7" />
+    <Instances items={batch.paint} color="#f5c354" />
+    <Instances items={batch.crossings} color="#ddd9c7" />
+  </>;
 }
 
-function Rack({ x, quality }: { x: number; quality: Quality }) {
-  const shelves = [0.12, 0.63, 1.15];
-  return <group position={[x, 0, -0.75]}>
-    {[-0.17, 0.17].flatMap(dx => [-1.1, 1.1].map(dz => <mesh key={`${dx}-${dz}`} position={[dx, 0.675, dz]} castShadow={quality === 'high'}>
-      <boxGeometry args={[0.055, 1.35, 0.055]} />
-      <meshStandardMaterial color="#6e8891" metalness={0.75} roughness={0.32} />
-    </mesh>))}
-    {shelves.map(h => <mesh key={h} position={[0, h, 0]} castShadow={quality === 'high'}>
-      <boxGeometry args={[0.42, 0.045, 2.3]} />
-      <meshStandardMaterial color="#54727e" metalness={0.7} roughness={0.4} />
-    </mesh>)}
-    {quality === 'high' && [-0.72, 0, 0.72].map((z, i) => <group key={z} position={[0, 0.33, z]}>
-      <mesh castShadow><boxGeometry args={[0.31, 0.35, 0.42]} /><meshStandardMaterial color={i === 1 ? '#b98c50' : '#99724a'} roughness={0.88} /></mesh>
-      <mesh position={[0, 0.178, 0]}><boxGeometry args={[0.29, 0.008, 0.025]} /><meshBasicMaterial color="#d5b787" /></mesh>
-    </group>)}
-    <mesh position={[0, 1.33, 0]}><boxGeometry args={[0.47, 0.055, 2.34]} /><meshStandardMaterial color="#253946" metalness={0.8} /></mesh>
-  </group>;
+function CADModel({ onReady }: { onReady: () => void }) {
+  const gltf = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}models/revf1.glb`);
+  const instance = useMemo(() => {
+    const model = gltf.scene.clone(true);
+    model.traverse(object => { if ('isMesh' in object) object.castShadow = true; });
+    return model;
+  }, [gltf]);
+  useEffect(onReady, [onReady]);
+  return <primitive object={instance} />;
 }
 
-function Storage({ x, y, pallet = false }: { x: number; y: number; pallet?: boolean }) {
-  return <group position={[x, 0, -y]}>
-    {[-0.25, 0, 0.25].map(z => <mesh key={z} position={[0, 0.055, z * (pallet ? 1.4 : 1)]}>
-      <boxGeometry args={[pallet ? 0.5 : 0.7, 0.11, 0.13]} />
-      <meshStandardMaterial color="#5a4332" roughness={0.95} />
-    </mesh>)}
-    <mesh position={[0, pallet ? 0.28 : 0.39, 0]} castShadow>
-      <boxGeometry args={pallet ? [0.5, 0.39, 0.8] : [0.73, 0.52, 0.7]} />
-      <meshStandardMaterial color={pallet ? '#a77848' : '#bd8b53'} roughness={0.9} />
-    </mesh>
-    <mesh position={[0, pallet ? 0.48 : 0.65, 0]}><boxGeometry args={pallet ? [0.49, 0.01, 0.79] : [0.72, 0.01, 0.69]} /><meshBasicMaterial color="#d0ad78" /></mesh>
-  </group>;
+class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode; onFailure: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFailure(); }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function StationMarker({ station, active, onSelect }: { station: Station; active: boolean; onSelect: () => void }) {
-  const color = station.kind === 'pickup' ? '#e7ae58' : '#4b9bc5';
-  return <group position={[station.x, 0, -station.y]} onClick={event => { event.stopPropagation(); onSelect(); }}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
-      <ringGeometry args={[active ? 0.31 : 0.26, active ? 0.42 : 0.33, 32]} />
-      <meshBasicMaterial color={color} transparent opacity={active ? 0.95 : 0.65} side={2} />
-    </mesh>
-    <mesh position={[0, 0.19, 0]}><cylinderGeometry args={[0.035, 0.055, 0.38, 8]} /><meshStandardMaterial color="#657982" metalness={0.7} /></mesh>
-    <mesh position={[0, 0.41, 0]}><sphereGeometry args={[active ? 0.09 : 0.07, 10, 8]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={active ? 1.1 : 0.55} /></mesh>
-  </group>;
-}
-
-function RobotModel({ robot, online, quality }: { robot: Robot; online: boolean; quality: Quality }) {
+function RobotModel({ robot, online, onSelect, onReady, onFailure }: {
+  robot: Robot; online: boolean; onSelect: () => void; onReady: () => void; onFailure: () => void;
+}) {
   const logo = useMemo(() => {
     const canvas = document.createElement('canvas');
-    canvas.width = 256; canvas.height = 96;
-    const context = canvas.getContext('2d');
-    if (context) {
-      context.fillStyle = '#1b2931'; context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = '#53dbc6'; context.font = 'bold 29px Arial'; context.textAlign = 'center';
-      context.fillText('SMARTDRIVE', 128, 57);
-    }
-    const texture = new CanvasTexture(canvas);
-    texture.colorSpace = 'srgb';
-    return texture;
+    canvas.width = 256;
+    canvas.height = 64;
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = '#f1f5f9';
+    context.font = 'bold 31px Arial';
+    context.textAlign = 'center';
+    context.fillText('SMARTDRIVE', 128, 43);
+    const map = new CanvasTexture(canvas);
+    map.colorSpace = SRGBColorSpace;
+    return map;
   }, []);
   useEffect(() => () => logo.dispose(), [logo]);
   if (robot.x === null || robot.y === null || robot.yaw === null) return null;
-  return <group position={[robot.x, 0, -robot.y]} rotation={[0, robot.yaw, 0]}>
-    <mesh position={[0, 0.25, 0]} castShadow={quality === 'high'}>
-      <boxGeometry args={[0.652, 0.24, 0.555]} />
-      <meshStandardMaterial color={online ? '#283841' : '#59636a'} metalness={0.42} roughness={0.48} />
+  const color = robot.status === 'FAULT' ? '#e35a52' : !online ? '#8d99aa' : robot.armed ? '#5395ff' : '#f5ae40';
+  const fallback = <mesh position={[0, 0.16, 0]}><boxGeometry args={[0.652, 0.32, 0.555]} />
+    <meshStandardMaterial color="#45536b" /></mesh>;
+  return <group position={[robot.x, 0, -robot.y]} rotation={[0, robot.yaw, 0]} onClick={event => { event.stopPropagation(); onSelect(); }}>
+    <ModelBoundary onFailure={onFailure} fallback={fallback}>
+      <Suspense fallback={null}><CADModel onReady={onReady} /></Suspense>
+    </ModelBoundary>
+    <mesh position={[-0.095, 0.354, 0]} rotation={[-Math.PI / 2, 0, Math.PI / 2]}>
+      <planeGeometry args={[0.23, 0.058]} /><meshBasicMaterial map={logo} transparent depthWrite={false} />
     </mesh>
-    <mesh position={[0, 0.38, 0]} castShadow={quality === 'high'}>
-      <boxGeometry args={[0.57, 0.025, 0.49]} />
-      <meshStandardMaterial color="#192832" metalness={0.65} roughness={0.37} />
+    <mesh position={[0, 0.013, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.35, 0.372, 32]} /><meshBasicMaterial color={color} />
     </mesh>
-    <mesh position={[-0.04, 0.394, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[0.31, 0.115]} />
-      <meshBasicMaterial map={logo} />
-    </mesh>
-    {[-0.26, 0.26].map(z => <group key={z} position={[0.01, 0.08, z]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} castShadow={quality === 'high'}>
-        <cylinderGeometry args={[0.08, 0.08, 0.035, 18]} />
-        <meshStandardMaterial color="#161d21" roughness={0.92} />
-      </mesh>
-      <mesh position={[0, 0, z > 0 ? 0.02 : -0.02]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.039, 0.039, 0.006, 16]} />
-        <meshStandardMaterial color="#758a92" metalness={0.8} roughness={0.25} />
-      </mesh>
-    </group>)}
-    {[-0.257, 0.233].map(x => <mesh key={x} position={[x, 0.025, 0]} rotation={[Math.PI / 2, 0, 0]}>
-      <cylinderGeometry args={[0.025, 0.025, 0.03, 12]} />
-      <meshStandardMaterial color="#1d272b" roughness={0.85} />
-    </mesh>)}
-    {[-0.2, 0.2].map(z => <mesh key={z} position={[0.24, 0.33, z]}>
-      <boxGeometry args={[0.038, 0.022, 0.075]} />
-      <meshStandardMaterial color="#5cdbc9" emissive="#26a997" emissiveIntensity={online ? 0.8 : 0.05} />
-    </mesh>)}
-    <mesh position={[0.14, 0.455, 0]}><cylinderGeometry args={[0.058, 0.058, 0.11, 12]} /><meshStandardMaterial color="#253b43" metalness={0.5} /></mesh>
-    <mesh position={[0.14, 0.515, 0]}><cylinderGeometry args={[0.06, 0.06, 0.02, 12]} /><meshStandardMaterial color="#4bbcb8" emissive="#126e70" emissiveIntensity={0.3} /></mesh>
-    <mesh position={[0.326, 0.25, 0]}><boxGeometry args={[0.012, 0.09, 0.2]} /><meshStandardMaterial color="#52d6c3" metalness={0.45} /></mesh>
   </group>;
 }
 
-function Route({ robot }: { robot: Robot }) {
-  const route = useMemo(() => {
-    try {
-      const data = JSON.parse(robot.routeJson || '[]') as unknown;
-      if (!Array.isArray(data)) return [];
-      return data.filter((point): point is number[] => Array.isArray(point) && point.length >= 2 &&
-        Number.isFinite(point[0]) && Number.isFinite(point[1])).slice(0, 300)
-        .map(point => new Vector3(point[0], 0.09, -point[1]));
-    } catch { return []; }
-  }, [robot.routeJson]);
-  if (route.length < 2) return null;
-  const stride = Math.max(1, Math.floor(route.length / 14));
-  return <group>
-    <mesh>
-      <tubeGeometry args={[new CatmullRomCurve3(route), Math.min(180, route.length * 2), 0.04, 6, false]} />
-      <meshBasicMaterial color="#69ffe0" />
-    </mesh>
-    {route.filter((_, index) => index % stride === 0).map((point, index) => <mesh key={index} position={point}>
-      <sphereGeometry args={[0.055, 8, 6]} /><meshBasicMaterial color="#b4fff0" />
-    </mesh>)}
-  </group>;
+function Route({ points }: { points: RoutePoint[] }) {
+  const geometry = useMemo(() => {
+    const vertices: number[] = [];
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay] = points[i - 1];
+      const [bx, by] = points[i];
+      const length = Math.hypot(bx - ax, by - ay);
+      if (!length) continue;
+      const dx = (by - ay) * 0.024 / length, dz = (bx - ax) * 0.024 / length;
+      const a = [ax + dx, 0.027, -ay + dz], b = [ax - dx, 0.027, -ay - dz];
+      const c = [bx + dx, 0.027, -by + dz], d = [bx - dx, 0.027, -by - dz];
+      vertices.push(...a, ...b, ...c, ...c, ...b, ...d);
+    }
+    return new BufferGeometry().setAttribute('position', new Float32BufferAttribute(vertices, 3));
+  }, [points]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return <mesh geometry={geometry}><meshBasicMaterial color="#2563eb" side={2} /></mesh>;
 }
 
-export function Factory3D({ grid, robot, stations, active, online, quality, cameraMode, focus, zoomStep, resetToken,
-  onSelectStation, onContextLost }: {
-  grid: Grid | null; robot: Robot; stations: Station[]; active: Mission | undefined; online: boolean;
-  quality: Quality; cameraMode: CameraMode; focus: Station | null; zoomStep: number; resetToken: number;
-  onSelectStation: (id: string) => void; onContextLost: () => void;
+function LabelProjector({ labels, elements }: {
+  labels: Label[]; elements: RefObject<Map<string, HTMLButtonElement>>;
 }) {
+  const vector = useMemo(() => new Vector3(), []);
+  useFrame(({ camera, size }) => {
+    camera.updateMatrixWorld();
+    for (const label of labels) {
+      const element = elements.current.get(label.id);
+      if (!element) continue;
+      vector.set(...label.position).project(camera);
+      const visible = vector.z > -1 && vector.z < 1 && Math.abs(vector.x) < 0.95 && Math.abs(vector.y) < 0.91;
+      element.style.visibility = visible ? 'visible' : 'hidden';
+      element.style.transform = `translate(${(vector.x + 1) * size.width / 2}px, ${(1 - vector.y) * size.height / 2}px) translate(-50%, -100%)`;
+    }
+  });
+  return null;
+}
+
+export function Factory3D({ grid, robot, stations, active, online, points, quality, cameraMode, focus, zoomStep, resetToken,
+  backend, onSelectStation, onSelectRobot, onContextLost }: {
+  grid: Grid | null; robot: Robot; stations: Station[]; active: Mission | undefined; online: boolean;
+  points: RoutePoint[];
+  quality: Quality; cameraMode: CameraMode; focus: Station | null; zoomStep: number; resetToken: number;
+  backend: 'gazebo' | 'isaac'; onSelectStation: (id: string) => void; onSelectRobot: () => void; onContextLost: () => void;
+}) {
+  const [modelState, setModelState] = useState('loading');
+  const modelCallbacks = useMemo(() => ({ ready: () => setModelState('cad'), fail: () => setModelState('fallback') }), []);
+  const elements = useRef(new Map<string, HTMLButtonElement>());
   const targetId = active?.state === 'NAVIGATING_TO_DROPOFF' || active?.state === 'WAITING_FOR_UNLOAD'
     ? active.dropoffStationId : active?.pickupStationId;
-  const routeCount = useMemo(() => {
-    if (!active || !['NAVIGATING_TO_PICKUP', 'NAVIGATING_TO_DROPOFF'].includes(active.state) || !robot.routeJson) return 0;
-    try { const route = JSON.parse(robot.routeJson) as unknown; return Array.isArray(route) ? route.length : 0; }
-    catch { return 0; }
-  }, [active, robot.routeJson]);
-  return <div className="factory-3d" data-testid="factory-3d" data-robot-x={robot.x ?? ''} data-robot-y={robot.y ?? ''}
-    data-robot-yaw={robot.yaw ?? ''} data-target-id={targetId ?? ''} data-route-count={routeCount}
-    data-station-count={stations.length} data-map-available={Boolean(grid)}>
+  const labeledStations = stations.map((station, index) => ({
+    ...station, number: String(index + 1).padStart(2, '0'),
+  }));
+  const markers: Label[] = labeledStations.map(station => ({
+    id: station.id, position: [station.x, 0.055, -station.y + (station.kind === 'pickup' ? 0.5 : -0.42)]
+  }));
+  if (robot.x !== null && robot.y !== null) markers.push({ id: 'robot', position: [robot.x, 0.63, -robot.y] });
+
+  function labelRef(id: string) {
+    return (element: HTMLButtonElement | null) => {
+      if (element) elements.current.set(id, element);
+      else elements.current.delete(id);
+    };
+  }
+
+  return <div className="factory-3d" data-testid="factory-3d" data-robot-x={robot.x ?? ''}
+    data-robot-y={robot.y ?? ''} data-robot-yaw={robot.yaw ?? ''} data-target-id={targetId ?? ''}
+    data-route-count={points.length} data-station-count={stations.length} data-map-available={Boolean(grid)}
+    data-robot-model={robot.x === null ? 'awaiting-pose' : modelState} data-factory-backend={backend}>
     <Canvas dpr={quality === 'low' ? 1 : [1, 1.5]} frameloop="demand" shadows={quality === 'high'}
-      gl={{ antialias: quality === 'high', powerPreference: 'low-power' }}
-      camera={{ fov: 47, position: [6.8, 7.8, 8.6], near: 0.1, far: 80 }}
+      gl={{ antialias: true, powerPreference: 'low-power' }}
+      camera={{ fov: 44, position: [3.2, 9.25, 8.1], near: 0.05, far: 70 }}
       onCreated={({ gl }) => {
         const canvas = gl.domElement;
         canvas.addEventListener('webglcontextlost', () => {
-          // R3F also releases the context during an intentional 3D→2D switch.
-          // Only fall back when the canvas is still mounted after that event.
           window.setTimeout(() => { if (canvas.isConnected) onContextLost(); }, 0);
         }, { once: true });
       }}>
-      <color attach="background" args={[new Color('#111d25')]} />
-      <ambientLight intensity={1.35} />
-      <directionalLight position={[3, 9, 4]} intensity={2.1} castShadow={quality === 'high'} shadow-mapSize={[512, 512]} />
+      <color attach="background" args={['#263140']} />
+      <hemisphereLight args={['#f1f5ff', '#647180', 1.45]} />
+      <directionalLight position={[-3, 8, 5]} intensity={2.25} castShadow={quality === 'high'}
+        shadow-mapSize={[1024, 1024]} shadow-camera-left={-7} shadow-camera-right={7}
+        shadow-camera-top={6} shadow-camera-bottom={-6} shadow-normalBias={0.018} />
+      <directionalLight position={[3, 4, -5]} intensity={0.8} color="#dae7ff" />
       <CameraRig mode={cameraMode} focus={focus} robot={robot} zoomStep={zoomStep} resetToken={resetToken} />
-      <Floor quality={quality} />
-      {walls.map((wall, index) => <Wall key={index} {...wall} />)}
-      {rackCenters.map(x => <Rack key={x} x={x} quality={quality} />)}
-      <Storage x={-2.45} y={0.85} />
-      <Storage x={-3.6} y={2.05} pallet />
-      {stations.map(station => <StationMarker key={station.id} station={station}
-        active={station.id === targetId} onSelect={() => onSelectStation(station.id)} />)}
-      {(active?.state === 'NAVIGATING_TO_PICKUP' || active?.state === 'NAVIGATING_TO_DROPOFF') && <Route robot={robot} />}
-      <RobotModel robot={robot} online={online} quality={quality} />
+      <Factory boxes={layouts[backend]} quality={quality} />
+      {points.length > 1 && <Route points={points} />}
+      {stations.map(station => {
+        const target = station.id === targetId;
+        const color = station.kind === 'pickup' ? '#e9a423' : '#5c8eff';
+        const radius = target ? 0.36 : station.kind === 'pickup' ? 0.27 : 0.20;
+        return <group key={station.id} position={[station.x, 0.02, -station.y]}
+          onClick={event => { event.stopPropagation(); onSelectStation(station.id); }}>
+          <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[radius, 28]} /><meshBasicMaterial color={color} transparent opacity={0.14} depthWrite={false} />
+          </mesh>
+          <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[radius - (target ? 0.065 : 0.029), radius, 28]} /><meshBasicMaterial color={color} />
+          </mesh>
+        </group>;
+      })}
+      <RobotModel robot={robot} online={online} onSelect={onSelectRobot}
+        onReady={modelCallbacks.ready} onFailure={modelCallbacks.fail} />
+      <LabelProjector labels={markers} elements={elements} />
     </Canvas>
-    <div className="scene-hud"><span><i className="hud-led" />{online ? 'CANLI POZ' : 'SON BİLİNEN POZ'}</span>
-      {routeCount > 1 && <span>NAV2 ROTA · {routeCount} NOKTA</span>}
-      <span>SDF GEOMETRİ REFERANSI · GÖRSEL KATMAN</span></div>
+    <div className="scene-labels">
+      {labeledStations.map(station => <button key={station.id} ref={labelRef(station.id)}
+        className={`station-label ${station.kind} ${station.id === targetId ? 'target' : ''}`}
+        onClick={() => onSelectStation(station.id)}><b>{station.number}</b>{station.name}</button>)}
+      {robot.x !== null && <button ref={labelRef('robot')} className="robot-label" onClick={onSelectRobot}>
+        <i className={online ? 'online' : 'offline'} />RevF1 · {online ? 'Canlı' : 'Son poz'}
+      </button>}
+    </div>
+    <div className="scene-hud">
+      <span>{modelState === 'fallback' ? 'CAD yüklenemedi · Yedek model' : modelState === 'cad' ? 'RevF1 / CAD' : 'RevF1 / Poz bekleniyor'}</span>
+      {points.length > 1 && <span><i />Nav2 · {points.length} nokta</span>}
+    </div>
   </div>;
 }

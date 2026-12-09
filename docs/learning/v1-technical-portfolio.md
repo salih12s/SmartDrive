@@ -29,9 +29,11 @@ flowchart LR
 
 ## 3B Mission Control dijital ikizi
 
-[`Factory3D.tsx`](../../mission-control/web/src/Factory3D.tsx), SDF fabrika sınırları/raf ve palet yerleşimlerini Three.js/React Three Fiber ile **yalnız ekranda** çizer. API'deki istasyon `x/y` koordinatları harita çerçevesindedir; 3B zemine `x/-y` dönüşümü uygulanır. Aynı dönüşüm AMCL robot pozu ve Nav2 `/plan` yol noktaları için kullanılır; robot yönü `yaw` ile döndürülür. [`main.tsx`](../../mission-control/web/src/main.tsx) görev durumunu ve canlı API/SignalR verisini sahneye verir. UI'nin kontrol yetkisi görev/etkinleştirme/iptal API çağrılarıyla sınırlıdır; sahneden `cmd_vel` veya RPM çıkmaz.
+[Web varlığı üreticisi](../../tools/revf1/prepare_dashboard.py) RevF1 URDF’deki CAD mesh gruplarını ve teker ofsetlerini bir GLB içinde birleştirir. Konumlar metre cinsindedir. ROS `(x, y, z)` koordinatları Three.js’te `(x, z + 0.08, -y)` olur. `0.08 m` axle yüksekliğidir. CAD meshleri beş PBR malzeme grubunda indekslenir. Tarayıcı `GLTFLoader` ile modeli açar ve robotun `map` pozunu ve yaw değerini kök gruba uygular. Ekrandaki durum halkası bağlantı, etkinleştirme ve arıza verisine bağlıdır.
 
-2B görünüm [`MapView.tsx`](../../mission-control/web/src/MapView.tsx) içindeki ROS `/map` doluluk verisini kullanmaya devam eder. 3B sahnenin boyanmış hatları, raf detayları ve RevF1 ışıkları fiziksel doğrulama veya sensör girdisi değildir. Masaüstü 3B, mobil 2B açılır. WebGL2 yoksa otomatik 2B'ye geçilir; düşük kalite modu piksel oranını 1'e düşürüp gölgeleri kapatır. R3F istek üzerine render eder ve 3B paket lazy load edilir. Canlı Gazebo tarayıcı ölçümü ve görüntüler [görsel doğrulama raporunda](results/v1-release/visual-polish/report.md) bulunur.
+Gazebo SDF’deki statik kutular ve Isaac USDA içindeki statik fabrika küpleri ayrı manifestler olarak üretilir. Raf, palet ve koridor ayrıntıları sunum katmanındadır. USD’deki hareketli araba telemetrisi bulunmadığı için sahneye eklenmez. Panodaki `2B` sekmesi ROS `/map` doluluk verisini gösterir. Aynı doğrulanmış Nav2 nokta dizisi 2B ve 3B görünüme gider. Nav2 yeni hedefe uygun bir plan yayımlayana kadar önceki görev ayağının rotası gizlenir.
+
+3B paket ihtiyaç halinde yüklenir, tekrar eden fabrika parçaları instancing kullanır ve R3F sahne değiştiğinde render eder. Düşük kalite piksel oranını 1’e indirir ve gölgeleri kapatır. WebGL2 yoksa 2B harita açılır. Gerçek tarayıcı ve Gazebo doğrulaması ayrı JSON çıktısıyla kaydedilmiştir. [Doğrulama raporu](results/v1-release/premium-dashboard/report.md)
 
 ## Mekanik ve elektronik bileşenler
 

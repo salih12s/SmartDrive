@@ -1,0 +1,7 @@
+{
+  "missionId": "f0fd38c3-fa05-4dfd-be68-17b4e2ec5cea",
+  "source": "Direct PostgreSQL SELECT",
+  "state": "COMPLETED",
+  "completedAtRecorded": true,
+  "unloadConfirmedEvents": 1
+}

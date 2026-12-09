@@ -1,0 +1,39 @@
+{
+  "category": "Real Edge, Gazebo RevF1, Nav2, Mission Control and PostgreSQL",
+  "checks": {
+    "cad_loaded": true,
+    "gazebo_and_map": true,
+    "desktop_1440": true,
+    "robot_inspector": true,
+    "station_focus": true,
+    "camera_and_quality": true,
+    "records_and_navigation": true,
+    "two_dimensional_map": true,
+    "desktop_1920": true,
+    "mobile": true,
+    "mission_created_and_armed": true,
+    "live_pose_heading_route_target": true,
+    "fullscreen": true,
+    "load_confirmation": true,
+    "unload_confirmation": true,
+    "completed_record": true,
+    "webgl_fallback": true,
+    "no_page_errors": true
+  },
+  "observation": {
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "missionId": "34237be7-3de9-402a-9a6e-55f16de113f2",
+    "routePoints": 9,
+    "poseErrorM": 0,
+    "yawErrorRad": 0,
+    "pose": [
+      6.502035224968535e-13,
+      1.3634696370526929e-16,
+      -0.02695225204325724
+    ],
+    "wallSeconds": 38.898,
+    "completedAt": "2026-12-09T14:05:54.191639Z"
+  },
+  "error": null,
+  "passed": true
+}

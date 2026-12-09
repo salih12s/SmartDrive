@@ -25,12 +25,12 @@ try {
     const active = state.missions.some(m => m.state === 'NAVIGATING_TO_PICKUP' || m.state === 'NAVIGATING_TO_DROPOFF');
     const route = state.robot.routeJson ? JSON.parse(state.robot.routeJson) : [];
     return active && state.robot.backend === 'gazebo' && state.robot.x !== null && route.length > 1 && state.mapAvailable;
-  }, { timeout: 90000, polling: 500 });
+  }, undefined, { timeout: 90000, polling: 500 });
   await page.locator('.active-task').waitFor();
   await page.screenshot({ path: `${output}/mission-active.png`, fullPage: true });
   report.checks.active_mission = true;
   report.checks.real_map_pose_route = true;
-  report.checks.gazebo_backend = (await page.locator('.mode strong').innerText()) === 'GAZEBO';
+  report.checks.gazebo_backend = (await page.locator('.backend-badge strong').innerText()) === 'GAZEBO';
 } catch (error) {
   report.error = `${error.name}: ${error.message}`;
 } finally {

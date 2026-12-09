@@ -16,6 +16,21 @@ export type Snapshot = { robot: Robot; missions: Mission[]; stations: Station[];
   events: Event[]; mapAvailable: boolean; backend: string };
 export type Grid = { width: number; height: number; resolution: number;
   originX: number; originY: number; data: number[]; at: string };
+export type RoutePoint = [number, number];
+
+export function routeToStation(value: string | null, target: Station | undefined): RoutePoint[] {
+  if (!value || !target) return [];
+  try {
+    const points: unknown = JSON.parse(value);
+    if (!Array.isArray(points) || points.length < 2 ||
+        !points.every(point => Array.isArray(point) && Number.isFinite(point[0]) && Number.isFinite(point[1]))) return [];
+    const [endX, endY] = points[points.length - 1];
+    // The previous leg can still be present in telemetry before Nav2 replans.
+    return Math.hypot(endX - target.x, endY - target.y) <= 0.25 ? points : [];
+  } catch {
+    return [];
+  }
+}
 
 export const activeStates = new Set([
   'ASSIGNED', 'NAVIGATING_TO_PICKUP', 'WAITING_FOR_LOAD',

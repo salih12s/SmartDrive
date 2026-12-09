@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import type { Grid, Robot, Station } from './types';
+import type { Grid, Robot, RoutePoint, Station } from './types';
 
-export function MapView({ grid, robot, stations, showRoute }: { grid: Grid | null; robot: Robot; stations: Station[]; showRoute: boolean }) {
+export function MapView({ grid, robot, stations, route }: { grid: Grid | null; robot: Robot; stations: Station[]; route: RoutePoint[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const node = canvas.current;
@@ -23,14 +23,11 @@ export function MapView({ grid, robot, stations, showRoute }: { grid: Grid | nul
       (x - grid.originX) / grid.resolution,
       grid.height - 1 - (y - grid.originY) / grid.resolution
     ];
-    try {
-      const route = robot.routeJson ? JSON.parse(robot.routeJson) as number[][] : [];
-      if (showRoute && route.length > 1) {
-        ctx.strokeStyle = '#00c9b3'; ctx.lineWidth = 2.5; ctx.beginPath();
-        route.forEach(([x, y], i) => { const [px, py] = point(x, y); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
-        ctx.stroke();
-      }
-    } catch { /* A malformed route does not hide the map. */ }
+    if (route.length > 1) {
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5; ctx.beginPath();
+      route.forEach(([x, y], i) => { const [px, py] = point(x, y); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+      ctx.stroke();
+    }
     stations.forEach(station => {
       const [x, y] = point(station.x, station.y);
       ctx.fillStyle = station.kind === 'pickup' ? '#f1ae5a' : '#75aafa';
@@ -43,7 +40,7 @@ export function MapView({ grid, robot, stations, showRoute }: { grid: Grid | nul
       ctx.moveTo(7, 0); ctx.lineTo(-5, -4.5); ctx.lineTo(-5, 4.5); ctx.closePath();
       ctx.fill(); ctx.restore();
     }
-  }, [grid, robot, stations, showRoute]);
+  }, [grid, robot, stations, route]);
   return <div className="map-wrap">
     {grid ? <canvas ref={canvas} className="map-canvas" aria-label="Canlı ROS doluluk haritası" />
       : <div className="map-empty">ROS /map verisi bekleniyor. Harita üretilemiyorsa veri mevcut değil.</div>}

@@ -336,7 +336,8 @@ public sealed class MissionCoordinator(
     public async Task Telemetry(TelemetryRequest request)
     {
         var values = new[] { request.X, request.Y, request.Yaw, request.LinearSpeedMps, request.AngularSpeedRadps };
-        if (values.Any(x => x.HasValue && !double.IsFinite(x.Value)) || request.Route?.Length > 500 ||
+        if (values.Any(x => x.HasValue && !double.IsFinite(x.Value)) || request.Route?.Length > 8192 ||
+            request.Route?.Any(point => point is null || point.Length != 2 || point.Any(value => !double.IsFinite(value))) == true ||
             request.Diagnostics?.Count > 50) throw new DomainError(400, "Invalid telemetry");
         await gate.WaitAsync();
         try {

@@ -111,7 +111,8 @@ class MissionGateway(Node):
     def on_path(self, msg):
         points = [[p.pose.position.x, p.pose.position.y] for p in msg.poses]
         with self.lock:
-            self.route = points[:500]
+            # Keep the full plan or clear it. A partial plan can suggest a wrong destination.
+            self.route = points if len(points) <= 8192 else []
 
     def on_diagnostics(self, msg):
         values = {}
