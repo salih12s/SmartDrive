@@ -1,0 +1,47 @@
+{
+  "category": "REAL gazebo + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [
+    {
+      "index": 1,
+      "pickup": "pickup-west",
+      "dropoff": "dropoff-east",
+      "passed": true,
+      "checks": {
+        "pickup_nav2": true,
+        "dropoff_nav2": true,
+        "telemetry_from_ros": true,
+        "map_from_ros": true,
+        "operator_confirmations": true
+      },
+      "error": null,
+      "mission_id": "a6f53134-27b9-47cc-bafd-bd9d2a92de7a",
+      "pickup_wall_s": 22.15962084900002,
+      "pickup_error_amcl_m": 0.19127475680782904,
+      "dropoff_wall_s": 26.171199517000105,
+      "dropoff_error_amcl_m": 0.18252260467505776,
+      "task_duration_wall_s": 48.377619304999826,
+      "started_at": "2026-12-09T13:37:01.605171Z",
+      "completed_at": "2026-12-09T13:37:49.841207Z",
+      "start_pose_amcl_xy": [
+        3.0113570588656478,
+        -1.5667791090054453
+      ],
+      "end_pose_amcl_xy": [
+        2.98928520626161,
+        -1.5634826243405737
+      ]
+    }
+  ],
+  "required": 1,
+  "error": null,
+  "passed": true,
+  "startup": {
+    "backend": "gazebo",
+    "robot_status": "IDLE",
+    "map_available": true,
+    "pose_xy": [
+      3.0113570588656478,
+      -1.5667791090054453
+    ]
+  }
+}

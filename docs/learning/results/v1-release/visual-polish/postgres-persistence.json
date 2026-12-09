@@ -1,0 +1,8 @@
+{
+  "category": "Direct PostgreSQL container query after real Gazebo mission",
+  "mission_id": "a6f53134-27b9-47cc-bafd-bd9d2a92de7a",
+  "state": "COMPLETED",
+  "completed_at_recorded": true,
+  "unload_confirmed_events": 1,
+  "passed": true
+}

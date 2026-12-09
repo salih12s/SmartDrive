@@ -8,7 +8,11 @@ SmartDrive is a reproducible **simulation prototype** of a differential drive au
 |---|---|
 | ![Gazebo RevF1 navigation](docs/learning/results/revf1/gazebo-navigation.png) | ![Isaac Sim factory](docs/learning/results/isaac/overview.png) |
 
-![Mission Control with live Gazebo job, map, pose and route](docs/learning/figures/v1-release/mission-active.png)
+| Mission Control 3D factory, live Gazebo job | Preserved 2D ROS map | Responsive mobile panel |
+|---|---|---|
+| ![3D Mission Control](docs/learning/figures/v1-release/mission-3d-desktop.png) | ![2D Mission Control](docs/learning/figures/v1-release/mission-2d-desktop.png) | ![Mobile Mission Control](docs/learning/figures/v1-release/mission-mobile.png) |
+
+The dark operator panel loads a lightweight Three.js/React Three Fiber factory scene on desktop. It uses the Gazebo SDF envelope for presentation, API station coordinates, AMCL pose, Nav2 route and live mission state. The 3D robot has visual trim and status lights; **CAD, collision geometry, costmaps and sensor physics are unchanged**. Operators can switch to the original 2D ROS map, use orbit/top/isometric/follow cameras, focus a station, or select low quality rendering. Mobile starts in 2D; missing WebGL2 falls back to 2D. These views display data and never send motor commands.
 
 ## V1 scope and technology
 
@@ -18,7 +22,7 @@ SmartDrive is a reproducible **simulation prototype** of a differential drive au
 | Electronics and firmware | NUCLEO-C031C6 laboratory target; C11 PID, encoder, UART CRC/session protocol, heartbeat, watchdog and latched faults. Motor, H-bridge, battery and encoder choices are engineering candidates. |
 | Robot software | ROS 2 Jazzy, `ros2_control`, `diff_drive_controller`, `robot_localization` EKF, SLAM Toolbox, AMCL, Nav2, TF2 and RViz. RevF1 wheel radius **0.080 m**; track **0.520 m**. |
 | Simulators | Gazebo Harmonic is the main integrated test environment. Isaac Sim 6.2 has a separate PhysX/RTX ROS 2 backend and USD factory. |
-| Mission Control | ASP.NET Core 10 Web API, EF Core, PostgreSQL, React/TypeScript, SignalR and an `rclpy` Nav2 ActionClient gateway. One robot, priority queue, operator confirmations, history and reconnect protection. |
+| Mission Control | ASP.NET Core 10 Web API, EF Core, PostgreSQL, React/TypeScript, SignalR, Three.js/React Three Fiber visual scene and an `rclpy` Nav2 ActionClient gateway. One robot, priority queue, operator confirmations, history and reconnect protection. |
 
 The operator panel never publishes `cmd_vel`, wheel RPM or UART commands. Mission Control rejects STM32 dispatch, and simulation backends use separate ROS domains. Software stopping and fault latching are **not certified emergency stop systems**.
 
@@ -40,7 +44,7 @@ The localization chain is `map → odom → base_link`: AMCL owns `map → odom`
 
 ## Quick start: Gazebo + Mission Control
 
-Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md).
+Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md).
 
 From the repository root:
 
@@ -71,6 +75,8 @@ python3 mission-control/gateway/mission_gateway.py
 
 Open `http://127.0.0.1:3000` and sign in with the locally generated `MISSION_OPERATOR_KEY`. Select **Robotu etkinleştir**, create a pickup/dropoff job, then confirm load and unload. Credentials stay in the ignored `mission-control/.env`. The database uses a named Compose volume, so normal container restarts retain history. For mapping, use `mode:=mapping` and the [navigation guide](docs/learning/milestone-04-navigation.md).
 
+On desktop the panel opens in **3D sahne**. Choose **2D harita** for the live occupancy map; the 3D toolbar includes quality and camera controls. The 3D bundle is lazy loaded. Its decorative geometry is a visual reference, while the 2D map remains the authoritative SLAM/map-server view. See the [visual polish test report](docs/learning/results/v1-release/visual-polish/report.md) for exact verification limits.
+
 Isaac Sim requires its installed Windows application, a separate ROS domain, Fast DDS peer profile, separate Compose project/database and the [Isaac run guide](docs/learning/milestone-05-isaac-sim.md). Never point an Isaac gateway at the Gazebo database. STM32 integration and commissioning gaps are in the [hardware guide](docs/learning/milestone-04d-hardware.md).
 
 ## Measured evidence
@@ -83,6 +89,7 @@ Isaac Sim requires its installed Windows application, a separate ROS domain, Fas
 | Isaac Sim Motion BVH moving obstacle | **5/5** functional checks in one run | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
 | Isaac Sim long navigation series | **10 successes in 11 attempts; series failed** because one timed out | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
 | Physical STM32/robot | **Not tested** | [Hardware report](docs/learning/results/hardware/report.md) |
+| 3D Mission Control + real Gazebo transport | **3/3** additional end-to-end tasks passed; live scene/API pose, heading, route and target browser checks **10/10** | [Visual polish report](docs/learning/results/v1-release/visual-polish/report.md) |
 
 Raw JSON, failed runs and the controlled Isaac Mission Control attempt are in the [V1 release candidate report](docs/learning/results/v1-release/report.md). Simulation measurements are not physical performance claims.
 

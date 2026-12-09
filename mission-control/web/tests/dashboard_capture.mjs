@@ -17,7 +17,8 @@ try {
   await page.goto('http://127.0.0.1:3000/', { waitUntil: 'domcontentloaded' });
   await page.locator('input[type="password"]').fill(env.MISSION_OPERATOR_KEY);
   await page.getByRole('button', { name: /Panele bağlan/ }).click();
-  await page.getByRole('heading', { name: 'Genel Bakış' }).waitFor({ timeout: 15000 });
+  await page.getByRole('heading', { name: 'Canlı Operasyon' }).waitFor({ timeout: 15000 });
+  await page.getByRole('tab', { name: '2D harita' }).click();
   await page.locator('.map-canvas').waitFor({ timeout: 15000 });
   report.checks.authenticated_dashboard = true;
   report.checks.live_ros_map = await page.locator('.map-canvas').count() === 1;

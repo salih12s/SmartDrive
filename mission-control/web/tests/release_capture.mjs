@@ -15,7 +15,8 @@ try {
   await page.goto('http://127.0.0.1:3000/', { waitUntil: 'domcontentloaded' });
   await page.locator('input[type="password"]').fill(env.MISSION_OPERATOR_KEY);
   await page.getByRole('button', { name: /Panele bağlan/ }).click();
-  await page.getByRole('heading', { name: 'Genel Bakış' }).waitFor({ timeout: 15000 });
+  await page.getByRole('heading', { name: 'Canlı Operasyon' }).waitFor({ timeout: 15000 });
+  await page.getByRole('tab', { name: '2D harita' }).click();
   await page.waitForFunction(async () => {
     const key = sessionStorage.getItem('smartdrive-operator-key');
     const response = await fetch('/api/state', { headers: { 'X-Api-Key': key ?? '' } });

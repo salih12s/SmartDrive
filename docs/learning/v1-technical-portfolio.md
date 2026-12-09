@@ -27,6 +27,12 @@ flowchart LR
 
 [`factory.launch.py`](../../src/smartdrive_navigation/launch/factory.launch.py) backend'i seçer. Gazebo ve Isaac gerçek simülasyonlardır; STM32 kartı bu projede fiziksel olarak çalıştırılıp doğrulanmadı. Web panelinin motor komut yayıncısı yoktur. Gateway yalnız Nav2 action hedefi gönderir. Isaac ile Gazebo'nun ROS domain ve görev veritabanları ayrılır.
 
+## 3B Mission Control dijital ikizi
+
+[`Factory3D.tsx`](../../mission-control/web/src/Factory3D.tsx), SDF fabrika sınırları/raf ve palet yerleşimlerini Three.js/React Three Fiber ile **yalnız ekranda** çizer. API'deki istasyon `x/y` koordinatları harita çerçevesindedir; 3B zemine `x/-y` dönüşümü uygulanır. Aynı dönüşüm AMCL robot pozu ve Nav2 `/plan` yol noktaları için kullanılır; robot yönü `yaw` ile döndürülür. [`main.tsx`](../../mission-control/web/src/main.tsx) görev durumunu ve canlı API/SignalR verisini sahneye verir. UI'nin kontrol yetkisi görev/etkinleştirme/iptal API çağrılarıyla sınırlıdır; sahneden `cmd_vel` veya RPM çıkmaz.
+
+2B görünüm [`MapView.tsx`](../../mission-control/web/src/MapView.tsx) içindeki ROS `/map` doluluk verisini kullanmaya devam eder. 3B sahnenin boyanmış hatları, raf detayları ve RevF1 ışıkları fiziksel doğrulama veya sensör girdisi değildir. Masaüstü 3B, mobil 2B açılır. WebGL2 yoksa otomatik 2B'ye geçilir; düşük kalite modu piksel oranını 1'e düşürüp gölgeleri kapatır. R3F istek üzerine render eder ve 3B paket lazy load edilir. Canlı Gazebo tarayıcı ölçümü ve görüntüler [görsel doğrulama raporunda](results/v1-release/visual-polish/report.md) bulunur.
+
 ## Mekanik ve elektronik bileşenler
 
 | Bileşen | V1 modelindeki bilgi | Kanıt ve sınır |
@@ -109,6 +115,8 @@ sequenceDiagram
 **Neden iki costmap?** Global costmap bütün fabrika rotasını, local costmap robot yakınındaki güncel engelleri işler. Planner global yol üretir; controller yerel hız komutunu seçer. Ani engel gözlenirse yeni yol üretimi gerekir; Gazebo'da aralıklı yeniden planlama hatası açık olduğu için tek başarılı koşu güvenilirlik iddiası değildir.
 
 **Neden gateway doğrudan motor komutu vermez?** Görev semantiği ile gerçek zamanlı sürüş ayrı kalır. Gateway yalnız `NavigateToPose` hedefi/iptali gönderir; Nav2 controller ve backend hız/arıza sınırlarını uygular. Web panelinde `cmd_vel` veya UART erişimi yoktur.
+
+**3B rota haritanın yerini alır mı?** Hayır. `/plan` noktaları 3B zeminde görselleştirilir; harita sunucusu, costmap ve Nav2 yine ROS içindeki kayıtlı harita ve sensörleri kullanır. 3B sahne görünür rota veya poza bakarak yeni sürüş komutu üretmez.
 
 **Görev tekrarı ve bağlantı kopması nasıl yönetilir?** Oluşturma için `Idempotency-Key`, robot için tek aktif görev indeksi ve tek kullanımlık komut kaydı vardır. Gateway session ID ve heartbeat ile doğrulanır. Kopma veya süreç yeniden başlatma aktif görevi bitirir, robotu devre dışı bırakır; yeni oturum otomatik hareket başlatmaz.
 

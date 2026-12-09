@@ -35,3 +35,7 @@ Milestone 6'nın [16/16 çıktısında](../mission-control/report.md) test liste
 ## Açık mühendislik konuları ve teslim sınırı
 
 Isaac PhysX ön destek tekeri temas sürekliliği başarısızdır. Isaac uzun görev serisi **10 başarı / 11 deneme**, dolayısıyla seri `passed=false`; Motion BVH hareketli engel fonksiyonel testi **5/5** başarılıdır. Gazebo'daki aralıklı yeniden planlama hatası kesin çözülmedi. Tek Isaac Mission Control görevi bu çalışmada başarısız olduğundan entegrasyon kabulü açık kalır. Fiziksel donanım ve sertifikalı güvenlik doğrulaması yapılmadı. Kısa demo videosu üretilmedi; gerçek çalışma ekran görüntüsü sağlandı. Bu aday fiziksel üretime veya sahaya hazır ürün olarak sunulmaz.
+
+## 9 Aralık 2026 görsel son düzenleme eki
+
+Bu raporun yukarıdaki sonuçları tarihsel V1 release adayı kanıtı olarak korunur. Sonraki [3B Mission Control raporunda](visual-polish/report.md) yeni koyu panel, 2B/3B geçişi, üç ek gerçek Gazebo taşıma görevi (**3/3 PASS**), canlı Edge sahne/API kontrolü (**10/10 PASS**), ekran görüntüleri ve PostgreSQL doğrudan kayıt sorgusu bulunur. Temiz ROS derlemesi yeniden denendi: `pal_statistics_msgs` kurulduktan sonra `pal_statistics` paketi eksik olduğu için **yine BLOKE**. Yeni çalışma Isaac veya fiziksel donanım kabulünü değiştirmedi.

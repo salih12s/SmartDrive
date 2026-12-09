@@ -1,0 +1,31 @@
+{
+  "category": "Real Gazebo + Mission Control 3D browser observation",
+  "checks": {
+    "live_pose": true,
+    "live_heading": true,
+    "nav2_route": true,
+    "active_target": true,
+    "station_locations_from_api": true,
+    "map_and_gazebo": true,
+    "task_state": true,
+    "two_dimensional_map": true,
+    "mobile_responsive": true,
+    "no_browser_error": true
+  },
+  "error": null,
+  "passed": true,
+  "observation": {
+    "missionId": "a6f53134-27b9-47cc-bafd-bd9d2a92de7a",
+    "missionState": "NAVIGATING_TO_PICKUP",
+    "robotX": 2.9873629904542263,
+    "robotY": -1.5658671855046167,
+    "robotYaw": 3.125851880552176,
+    "sceneX": 2.9873629904542263,
+    "sceneY": -1.5658671855046167,
+    "sceneYaw": 3.125851880552176,
+    "xyErrorM": 0,
+    "yawErrorRad": 0,
+    "routePoints": 226,
+    "stations": 4
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Grid, Robot, Station } from './types';
 
-export function MapView({ grid, robot, stations }: { grid: Grid | null; robot: Robot; stations: Station[] }) {
+export function MapView({ grid, robot, stations, showRoute }: { grid: Grid | null; robot: Robot; stations: Station[]; showRoute: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const node = canvas.current;
@@ -25,7 +25,7 @@ export function MapView({ grid, robot, stations }: { grid: Grid | null; robot: R
     ];
     try {
       const route = robot.routeJson ? JSON.parse(robot.routeJson) as number[][] : [];
-      if (route.length > 1) {
+      if (showRoute && route.length > 1) {
         ctx.strokeStyle = '#00c9b3'; ctx.lineWidth = 2.5; ctx.beginPath();
         route.forEach(([x, y], i) => { const [px, py] = point(x, y); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
         ctx.stroke();
@@ -43,7 +43,7 @@ export function MapView({ grid, robot, stations }: { grid: Grid | null; robot: R
       ctx.moveTo(7, 0); ctx.lineTo(-5, -4.5); ctx.lineTo(-5, 4.5); ctx.closePath();
       ctx.fill(); ctx.restore();
     }
-  }, [grid, robot, stations]);
+  }, [grid, robot, stations, showRoute]);
   return <div className="map-wrap">
     {grid ? <canvas ref={canvas} className="map-canvas" aria-label="Canlı ROS doluluk haritası" />
       : <div className="map-empty">ROS /map verisi bekleniyor. Harita üretilemiyorsa veri mevcut değil.</div>}

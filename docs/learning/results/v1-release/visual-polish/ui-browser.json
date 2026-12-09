@@ -1,0 +1,17 @@
+{
+  "category": "Real Edge browser UI / 3D / 2D / mobile / WebGL fallback",
+  "checks": {
+    "desktop_3d_default": true,
+    "scene_has_stations": true,
+    "camera_controls": true,
+    "low_quality_mode": true,
+    "two_dimensional_toggle": true,
+    "return_to_3d": true,
+    "no_runtime_error": true,
+    "mobile_defaults_2d": true,
+    "mobile_no_horizontal_overflow": true,
+    "webgl_fallback": true
+  },
+  "error": null,
+  "passed": true
+}
