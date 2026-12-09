@@ -1,4 +1,4 @@
-"""Three real Gazebo/Nav2 transport cycles through Mission Control."""
+"""Real simulator/Nav2 transport cycles through Mission Control."""
 import argparse
 import json
 import math
@@ -15,11 +15,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--report-dir', type=Path, required=True)
     parser.add_argument('--wall-timeout-s', type=float, default=300)
+    parser.add_argument('--missions', type=int, choices=(1, 3), default=3)
+    parser.add_argument('--backend', choices=('gazebo', 'isaac'), default='gazebo')
+    parser.add_argument('--api', default='http://127.0.0.1:8080')
+    parser.add_argument('--env', type=Path, default=Path('mission-control/.env'))
     args = parser.parse_args()
     args.report_dir.mkdir(parents=True, exist_ok=True)
-    env = env_file(Path('mission-control/.env'))
+    env = env_file(args.env)
     key = env['MISSION_OPERATOR_KEY']
-    base = 'http://127.0.0.1:8080'
+    base = args.api
 
     def call(path, data=None, idempotency=None):
         headers = {'X-Api-Key': key, 'Content-Type': 'application/json'}
@@ -45,16 +49,16 @@ def main():
             time.sleep(1)
         raise TimeoutError(f'{target} after {timeout} wall seconds')
 
-    report = {'category': 'REAL Gazebo Harmonic + RevF1 + ROS 2/Nav2 + Mission Gateway',
-              'missions': [], 'required': 3, 'error': None, 'passed': False}
+    report = {'category': f'REAL {args.backend} + RevF1 + ROS 2/Nav2 + Mission Gateway',
+              'missions': [], 'required': args.missions, 'error': None, 'passed': False}
     pairs = [('pickup-west', 'dropoff-east'), ('pickup-east', 'dropoff-west'),
-             ('pickup-west', 'dropoff-east')]
+             ('pickup-west', 'dropoff-east')][:args.missions]
     try:
         start = time.monotonic()
         while True:
             snap = snapshot()
             robot = snap['robot']
-            if (robot['backend'] == 'gazebo' and robot['status'] != 'OFFLINE' and
+            if (robot['backend'] == args.backend and robot['status'] != 'OFFLINE' and
                     robot['x'] is not None and snap['mapAvailable']):
                 break
             if time.monotonic() - start > 120: raise TimeoutError('Gazebo gateway/map/pose startup')
@@ -115,10 +119,10 @@ def main():
             if not row['passed']: break
     except BaseException as exc:
         report['error'] = f'{type(exc).__name__}: {exc}'
-    report['passed'] = (report['error'] is None and len(report['missions']) == 3 and
+    report['passed'] = (report['error'] is None and len(report['missions']) == args.missions and
                         all(x['passed'] for x in report['missions']))
     (args.report_dir / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('GAZEBO_TRANSPORT ' + json.dumps(report), flush=True)
+    print('SIM_TRANSPORT ' + json.dumps(report), flush=True)
     if not report['passed']: raise SystemExit(1)
 
 

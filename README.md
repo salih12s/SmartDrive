@@ -1,256 +1,111 @@
-# SmartDrive
+# SmartDrive V1 · RevF1 AMR Digital Twin
 
-SmartDrive is an educational differential drive autonomous mobile robot (AMR) project for ROS 2 Jazzy and Gazebo Harmonic. Milestone 2 adds keyboard driving, simulated wheel feedback, and wheel odometry. The model has a 600 × 400 × 160 mm chassis, two drive wheels, a rear support ball, and a simulated mass of 22.65 kg.
+SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. A single robot Mission Control application assigns transport jobs, waits for operator load/unload confirmation and records results in PostgreSQL. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
-## Embedded C motor control lab
+![RevF1 model in RViz](docs/learning/results/revf1/rviz-model.png)
 
-Milestone 2B adds a standalone C11 laboratory for two simulated motors. The portable controller lives in `firmware/core`. The host program runs six experiments with a first-order motor model and writes CSV telemetry. It builds with GCC and CMake and has no ROS or Gazebo runtime dependency. Plotting uses Python 3 and Matplotlib 3.6 or later.
+| Gazebo RevF1 navigation | Isaac Sim factory |
+|---|---|
+| ![Gazebo RevF1 navigation](docs/learning/results/revf1/gazebo-navigation.png) | ![Isaac Sim factory](docs/learning/results/isaac/overview.png) |
 
-```bash
-cmake -S firmware -B build/embedded-lab -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release
-cmake --build build/embedded-lab
-ctest --test-dir build/embedded-lab --output-on-failure
-mkdir -p build/embedded-lab/telemetry
-build/embedded-lab/smartdrive_lab build/embedded-lab/telemetry
-MPLBACKEND=Agg python3 firmware/host_lab/plot_telemetry.py \
-  build/embedded-lab/telemetry build/embedded-lab/figures
+![Mission Control with live Gazebo job, map, pose and route](docs/learning/figures/v1-release/mission-active.png)
+
+## V1 scope and technology
+
+| Layer | Implementation |
+|---|---|
+| Mechanical | RevF1 STEP source, optimized OBJ visuals, simplified collisions and independently jointed drive/support wheels. CAD envelope **652 × 555 × 419 mm**; Ø160 × 35 mm drive wheels, 520 mm track, Ø50 mm front/rear supports. Mass and inertia are documented estimates pending physical measurement. |
+| Electronics and firmware | NUCLEO-C031C6 laboratory target; C11 PID, encoder, UART CRC/session protocol, heartbeat, watchdog and latched faults. Motor, H-bridge, battery and encoder choices are engineering candidates. |
+| Robot software | ROS 2 Jazzy, `ros2_control`, `diff_drive_controller`, `robot_localization` EKF, SLAM Toolbox, AMCL, Nav2, TF2 and RViz. RevF1 wheel radius **0.080 m**; track **0.520 m**. |
+| Simulators | Gazebo Harmonic is the main integrated test environment. Isaac Sim 6.2 has a separate PhysX/RTX ROS 2 backend and USD factory. |
+| Mission Control | ASP.NET Core 10 Web API, EF Core, PostgreSQL, React/TypeScript, SignalR and an `rclpy` Nav2 ActionClient gateway. One robot, priority queue, operator confirmations, history and reconnect protection. |
+
+The operator panel never publishes `cmd_vel`, wheel RPM or UART commands. Mission Control rejects STM32 dispatch, and simulation backends use separate ROS domains. Software stopping and fault latching are **not certified emergency stop systems**.
+
+## System architecture
+
+```mermaid
+flowchart LR
+  CAD[RevF1 STEP / meshes / URDF] --> SIM[Gazebo or Isaac Sim]
+  SIM -->|LiDAR, IMU, wheel odometry, clock| ROS[ROS 2: EKF · SLAM/AMCL · Nav2]
+  ROS -->|TwistStamped, simulation only| SIM
+  UI[React operator panel] <-->|HTTP + SignalR| API[ASP.NET Core Mission API]
+  API <-->|EF Core| DB[(PostgreSQL)]
+  API <-->|goals, feedback, telemetry| GW[rclpy Mission Gateway]
+  GW <-->|NavigateToPose action| ROS
+  HW[STM32 firmware + UART SystemInterface] -. separate physical backend .-> ROS
 ```
 
-Use a separate build directory with `-DSMARTDRIVE_SANITIZERS=ON` for AddressSanitizer and UndefinedBehaviorSanitizer, or configure `-DSMARTDRIVE_HOST_LAB=OFF` to build just the core. CTest stores raw logs in the build directory under `Testing/Temporary`. Plots share a time axis for speed and signed PWM. [Learning guide and plots (Turkish)](docs/learning/milestone-02b-embedded-control.md)
+The localization chain is `map → odom → base_link`: AMCL owns `map → odom`, EKF owns `odom → base_link`, and robot state publisher owns the sensor and wheel frames. The [Turkish technical portfolio](docs/learning/v1-technical-portfolio.md) covers components, topics, TF, firmware and Mission Control data flow.
 
-## STM32 firmware for NUCLEO-C031C6
+## Quick start: Gazebo + Mission Control
 
-Milestone 2C builds two Cortex-M0+ ELF profiles from the same C11 motor core. The board profile configures quadrature timers and an independent watchdog. The Wokwi profile uses synthetic encoder feedback and exposes PWM, direction, enable, and a timer marker to a logic analyzer.
+Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md).
 
-Build with Python 3, an existing STM32CubeC0 SDK, and ARM GCC. The script accepts the Windows CubeIDE compiler from WSL. Point these variables at your existing installation.
-
-```bash
-stm32_sdk=/path/to/STM32Cube_FW_C0_V1.4.1
-stm32_gcc=/path/to/arm-none-eabi-gcc
-python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile board
-python3 firmware/stm32/build.py --sdk "$stm32_sdk" --gcc "$stm32_gcc" --profile wokwi
-```
-
-Outputs are in `build/stm32/board` and `build/stm32/wokwi`. `STATUS` reports motor and control-loop telemetry over USART2. `TIMING` reports which timing guards tripped. `ENABLE` arms the controller, `RPM 25 -25` sets signed targets, and `DISABLE` closes both gates. After a fault, run `RESET` and `ENABLE` before sending a new target.
-
-Start a fresh session with **Wokwi: Start Simulator** from the repository root. The extension listens on RFC2217 port 4000. The validation tools use PySerial and Matplotlib. On Ubuntu 24.04 they are available as `python3-serial` and `python3-matplotlib`.
+From the repository root:
 
 ```bash
-capture=build/stm32/validation/local
-python3 firmware/stm32/wokwi_uart_test.py --short-capture --output "$capture"
-```
-
-Press the simulator's **Stop** button to export the logic analyzer data, then run the measurement and plot tools.
-
-```bash
-python3 firmware/stm32/wokwi_vcd.py build/stm32/wokwi/smartdrive.vcd --output "$capture"
-python3 firmware/stm32/plot_wokwi.py "$capture"
-```
-
-Run the UART tool without `--short-capture` for the 8-second traffic phase. The simulator validates the synthetic encoder profile, UART, and virtual GPIO timing. The board profile needs physical tests for the quadrature inputs, IWDG, and motor driver. The Wokwi CLI smoke scenario requires `WOKWI_CLI_TOKEN`.
-
-[Pin assignments and validation guide (Turkish)](docs/learning/milestone-02c-stm32.md) · [Recorded results](PROGRESS.md#milestone-2c--stm32-embedded-firmware)
-
-## Milestone 3A · Mechanical and electronic design
-
-The 3A prototype uses the existing 160 mm wheels, 420 mm track and STM32 timing limits. The sizing model covers wheel RPM, load transfer, torque, traction, electrical power, payload and battery runtime. Component data, model assumptions and open physical acceptance checks are recorded in the design guide.
-
-```bash
-python3 engineering/mechatronics/calculator.py --output build/mechatronics/calculations
-python3 -m unittest discover -s engineering/mechatronics/tests -v
-```
-
-The calculator uses Python 3.11+ with no additional Python packages. Edit `engineering/mechatronics/design.toml` and `scenarios.toml` to change assumptions. The design directory holds the editable OpenSCAD assembly, Graphviz sources, wiring table, BOM and FMEA.
-
-[Design, commissioning and learning guide (Turkish)](docs/learning/milestone-03a-mechatronics.md) · [Design results](PROGRESS.md#milestone-3a--mechanical--electronic-system-design)
-
-## ROS 2 and Gazebo setup
-
-Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, and RViz 2. A clean clone has no `build/m2` directory or local dependency overlay. Install the missing Jazzy packages explicitly before running the motion simulation.
-
-```bash
-sudo apt install ros-jazzy-gz-ros2-control ros-jazzy-diff-drive-controller \
-  ros-jazzy-joint-state-broadcaster ros-jazzy-ros2controlcli \
-  ros-jazzy-teleop-twist-keyboard
-```
-
-```bash
-cd ~/smartdrive_ws
 source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install
-source install/setup.bash
-```
-
-Run the following commands in separate terminals. Source `/opt/ros/jazzy/setup.bash` and `~/smartdrive_ws/install/setup.bash` in each one. When isolating a session with `ROS_DOMAIN_ID` and `GZ_PARTITION`, use the same values across its terminals.
-
-## Run the simulation
-
-```bash
-ros2 launch smartdrive_simulation simulation.launch.py
-```
-
-Append `headless:=true` to run without the Gazebo window. The launch spawns the robot, waits for the embedded controller manager, and activates the joint state broadcaster before the drive controller. Both controllers should appear as `active`.
-
-```bash
-ros2 control list_controllers
-```
-
-Stop the launch with Ctrl+C and run the same command to restart an empty world with fresh odometry.
-
-## Drive from the keyboard
-
-```bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args \
-  -p stamped:=true -p use_sim_time:=true -p frame_id:=base_link \
-  -p speed:=0.25 -p turn:=0.75 -r cmd_vel:=/cmd_vel
-```
-
-| Keys | Action |
-| --- | --- |
-| `i` / `,` | Drive forward / backward |
-| `j` / `l` | Rotate left / right in place |
-| `u` / `o` | Turn left / right while driving forward |
-| `k` | Send zero velocity |
-| `q` / `z` | Increase / decrease both speed settings |
-| `w` / `x` and `e` / `c` | Adjust linear and angular settings independently |
-| Ctrl+C | Send a final zero command and exit |
-
-Start typing once the simulation is running and both controllers are active. The keyboard sends a command on each key event. OS key repeat keeps a held command fresh. The controller starts braking 0.5 simulation seconds after the last command stamp if key events or the publisher stop. Use `k` for a deliberate stop.
-
-## Visualize odometry
-
-```bash
-rviz2 -d "$(ros2 pkg prefix --share smartdrive_description)/rviz/motion.rviz" \
-  --ros-args -p use_sim_time:=true
-```
-
-The motion view uses `odom` as the fixed frame and takes joint transforms from the running simulation. For standalone model inspection, use `ros2 launch smartdrive_description display.launch.py` in a separate ROS domain or with the simulation stopped.
-
-## Interfaces
-
-| Topic | Type or purpose |
-| --- | --- |
-| `/cmd_vel` | `geometry_msgs/msg/TwistStamped`, using the Gazebo clock |
-| `/drive/cmd_vel_out` | Stamped command after velocity and acceleration limits |
-| `/odom` | `nav_msgs/msg/Odometry`, estimated from wheel positions |
-| `/joint_states` | Wheel position and velocity reported by Gazebo |
-| `/tf`, `/tf_static` | Odometry and robot transforms |
-| `/clock` | Simulation time bridged from the Gazebo world |
-
-In this default simulation, the drive controller publishes `odom → base_link`. The robot state publisher provides the remaining robot transforms. The drive configuration limits longitudinal speed to ±0.5 m/s and yaw rate to ±1.0 rad/s. It applies acceleration and braking settings in both directions. The Xacro model and controller share the same 0.080 m wheel radius and 0.420 m track width.
-
-- [smartdrive_description](src/smartdrive_description) contains the robot model, shared wheel geometry, and RViz views.
-- [smartdrive_control](src/smartdrive_control) configures the Gazebo wheel interfaces and the controllers.
-- [smartdrive_simulation](src/smartdrive_simulation) brings up the world and the control stack.
-- [Milestone 2 learning guide (Turkish)](docs/learning/milestone-02-motion-control.md) explains the motion pipeline and includes three exercises.
-- [Progress and measurements (Turkish)](PROGRESS.md) records validation results and known limitations.
-
-## Milestone 3B · LiDAR, IMU and sensor fusion
-
-The sensor launch adds a 10 Hz planar LiDAR on `/scan` (`laser_link`) and a 50 Hz IMU on `/imu/data` (`imu_link`). Wheel odometry stays available on `/odometry/wheel`. The 50 Hz EKF publishes `/odometry/filtered` and `odom → base_link`. Gazebo reference odometry is enabled explicitly for evaluation.
-
-```bash
-sudo apt install ros-jazzy-robot-localization ros-jazzy-rviz-imu-plugin python3-matplotlib
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install
-source install/setup.bash
-ros2 launch smartdrive_simulation sensor_fusion.launch.py headless:=true rviz:=true
-```
-
-Use `LIBGL_ALWAYS_SOFTWARE=1` for Mesa software rendering where available. Start the validation runs in a fresh session with the sourced workspace and no other test process on the selected ROS domain.
-
-```bash
-python3 -m unittest discover -s tests/sensor_fusion -v
-for profile in nominal noise_bias faults slip; do
-  bash tools/sensor_fusion/run_headless.sh "$profile" "build/sensor-fusion/$profile"
-  python3 tools/sensor_fusion/plot_comparison.py "build/sensor-fusion/$profile"
-done
-```
-
-Each run writes raw, filtered and reference CSV data, a PASS/FAIL report and a comparison plot under `build/sensor-fusion/`. The learning guide describes the data flow, covariance choices, metrics and hardware validation still open. [Sensor fusion guide and RViz capture (Turkish)](docs/learning/milestone-03b-sensor-fusion.md) · [Measured results](PROGRESS.md#milestone-3b--lidar-imu-ve-sensör-füzyonu)
-
-## Milestone 4 · SLAM, localization and autonomous navigation
-
-The `smartdrive_navigation` package starts a Gazebo factory with SLAM Toolbox
-for mapping, or AMCL and Nav2 for navigation with a saved map. Both modes reuse
-the simulated LiDAR, IMU, and EKF from 3B. Install the additional Jazzy packages
-after completing the ROS and sensor-fusion setup above.
-
-```bash
-sudo apt install ros-jazzy-slam-toolbox ros-jazzy-navigation2 ros-jazzy-nav2-bringup
 colcon build --symlink-install --base-paths src
-source install/setup.bash
-ros2 launch smartdrive_navigation factory.launch.py mode:=mapping rviz:=true
+python3 mission-control/scripts/init_env.py --backend gazebo
+docker compose --env-file mission-control/.env -f mission-control/compose.yaml up -d --build
 ```
 
-Follow the [Turkish navigation guide](docs/learning/milestone-04-navigation.md)
-to drive the mapping route, save the map, set an initial pose and select an RViz
-goal. The guide also documents the RevF1 footprint override and the tests.
+In two further terminals, from the repository root:
 
 ```bash
-python3 -m unittest discover -s tests/navigation -v
-bash tools/navigation/run_headless.sh build/navigation/validation
+# Terminal 1: Gazebo RevF1, saved map and Nav2
+source mission-control/scripts/ros_env.sh
+ros2 launch smartdrive_navigation factory.launch.py \
+  backend:=gazebo robot_variant:=revf1 mode:=navigation \
+  map:="$PWD/src/smartdrive_navigation/maps/factory.yaml" rviz:=false headless:=true
 ```
-
-### STM32 hardware backend (Milestone 4D)
-
-The RevF1 physical backend uses a C++17 `ros2_control` `SystemInterface`, a
-versioned CRC UART protocol, encoder feedback, watchdogs, latched faults and
-ROS diagnostics. Gazebo remains a separate backend. A real LiDAR and IMU
-publisher must be provided for physical SLAM/Nav2 use.
 
 ```bash
-ros2 launch smartdrive_navigation factory.launch.py backend:=stm32 robot_variant:=revf1 mode:=navigation serial_port:=/dev/ttyACM0 map:=/absolute/path/factory.yaml
+# Terminal 2: ROS 2 Mission Gateway
+source mission-control/scripts/ros_env.sh
+set -a; source mission-control/.env; set +a
+export MISSION_API_URL=http://127.0.0.1:8080 SMARTDRIVE_HARDWARE_DOMAIN_ID=0
+python3 mission-control/gateway/mission_gateway.py
 ```
 
-See the [Turkish hardware integration guide](docs/learning/milestone-04d-hardware.md)
-and [test report](docs/learning/results/hardware/report.md) for firmware builds,
-calibration assumptions, emulator tests and unverified physical checks.
+Open `http://127.0.0.1:3000` and sign in with the locally generated `MISSION_OPERATOR_KEY`. Select **Robotu etkinleştir**, create a pickup/dropoff job, then confirm load and unload. Credentials stay in the ignored `mission-control/.env`. The database uses a named Compose volume, so normal container restarts retain history. For mapping, use `mode:=mapping` and the [navigation guide](docs/learning/milestone-04-navigation.md).
 
-## Milestone 5 · Isaac Sim digital twin
+Isaac Sim requires its installed Windows application, a separate ROS domain, Fast DDS peer profile, separate Compose project/database and the [Isaac run guide](docs/learning/milestone-05-isaac-sim.md). Never point an Isaac gateway at the Gazebo database. STM32 integration and commissioning gaps are in the [hardware guide](docs/learning/milestone-04d-hardware.md).
 
-The RevF1 USD factory and isolated Isaac Sim ROS 2 backend are in
-[`assets/isaac`](assets/isaac) and [`tools/isaac`](tools/isaac). The backend
-connects to the existing Jazzy EKF, SLAM Toolbox, AMCL and Nav2 nodes through
-the Isaac Sim ROS 2 Bridge. Its motion command topic is `/isaac/cmd_vel`;
-the STM32 interface is not started by `backend:=isaac`.
+## Measured evidence
 
-See the [Turkish setup and technical guide](docs/learning/milestone-05-isaac-sim.md)
-and [measured test report](docs/learning/results/isaac/report.md) for Windows/WSL
-commands, screenshots, performance and outstanding verification. The local RTX
-5060 Laptop GPU has 8151 MiB VRAM, below Isaac Sim 6.2's published minimum.
+| Test environment | Result | Record |
+|---|---|---|
+| Fresh native firmware CMake/CTest, Release | **17/17 passed**; the earlier 16/16 used a stale build tree without the `protocol` test | [V1 report](docs/learning/results/v1-release/report.md) |
+| Real Gazebo RevF1 + Nav2 + Mission Control | **3/3** Milestone 6 jobs and **two** additional V1 single task demos passed | [Mission Control report](docs/learning/results/mission-control/report.md), [V1 report](docs/learning/results/v1-release/report.md) |
+| Gazebo cancellation, unreachable goal and API outage | Measured stop and failure/rearm behavior passed | [Safety records](docs/learning/results/mission-control/report.md) |
+| Isaac Sim Motion BVH moving obstacle | **5/5** functional checks in one run | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
+| Isaac Sim long navigation series | **10 successes in 11 attempts; series failed** because one timed out | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
+| Physical STM32/robot | **Not tested** | [Hardware report](docs/learning/results/hardware/report.md) |
 
-### Milestone 5B reliability validation
+Raw JSON, failed runs and the controlled Isaac Mission Control attempt are in the [V1 release candidate report](docs/learning/results/v1-release/report.md). Simulation measurements are not physical performance claims.
 
-For 8 GB GPUs, run navigation with `-NoCamera`; `-MotionBVH` enables moving
-object support for the RTX LiDAR and must be measured separately. The backend
-records FPS, simulated time / wall time, GPU use and VRAM in a JSON report.
-The revised map driver uses simulation time for each waypoint and a wall time
-limit if the simulator stalls. The test tools record ten individual Nav2
-missions, moving obstacle detection and replanning, actual robot speed after
-cancel or scan loss, PhysX wheel contacts, and virtual low obstacle protection.
-Isaac navigation uses Smac 2D after a measured Navfn `NO_VALID_PATH` failure;
-Gazebo and STM32 retain their existing planner settings.
-The live Motion BVH cart run passed the LiDAR, costmap, replanning and goal
-checks; the strict four-wheel PhysX contact check still fails at the front
-caster, and the ten-mission series retains its first timeout.
-Missing checks or exceptions make a report fail. See the [Turkish 5B guide](docs/learning/milestone-05-isaac-sim.md#milestone-5b-güvenilirlik-ve-kabul-ölçümleri)
-and [5B measured results](docs/learning/results/isaac/5b/report.md).
-The Isaac, Gazebo and STM32 backends remain separate; no physical card test is
-claimed.
+## Repository map
 
-### Milestone 6 Mission Control
+```text
+engineering/revf1/          STEP source, CAD measurements and mesh export
+engineering/mechatronics/   candidate electronics, sizing, BOM and FMEA
+firmware/core, firmware/stm32/  portable control and STM32 board firmware
+src/smartdrive_description/ URDF/Xacro and RevF1 meshes
+src/smartdrive_control/     Gazebo and STM32 ros2_control backends
+src/smartdrive_navigation/  SLAM, AMCL, Nav2, maps and factory launch
+src/smartdrive_simulation/  Gazebo worlds, sensor bridges and EKF
+assets/isaac, tools/isaac/  USD factory and isolated Isaac backend
+mission-control/            API, database migration, web panel and ROS gateway
+docs/learning/              Turkish guides, figures and raw test records
+```
 
-The single-robot RevF1 Mission Control runs an ASP.NET Core/EF Core API with
-PostgreSQL, a React/TypeScript operator panel and a Python ROS 2 gateway. Tasks
-are queued by priority, navigate via Nav2, pause for operator load/unload
-confirmation, and record outcomes and durations. SignalR updates the live
-dashboard from real ROS map, pose, route, speed and diagnostics. Reconnects and
-process restarts require explicit operator re-arm; the dashboard cannot send
-motor commands. The STM32 backend is excluded from simulation mission dispatch.
-See the [setup guide](mission-control/README.md), [Turkish architecture and
-education](docs/learning/milestone-06-mission-control.md), [test report](docs/learning/results/mission-control/report.md),
-and [desktop](docs/learning/figures/mission-control/dashboard-desktop.png) /
-[mobile](docs/learning/figures/mission-control/dashboard-mobile.png) captures.
-Milestone 5B's failed long-run series, front caster contact gap and intermittent
-Gazebo issue remain open; no physical STM32 validation is claimed.
+## Open engineering work
+
+- Isaac Sim's front support wheel does not maintain continuous PhysX contact. Its strict four point contact test failed; inertia and load distribution remain estimates.
+- Gazebo has an intermittent Nav2 replanning failure; a successful regression does not close it.
+- The Isaac long mission series is **10/11**, not a passing reliability series. The 8 GB RTX 5060 is below Isaac Sim 6.2's published minimum and reduces real time performance.
+- Physical STM32, drivetrain, sensors, payload, battery, stop distance and safety circuitry have not been commissioned. No production, field readiness or safety certification is claimed.
+
+Next steps are mechanical contact analysis, repeatable long mission reliability runs, Gazebo replanning root cause analysis and supervised physical commissioning. No official release tag or main branch merge is part of this candidate.

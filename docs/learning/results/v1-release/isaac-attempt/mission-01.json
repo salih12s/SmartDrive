@@ -1,0 +1,9 @@
+{
+  "index": 1,
+  "pickup": "pickup-west",
+  "dropoff": "dropoff-east",
+  "passed": false,
+  "checks": {},
+  "error": "RuntimeError: mission 3093497e-5362-4f58-89c4-20e5571247f7 ended FAILED: Nav2 ABORTED: 105",
+  "mission_id": "3093497e-5362-4f58-89c4-20e5571247f7"
+}

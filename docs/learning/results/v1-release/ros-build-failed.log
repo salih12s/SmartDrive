@@ -1,0 +1,48 @@
+[0.607s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '<workspace>/build/m2/root/opt/ros/jazzy' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[0.608s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '<workspace>/build/navigation/deps/root/opt/ros/jazzy' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+Starting >>> smartdrive_description
+Finished <<< smartdrive_description [7.99s]
+Starting >>> smartdrive_control
+--- stderr: smartdrive_control
+CMake Error in CMakeLists.txt:
+  Imported target "hardware_interface::mock_components" includes non-existent
+  path
+
+    "/opt/ros/jazzy/include/pal_statistics_msgs"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+CMake Error in CMakeLists.txt:
+  Imported target "hardware_interface::mock_components" includes non-existent
+  path
+
+    "/opt/ros/jazzy/include/pal_statistics_msgs"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+---
+Failed   <<< smartdrive_control [10.7s, exited with code 1]
+
+Summary: 1 package finished [18.9s]
+  1 package failed: smartdrive_control
+  1 package had stderr output: smartdrive_control
+  2 packages not processed

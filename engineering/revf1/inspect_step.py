@@ -1,12 +1,14 @@
 import json
+import os
 import sys
 from pathlib import Path
 
-sys.path.append(r'C:\Program Files\FreeCAD 1.1\bin')
+sys.path.append(os.environ.get('FREECAD_PYTHON_LIB', r'C:\Program Files\FreeCAD 1.1\bin'))
 import FreeCAD as App
 import Import
 
-source = sys.argv[2] if len(sys.argv) > 2 else r'C:\Users\salih\Desktop\SolidParça\SD-V1_RevF1_Integrated.step'
+source = sys.argv[2] if len(sys.argv) > 2 else str(
+    Path(__file__).resolve().parent / 'source' / 'SD-V1_RevF1_Integrated.step')
 doc = App.newDocument('RevF1')
 Import.insert(source, doc.Name)
 items = []

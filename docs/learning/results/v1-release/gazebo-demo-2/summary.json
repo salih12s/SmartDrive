@@ -1,0 +1,47 @@
+{
+  "category": "REAL Gazebo Harmonic + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [
+    {
+      "index": 1,
+      "pickup": "pickup-west",
+      "dropoff": "dropoff-east",
+      "passed": true,
+      "checks": {
+        "pickup_nav2": true,
+        "dropoff_nav2": true,
+        "telemetry_from_ros": true,
+        "map_from_ros": true,
+        "operator_confirmations": true
+      },
+      "error": null,
+      "mission_id": "b9b441d7-51d4-4a54-bf40-de3405f98d6f",
+      "pickup_wall_s": 30.238453013999788,
+      "pickup_error_amcl_m": 0.19432665775746757,
+      "dropoff_wall_s": 28.24437984799988,
+      "dropoff_error_amcl_m": 0.1904843244493384,
+      "task_duration_wall_s": 58.5419253,
+      "started_at": "2026-12-09T00:26:05.672674Z",
+      "completed_at": "2026-12-09T00:27:04.200686Z",
+      "start_pose_amcl_xy": [
+        3.020734115364575,
+        -1.5115966752534302
+      ],
+      "end_pose_amcl_xy": [
+        3.000482619691066,
+        -1.5319795320866993
+      ]
+    }
+  ],
+  "required": 1,
+  "error": null,
+  "passed": true,
+  "startup": {
+    "backend": "gazebo",
+    "robot_status": "IDLE",
+    "map_available": true,
+    "pose_xy": [
+      3.020734115364575,
+      -1.5115966752534302
+    ]
+  }
+}

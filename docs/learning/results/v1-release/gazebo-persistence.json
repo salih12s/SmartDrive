@@ -1,0 +1,13 @@
+{
+  "category": "PostgreSQL persistence after real API restart",
+  "checks": {
+    "completed_mission_persisted": true,
+    "history_persisted": true,
+    "robot_disarmed_on_restart": true,
+    "robot_offline_until_registration": true,
+    "no_active_mission": true
+  },
+  "error": null,
+  "passed": true,
+  "mission_id": "b9b441d7-51d4-4a54-bf40-de3405f98d6f"
+}

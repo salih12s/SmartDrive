@@ -41,7 +41,7 @@ Windows–WSL bağlantısı, NVIDIA'nın [Fast DDS UDP eşleri tarifine](https:/
 WSL, ROS 2 Jazzy kaynaklanmış bir terminal:
 
 ```bash
-cd /home/salih/smartdrive_ws
+cd /path/to/smartdrive_ws
 source build/navigation/env.bash
 source build/hardware/ros-install/local_setup.bash
 bash tools/isaac/prepare_assets.sh

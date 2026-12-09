@@ -6,14 +6,16 @@ each ROS link frame.  Materials are approximate because STEP colors are sparse.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
-sys.path.append(r'C:\Program Files\FreeCAD 1.1\bin')
+sys.path.append(os.environ.get('FREECAD_PYTHON_LIB', r'C:\Program Files\FreeCAD 1.1\bin'))
 import FreeCAD as App
 import Import
 
-SOURCE = sys.argv[2] if len(sys.argv) > 2 else r'C:\Users\salih\Desktop\SolidParça\SD-V1_RevF1_Integrated.step'
+SOURCE = sys.argv[2] if len(sys.argv) > 2 else str(
+    Path(__file__).resolve().parent / 'source' / 'SD-V1_RevF1_Integrated.step')
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 doc = App.newDocument('RevF1Export')

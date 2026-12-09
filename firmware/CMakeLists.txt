@@ -43,6 +43,10 @@ if(SMARTDRIVE_HOST_LAB)
         target_link_libraries(robot_safety_tests PRIVATE smartdrive_motor)
         add_test(NAME robot_safety COMMAND robot_safety_tests)
         add_executable(protocol_tests tests/test_protocol.c stm32/protocol.c)
+        # The protocol vectors use assert(); keep them active in Release builds.
+        if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+            target_compile_options(protocol_tests PRIVATE -UNDEBUG)
+        endif()
         target_include_directories(protocol_tests PRIVATE stm32)
         add_test(NAME protocol COMMAND protocol_tests)
 

@@ -4,7 +4,7 @@ Bu belge, RevF1 CAD modelinin ROS 2 Jazzy / Gazebo Harmonic sayısal ikizine nas
 
 ## 1. CAD'den ölçülen geometri
 
-Kaynak: `engineering/revf1/source/SD-V1_RevF1_Integrated.step` (SHA-256: `4ffed230eebfb3f720618d61d762b8985522a39a27c20800bf4341c90ccd83f7`). Özgün dosya Windows'ta `C:\Users\salih\Desktop\SolidParça\SD-V1_RevF1_Integrated.step` konumunda bulundu. FreeCAD 1.1 STEP içe aktarımıyla 920 nesnenin sınırları `engineering/revf1/measurements/parts.json` dosyasına çıkarıldı. Tam montajın sınırları X `-326..326`, Y `-277,5..277,5`, Z `0..419` mm: **652 × 555 × 419 mm**.
+Kaynak: `engineering/revf1/source/SD-V1_RevF1_Integrated.step` (SHA-256: `4ffed230eebfb3f720618d61d762b8985522a39a27c20800bf4341c90ccd83f7`). Özgün STEP dosyası depoya alındı. FreeCAD 1.1 STEP içe aktarımıyla 920 nesnenin sınırları `engineering/revf1/measurements/parts.json` dosyasına çıkarıldı. Tam montajın sınırları X `-326..326`, Y `-277,5..277,5`, Z `0..419` mm: **652 × 555 × 419 mm**.
 
 Yerel `SolidParça` klasöründe RevF1 adına ait yerel CAD ana montajı (`.SLDASM`/`.FCStd`) bulunmadı; eldeki yeniden üretilebilir geometri kaynağı entegre STEP dosyasıdır. Önceki RevB/RevC/RevD/RevE STEP dosyaları ayrı tasarım revizyonlarıdır ve bu modele karıştırılmadı.
 

@@ -1,0 +1,30 @@
+{
+  "index": 1,
+  "pickup": "pickup-west",
+  "dropoff": "dropoff-east",
+  "passed": true,
+  "checks": {
+    "pickup_nav2": true,
+    "dropoff_nav2": true,
+    "telemetry_from_ros": true,
+    "map_from_ros": true,
+    "operator_confirmations": true
+  },
+  "error": null,
+  "mission_id": "85efbebd-3173-464c-93a5-1c9e1774bd2a",
+  "pickup_wall_s": 18.172144862000096,
+  "pickup_error_amcl_m": 0.18211515611712933,
+  "dropoff_wall_s": 21.181484632999855,
+  "dropoff_error_amcl_m": 0.19516926686194205,
+  "task_duration_wall_s": 39.40898838500016,
+  "started_at": "2026-12-09T00:24:59.221425Z",
+  "completed_at": "2026-12-09T00:25:38.606913Z",
+  "start_pose_amcl_xy": [
+    6.564921067361811e-13,
+    -8.960236521181405e-16
+  ],
+  "end_pose_amcl_xy": [
+    3.0110198941606487,
+    -1.5129760133833834
+  ]
+}

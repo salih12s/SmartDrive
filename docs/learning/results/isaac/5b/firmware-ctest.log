@@ -1,5 +1,5 @@
-Internal ctest changing into directory: /home/salih/smartdrive_ws/build/hardware/firmware-host
-Test project /home/salih/smartdrive_ws/build/hardware/firmware-host
+Internal ctest changing into directory: <workspace>/build/hardware/firmware-host
+Test project <workspace>/build/hardware/firmware-host
       Start  1: pid
  1/17 Test  #1: pid ..............................   Passed    0.02 sec
       Start  2: encoder

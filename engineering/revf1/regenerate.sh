@@ -2,7 +2,7 @@
 # Run in WSL with Windows FreeCAD 1.1 installed; no Gazebo required.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
-freecad='/mnt/c/Program Files/FreeCAD 1.1/bin/python.exe'
+freecad="${FREECAD_PYTHON:-/mnt/c/Program Files/FreeCAD 1.1/bin/python.exe}"
 source_step="$repo/engineering/revf1/source/SD-V1_RevF1_Integrated.step"
 measurements="$repo/engineering/revf1/measurements/parts.json"
 mesh_dir="$repo/src/smartdrive_description/meshes/revf1"

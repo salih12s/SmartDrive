@@ -10,7 +10,7 @@ fs.mkdirSync(output, { recursive: true });
 let browser;
 try {
   browser = await chromium.launch({
-    executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    channel: 'msedge',
     headless: true, args: ['--disable-gpu']
   });
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1 });

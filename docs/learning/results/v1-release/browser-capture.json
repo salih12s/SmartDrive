@@ -1,0 +1,10 @@
+{
+  "category": "Edge browser, real Gazebo Mission Control final demo",
+  "checks": {
+    "active_mission": true,
+    "real_map_pose_route": true,
+    "gazebo_backend": true
+  },
+  "error": null,
+  "passed": true
+}
