@@ -14,6 +14,8 @@ from action_msgs.msg import GoalStatus
 from action_msgs.srv import CancelGoal
 from diagnostic_msgs.msg import DiagnosticArray
 from geometry_msgs.msg import PoseWithCovarianceStamped, PoseStamped
+from lifecycle_msgs.msg import State
+from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid, Odometry, Path
 from rclpy.action import ActionClient
@@ -54,6 +56,7 @@ class MissionGateway(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self, spin_thread=False)
         self.cancel_client = self.create_client(CancelGoal, "/navigate_to_pose/_action/cancel_goal")
+        self.navigator_state = self.create_client(GetState, "/bt_navigator/get_state")
         self.outbound = queue.Queue()
         self.latest_feedback = None
         self.inbound = queue.Queue()
@@ -150,6 +153,23 @@ class MissionGateway(Node):
             rclpy.spin_once(self, timeout_sec=0.1)
         if not self.identity_seen or self.identity_violation:
             raise RuntimeError("Simulation backend identity missing or conflicts with STM32")
+        # Lifecycle nodes can advertise the action and cancellation service
+        # before activation, while the costmaps are still waiting on AMCL TF.
+        deadline = time.monotonic() + 60.0
+        while time.monotonic() < deadline:
+            if not self.navigator_state.wait_for_service(timeout_sec=1.0):
+                continue
+            state = self.navigator_state.call_async(GetState.Request())
+            rclpy.spin_until_future_complete(self, state, timeout_sec=1.0)
+            if state.done() and state.exception() is None and state.result().current_state.id == State.PRIMARY_STATE_ACTIVE:
+                break
+            if not state.done():
+                self.navigator_state.remove_pending_request(state)
+            time.sleep(0.25)
+        else:
+            raise RuntimeError("Nav2 bt_navigator is not active; refusing to register")
+        if self.identity_violation:
+            raise RuntimeError("Simulation backend identity changed during startup")
         # A dedicated simulation ROS domain makes this all-goal cancellation safe.
         # It prevents an orphan Nav2 goal from a previous gateway process moving
         # after reconnect. No call is made to STM32 or cmd_vel topics.

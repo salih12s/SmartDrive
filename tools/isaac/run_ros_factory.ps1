@@ -8,7 +8,9 @@ param(
     [switch]$ProximityGuard,
     [switch]$TestLowBlocks,
     [switch]$NoMovingCart,
-    [string]$ReportPath = ''
+    [string]$ReportPath = '',
+    [string]$ViewportCapturePath = '',
+    [double]$ViewportCaptureS = 24.0
 )
 $ErrorActionPreference = 'Stop'
 $repo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
@@ -37,12 +39,20 @@ try {
     if ($ProximityGuard) { $arguments += '--proximity-guard' }
     if ($TestLowBlocks) { $arguments += '--test-low-blocks' }
     if ($NoMovingCart) { $arguments += '--no-moving-cart' }
+    if ($ViewportCapturePath) {
+        $arguments += @('--viewport-capture', (Join-Path $localRoot 'viewport.png'),
+                        '--viewport-capture-s', $ViewportCaptureS.ToString([Globalization.CultureInfo]::InvariantCulture))
+    }
     & (Join-Path $IsaacHome 'python.bat') @arguments
+    $status = $LASTEXITCODE
     if (Test-Path (Join-Path $localRoot 'performance.json')) {
         New-Item -ItemType Directory -Force -Path (Split-Path $ReportPath -Parent) | Out-Null
         Copy-Item (Join-Path $localRoot 'performance.json') $ReportPath -Force
     }
-    if ($LASTEXITCODE -ne 0) { throw "Sensor probe exited with $LASTEXITCODE" }
+    if ($ViewportCapturePath -and (Test-Path (Join-Path $localRoot 'viewport.png'))) {
+        Copy-Item (Join-Path $localRoot 'viewport.png') $ViewportCapturePath -Force
+    }
+    if ($status -ne 0) { throw "Sensor probe exited with $status" }
 } finally {
     Pop-Location
     Remove-Item $localRoot -Recurse -Force -ErrorAction SilentlyContinue

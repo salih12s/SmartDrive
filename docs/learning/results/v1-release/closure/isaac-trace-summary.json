@@ -1,0 +1,196 @@
+{
+  "originalMap": {
+    "backend": {
+      "fps": 36.14193548387097,
+      "real_time_factor": 0.6023655913978494,
+      "wall_s": 155.0,
+      "sim_s": 93.36666666666666,
+      "peak_vram_mib": 2737.0,
+      "peak_gpu_util_percent": 26.0,
+      "scans": 924
+    },
+    "observed_messages": {
+      "/clock": 5428,
+      "/isaac/cmd_vel": 1400,
+      "/isaac/navigation/cmd_vel": 1400,
+      "/isaac/ground_truth_twist": 545,
+      "/odometry/wheel": 2722,
+      "/odometry/filtered": 4440,
+      "/isaac/ground_truth": 545,
+      "/isaac/cart_pose": 0,
+      "/imu/data": 1815,
+      "/scan": 823,
+      "/plan": 70,
+      "/global_costmap/costmap": 146
+    },
+    "tf_available": {
+      "map_odom": 1,
+      "odom_base": 1
+    },
+    "command_sample_sim_span_s": 43.733333333,
+    "commanded_above_0_2_and_truth_below_0_003_sample_count": 95,
+    "near_zero_truth_examples": [
+      {
+        "sim_s": 46.733333333,
+        "wheelCmdInput": [
+          0.4,
+          -0.09820297735439644
+        ],
+        "truthPose": [
+          -1.066626787185669,
+          -0.3969264030456543,
+          -2.5546401106011394
+        ],
+        "truthTwist": [
+          -6.580352783202938e-05,
+          -0.00017929086071521484
+        ]
+      },
+      {
+        "sim_s": 52.0,
+        "wheelCmdInput": [
+          0.4,
+          0.44175585079155255
+        ],
+        "truthPose": [
+          -1.0666265487670898,
+          -0.3969253599643707,
+          -2.554639294973469
+        ],
+        "truthTwist": [
+          7.152557373046977e-07,
+          -3.6302815500378022e-06
+        ]
+      },
+      {
+        "sim_s": 58.75,
+        "wheelCmdInput": [
+          0.31269918713907824,
+          0.44444444444444453
+        ],
+        "truthPose": [
+          -1.0666285753250122,
+          -0.3969220221042633,
+          -2.554624762162448
+        ],
+        "truthTwist": [
+          -7.152557373046672e-07,
+          2.1988590705567733e-05
+        ]
+      },
+      {
+        "sim_s": 65.166666666,
+        "wheelCmdInput": [
+          0.25,
+          0.4711748155347262
+        ],
+        "truthPose": [
+          -1.0666277408599854,
+          -0.39692047238349915,
+          -2.5546158645313253
+        ],
+        "truthTwist": [
+          7.867813110351339e-06,
+          1.5762621821124418e-06
+        ]
+      },
+      {
+        "sim_s": 72.45,
+        "wheelCmdInput": [
+          0.25,
+          0.46904784724513
+        ],
+        "truthPose": [
+          -1.0666285753250122,
+          -0.39692017436027527,
+          -2.5546187837998606
+        ],
+        "truthTwist": [
+          0.0,
+          -6.233547430234764e-06
+        ]
+      }
+    ]
+  },
+  "obstacleMap": {
+    "backend": {
+      "fps": 33.66451612903226,
+      "real_time_factor": 0.5610752688172043,
+      "wall_s": 155.0,
+      "sim_s": 86.96666666666667,
+      "peak_vram_mib": 2831.0,
+      "peak_gpu_util_percent": 58.0,
+      "scans": 870
+    },
+    "observed_messages": {
+      "/clock": 5062,
+      "/isaac/cmd_vel": 1681,
+      "/isaac/navigation/cmd_vel": 1681,
+      "/isaac/ground_truth_twist": 508,
+      "/odometry/wheel": 2537,
+      "/odometry/filtered": 4213,
+      "/isaac/ground_truth": 508,
+      "/isaac/cart_pose": 0,
+      "/imu/data": 1691,
+      "/scan": 760,
+      "/plan": 83,
+      "/global_costmap/costmap": 138
+    },
+    "tf_available": {
+      "map_odom": 1,
+      "odom_base": 1
+    },
+    "command_sample_sim_span_s": 49.333333333,
+    "commanded_above_0_2_and_truth_below_0_003_sample_count": 3,
+    "near_zero_truth_examples": [
+      {
+        "sim_s": 16.716666666,
+        "wheelCmdInput": [
+          0.25,
+          1.0110440636213256
+        ],
+        "truthPose": [
+          0.08360056579113007,
+          0.0017288975650444627,
+          -2.210345918221688
+        ],
+        "truthTwist": [
+          0.00019343197345733916,
+          -0.7275974400846531
+        ]
+      },
+      {
+        "sim_s": 16.95,
+        "wheelCmdInput": [
+          0.25,
+          1.0408810615600077
+        ],
+        "truthPose": [
+          0.08314830809831619,
+          0.0009940802119672298,
+          -2.217489447896027
+        ],
+        "truthTwist": [
+          -0.0027135461568832207,
+          -0.0428606454932329
+        ]
+      },
+      {
+        "sim_s": 18.816666666,
+        "wheelCmdInput": [
+          0.25,
+          -0.8472562197776613
+        ],
+        "truthPose": [
+          0.06767773628234863,
+          -0.017899546772241592,
+          -2.376353452193123
+        ],
+        "truthTwist": [
+          -0.00020447373390198044,
+          -0.0015483515285961366
+        ]
+      }
+    ]
+  }
+}

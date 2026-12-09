@@ -14,6 +14,8 @@ SmartDrive is a reproducible **simulation prototype** of a differential drive au
 
 Mission Control combines a factory viewport, a tabbed robot and mission inspector, and an expandable operations log. The browser loads a GLB assembled from the RevF1 CAD meshes. Static layouts are generated from Gazebo SDF and Isaac USDA, while AMCL pose, station coordinates, mission state and Nav2 paths come from live telemetry.
 
+[Isaac Sim RTX showcase](docs/learning/figures/v1-release/closure/factory.png) · [RevF1 CAD close-up](docs/learning/figures/v1-release/closure/isometric.png) · [Real Isaac Mission Control run](docs/learning/figures/v1-release/closure/isaac-mission.png) · [LiDAR sample](docs/learning/figures/v1-release/closure/lidar.png)
+
 ## V1 scope and technology
 
 | Layer | Implementation |
@@ -44,7 +46,7 @@ The localization chain is `map → odom → base_link`: AMCL owns `map → odom`
 
 ## Quick start: Gazebo + Mission Control
 
-Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md).
+Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md) and [clean installation](docs/learning/v1-clean-install.md).
 
 From the repository root:
 
@@ -88,6 +90,8 @@ Isaac Sim requires its installed Windows application, a separate ROS domain, Fas
 | Gazebo cancellation, unreachable goal and API outage | Measured stop and failure/rearm behavior passed | [Safety records](docs/learning/results/mission-control/report.md) |
 | Isaac Sim Motion BVH moving obstacle | **5/5** functional checks in one run | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
 | Isaac Sim long navigation series | **10 successes in 11 attempts; series failed** because one timed out | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
+| Closure Isaac Sim + Mission Control | **1/1** controlled transport on the low-obstacle map after two failed attempts | [Closure report](docs/learning/results/v1-release/closure/report.md) |
+| Independent Jazzy build | **5 packages built** in the official ROS container. Native WSL stopped at missing `hardware_interface`. | [Clean build record](docs/learning/results/v1-release/closure/ros-container.log) |
 | Physical STM32/robot | **Not tested** | [Hardware report](docs/learning/results/hardware/report.md) |
 | 3D Mission Control + real Gazebo transport | **3/3** additional end-to-end tasks passed; live scene/API pose, heading, route and target browser checks **10/10** | [Visual polish report](docs/learning/results/v1-release/visual-polish/report.md) |
 
@@ -110,7 +114,7 @@ docs/learning/              Turkish guides, figures and raw test records
 
 ## Open engineering work
 
-- The Isaac Sim Mission Control acceptance attempt ended with Nav2 `ABORTED: 105`.
+- The original Isaac LiDAR map omitted a fixed low obstacle and reproduced Nav2 `ABORTED: 105`. With the obstacle marked in a separate map, one controlled Mission Control transport completed. The first pickup approach still entered recovery once. Repeat reliability remains open.
 - Isaac Sim's front support wheel does not maintain continuous PhysX contact. Its strict four point contact test failed; inertia and load distribution remain estimates.
 - Gazebo has an intermittent Nav2 replanning failure; a successful regression does not close it.
 - The Isaac long mission series is **10/11**, not a passing reliability series. The 8 GB RTX 5060 is below Isaac Sim 6.2's published minimum and reduces real time performance.

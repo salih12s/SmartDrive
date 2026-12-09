@@ -1,0 +1,47 @@
+{
+  "category": "REAL isaac + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [
+    {
+      "index": 1,
+      "pickup": "pickup-west",
+      "dropoff": "dropoff-east",
+      "passed": true,
+      "checks": {
+        "pickup_nav2": true,
+        "dropoff_nav2": true,
+        "telemetry_from_ros": true,
+        "map_from_ros": true,
+        "operator_confirmations": true
+      },
+      "error": null,
+      "mission_id": "8aba68e5-d27f-4710-904d-bcd4eec59a90",
+      "pickup_wall_s": 52.49794711499999,
+      "pickup_error_amcl_m": 0.1826621947800974,
+      "dropoff_wall_s": 36.22691847399983,
+      "dropoff_error_amcl_m": 0.20954573339003832,
+      "task_duration_wall_s": 88.78480340199985,
+      "started_at": "2026-12-09T14:59:41.471443Z",
+      "completed_at": "2026-12-09T15:01:09.913715Z",
+      "start_pose_amcl_xy": [
+        0.0031840705938174607,
+        -6.2648212729468725e-06
+      ],
+      "end_pose_amcl_xy": [
+        1.3396392048958452,
+        -2.3348845053204124
+      ]
+    }
+  ],
+  "required": 1,
+  "error": null,
+  "passed": true,
+  "startup": {
+    "backend": "isaac",
+    "robot_status": "IDLE",
+    "map_available": true,
+    "pose_xy": [
+      0.0031840705938174607,
+      -6.2648212729468725e-06
+    ]
+  }
+}

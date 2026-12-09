@@ -1,0 +1,20 @@
+{
+  "gazebo": {
+    "frames": 1079,
+    "fps": 24,
+    "duration_s": 44.958333333333336,
+    "bytes": 935188
+  },
+  "isaac": {
+    "frames": 561,
+    "fps": 24,
+    "duration_s": 23.375,
+    "bytes": 336037
+  },
+  "combined": {
+    "frames": 1784,
+    "fps": 24,
+    "duration_s": 74.33333333333333,
+    "bytes": 1430530
+  }
+}

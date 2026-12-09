@@ -1,0 +1,22 @@
+{
+  "category": "Isaac Sim 6.2 RTX viewport presentation, timeline stopped",
+  "material_overrides": [
+    "anthracite",
+    "anthracite_light",
+    "machined_metal",
+    "petrol_green",
+    "rubber"
+  ],
+  "requested_resolution": [
+    1920,
+    1080
+  ],
+  "views": [
+    "factory.png",
+    "front.png",
+    "side.png",
+    "isometric.png",
+    "detail.png"
+  ],
+  "passed": true
+}

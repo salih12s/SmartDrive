@@ -6,8 +6,8 @@ const env = Object.fromEntries(fs.readFileSync('../.env', 'utf8').split(/\r?\n/)
   .filter(line => line && !line.startsWith('#')).map(line => line.split(/=(.*)/s).slice(0, 2)));
 const base = 'http://127.0.0.1:3000';
 const key = env.MISSION_OPERATOR_KEY;
-const figures = '../../docs/learning/figures/v1-release/premium-dashboard';
-const work = '../../build/premium-dashboard';
+const work = process.argv.includes('--record') ? '../../build/closure/gazebo-demo' : '../../build/premium-dashboard';
+const figures = process.argv.includes('--record') ? `${work}/screenshots` : '../../docs/learning/figures/v1-release/premium-dashboard';
 fs.mkdirSync(figures, { recursive: true });
 fs.mkdirSync(work, { recursive: true });
 const report = { category: 'Real Edge, Gazebo RevF1, Nav2, Mission Control and PostgreSQL', checks: {}, observation: {}, error: null, passed: false };
@@ -20,8 +20,28 @@ const expectedChecks = [
 let browser;
 let fallback;
 let missionId;
+let recording;
 const badPages = [];
 const software = process.env.SMARTDRIVE_BROWSER_SOFTWARE === '1';
+const captureDir = process.argv.includes('--record') ? `${work}/frames` : undefined;
+
+async function startRecording(page) {
+  if (!captureDir) return;
+  fs.mkdirSync(captureDir, { recursive: true });
+  const session = await page.context().newCDPSession(page);
+  const frames = [];
+  session.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
+    const file = `frame-${String(frames.length).padStart(5, '0')}.jpg`;
+    fs.writeFileSync(`${captureDir}/${file}`, Buffer.from(data, 'base64'));
+    frames.push({ file, time: metadata.timestamp });
+    void session.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+  });
+  await session.send('Page.startScreencast', { format: 'jpeg', quality: 82, maxWidth: 1440, maxHeight: 900, everyNthFrame: 3 });
+  return async () => {
+    await session.send('Page.stopScreencast');
+    fs.writeFileSync(`${captureDir}/frames.json`, JSON.stringify(frames, null, 2));
+  };
+}
 
 async function api(path, method = 'GET') {
   const response = await fetch(base + path, { method, headers: { 'X-Api-Key': key, 'Content-Type': 'application/json' },
@@ -146,6 +166,14 @@ try {
   await mobile.screenshot({ path: `${figures}/mobile.png`, fullPage: true });
   await mobile.close();
 
+  recording = await startRecording(desktop);
+  if (recording) {
+    await desktop.locator('.robot-label').click();
+    await desktop.getByRole('button', { name: 'Robot takibi' }).click();
+    await desktop.waitForTimeout(2200);
+    await desktop.getByRole('button', { name: 'Kamerayı sıfırla' }).click();
+    await desktop.getByRole('tab', { name: 'Görev', exact: true }).click();
+  }
   const start = Date.now();
   await desktop.getByRole('button', { name: 'Görev oluştur' }).click();
   missionId = await until(async () => (await api('/api/state')).missions.find(mission => !oldIds.has(mission.id))?.id);
@@ -184,8 +212,10 @@ try {
     return mission?.state === expected ? mission : null;
   }, 100000);
   await waitMission('WAITING_FOR_LOAD');
+  if (recording) await desktop.waitForTimeout(1200);
   await desktop.getByRole('button', { name: 'Yüklemeyi onayla' }).click();
   await waitMission('WAITING_FOR_UNLOAD');
+  if (recording) await desktop.waitForTimeout(1200);
   report.checks.load_confirmation = true;
   await desktop.getByRole('button', { name: 'Boşaltmayı onayla' }).click();
   const completed = await waitMission('COMPLETED');
@@ -195,6 +225,11 @@ try {
   await desktop.getByRole('tab', { name: /^Geçmiş/ }).click();
   const row = desktop.getByRole('row').filter({ hasText: missionId.slice(0, 8).toUpperCase() });
   await row.getByText('Tamamlandı', { exact: true }).waitFor();
+  if (recording) {
+    await desktop.waitForTimeout(1800);
+    await recording();
+    recording = undefined;
+  }
   report.checks.completed_record = Boolean(completed.completedAt);
   await desktop.getByRole('button', { name: 'Devre dışı bırak' }).click();
 
@@ -215,6 +250,7 @@ try {
   report.error = `${error.name}: ${error.message}`;
   if (missionId) await api(`/api/missions/${missionId}/cancel`, 'POST').catch(() => {});
 } finally {
+  if (recording) await recording().catch(() => {});
   if (badPages.length) report.pageErrors = badPages;
   if (browser) await browser.close();
   if (fallback) await fallback.close();

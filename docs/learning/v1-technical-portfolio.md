@@ -125,3 +125,9 @@ sequenceDiagram
 **Simülasyon ve fiziksel kanıtı nasıl ayırırsın?** Gazebo ve Isaac sonuçları gerçek simülasyon koşularıdır. Firmware host/PTY testleri donanım yerine geçmez. Fiziksel STM32, motor, enkoder, sensör, duruş mesafesi ve güvenlik devresi hiç doğrulanmadı. Kütle/atalet ve elektrik seçimi tasarım varsayımıdır.
 
 **Bugün açık kalan mühendislik riskleri neler?** Isaac ön destek teması süreksiz; uzun Isaac görev serisi 10/11 ve `passed=false`; Gazebo yeniden planlama aralıklı hata verebiliyor. V1 final raporu tek Isaac Mission Control denemesinin sonucunu ayrıca saklar.
+
+## Son Isaac entegrasyon incelemesi
+
+Lifecycle düğümü keşfedildiğinde action servisi henüz aktif olmayabilir. Gateway, `bt_navigator/get_state` ACTIVE olana kadar API kaydını bekletir. Nav2’nin bir plan ve hız göndermesi gövdenin ilerlediğini kanıtlamaz. Orijinal harita koşusunda filtre çıkışı değişirken Isaac ground truth pozu sabit kaldı. Sahnedeki 90 mm sabit engel LiDAR düzleminin altında ve kayıtlı haritada boştu. Ayrı haritaya USD ayak izi işlendiğinde tek görev tamamlandı. Bu sırada ilk yaklaşımda Nav2 recovery yine devreye girdi. Dinamik ve alçak engellerin kapsanması ve tekrar güvenilirliği açık çalışma olarak kalır. [Kanıt ve test raporu](results/v1-release/closure/report.md)
+
+Dört temas noktası aynı nominal düzlemde ve düşey uyumluluk eklemi modellenmemiş durumda. CAD kütle hesabı yaklaşık olduğundan birleşik ağırlık merkezi ve pitch ataleti fiziksel ölçüm yerine geçmez. Ön destek kuvvetindeki süreksizliğin değerlendirilmesi için tolerans, ön yük ve temas kuvveti birlikte ölçülmelidir.

@@ -1,0 +1,40 @@
+Internal ctest changing into directory: <workspace>/build/closure/firmware
+Test project <workspace>/build/closure/firmware
+      Start  1: pid
+ 1/17 Test  #1: pid ..............................   Passed    0.00 sec
+      Start  2: encoder
+ 2/17 Test  #2: encoder ..........................   Passed    0.00 sec
+      Start  3: state
+ 3/17 Test  #3: state ............................   Passed    0.00 sec
+      Start  4: inputs
+ 4/17 Test  #4: inputs ...........................   Passed    0.00 sec
+      Start  5: timeout
+ 5/17 Test  #5: timeout ..........................   Passed    0.00 sec
+      Start  6: recovery
+ 6/17 Test  #6: recovery .........................   Passed    0.00 sec
+      Start  7: independent
+ 7/17 Test  #7: independent ......................   Passed    0.00 sec
+      Start  8: reversal
+ 8/17 Test  #8: reversal .........................   Passed    0.00 sec
+      Start  9: model
+ 9/17 Test  #9: model ............................   Passed    0.00 sec
+      Start 10: robot_safety
+10/17 Test #10: robot_safety .....................   Passed    0.00 sec
+      Start 11: protocol
+11/17 Test #11: protocol .........................   Passed    0.00 sec
+      Start 12: control_timer_period
+12/17 Test #12: control_timer_period .............   Passed    0.00 sec
+      Start 13: control_timer_budget
+13/17 Test #13: control_timer_budget .............   Passed    0.00 sec
+      Start 14: control_timer_apply
+14/17 Test #14: control_timer_apply ..............   Passed    0.00 sec
+      Start 15: control_timer_pending
+15/17 Test #15: control_timer_pending ............   Passed    0.00 sec
+      Start 16: control_timer_missing
+16/17 Test #16: control_timer_missing ............   Passed    0.00 sec
+      Start 17: deterministic_lab
+17/17 Test #17: deterministic_lab ................   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =   0.11 sec

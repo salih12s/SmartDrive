@@ -44,9 +44,9 @@ export SMARTDRIVE_HARDWARE_DOMAIN_ID=0
 python3 mission-control/gateway/mission_gateway.py
 ```
 
-`ros_env.sh` Jazzy'yi ve varsa çalışma alanı/yerel geliştirme overlay'lerini kaynaklar. Temiz kurulumda eşdeğer ROS paketleri sistemde kurulu olmalıdır; `ros-jazzy-pal-statistics-msgs` ile `ros-jazzy-pal-statistics` ikisi de gerekir. Bu makinede ilki yüklenmiş, ikincisi eksik olduğundan [son temiz derleme tekrarında](../docs/learning/results/v1-release/visual-polish/report.md) `smartdrive_control` CMake aşamasında durmuştur. Gateway ancak `/smartdrive/backend` kimliği, Nav2 iptal servisi ve yapılandırılmış simülasyon modu eşleşince API'ye kaydolur. Bağlandıktan sonra panelde **Robotu etkinleştir** eylemi gerekir. Yeniden başlatmada veya bağlantı kopunca görev gönderimi otomatik başlamaz.
+`ros_env.sh` Jazzy'yi ve varsa çalışma alanı/yerel geliştirme overlay'lerini kaynaklar. Temiz kurulumda eşdeğer ROS paketleri sistemde kurulu olmalıdır; `ros-jazzy-pal-statistics-msgs` ile `ros-jazzy-pal-statistics` ikisi de gerekir. İki PAL paketi kuruludur. Son yerel derlemede ayrıca `hardware_interface` eksikti. İzole Jazzy konteynerinde temiz derleme tamamlandı. Gateway ancak `/smartdrive/backend` kimliği, Nav2 aktif durumu, iptal servisi ve yapılandırılmış simülasyon modu doğrulanınca API'ye kaydolur. Bağlandıktan sonra panelde **Robotu etkinleştir** eylemi gerekir. Yeniden başlatmada veya bağlantı kopunca görev gönderimi otomatik başlamaz.
 
-Isaac Sim için ayrı `.env`/PostgreSQL veritabanı ile `MISSION_BACKEND=isaac`, ayrı `ROS_DOMAIN_ID`, `factory.launch.py backend:=isaac` ve mevcut `tools/isaac/run_ros_factory.ps1` çalıştırılır. Isaac Mission Control uçtan uca görevi henüz doğrulanmamıştır; [5B Isaac sonuçları](../docs/learning/results/isaac/5b/report.md) ayrı tutulur.
+Isaac Sim için ayrı `.env`/PostgreSQL veritabanı ile `MISSION_BACKEND=isaac`, ayrı `ROS_DOMAIN_ID`, `factory.launch.py backend:=isaac` ve mevcut `tools/isaac/run_ros_factory.ps1` çalıştırılır. Alçak engel haritasıyla yapılan tek kontrollü Isaac taşıma görevi tamamlandı. Önceki başarısız koşular ve tekrar güvenilirliği ayrı kaydedilir. [Temiz kurulum ve Isaac çalıştırma](../docs/learning/v1-clean-install.md) · [Son doğrulama](../docs/learning/results/v1-release/closure/report.md)
 
 ## Testler
 

@@ -1,0 +1,7 @@
+{
+  "missionId": "8aba68e5-d27f-4710-904d-bcd4eec59a90",
+  "source": "Direct SELECT against the isolated Isaac PostgreSQL database",
+  "state": "COMPLETED",
+  "completedAtRecorded": true,
+  "unloadConfirmedEvents": 1
+}

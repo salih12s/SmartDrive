@@ -43,3 +43,7 @@ Bu raporun yukarıdaki sonuçları tarihsel V1 release adayı kanıtı olarak ko
 ## Mission Control yeniden tasarımı
 
 [Son tasarım doğrulaması](premium-dashboard/report.md), CAD kaynaklı RevF1 GLB’yi, backend’e göre fabrika manifestlerini ve yeni operatör iş alanını kapsar. Son gerçek Gazebo ve Edge koşusu **19/19** geçti. Önceki mühendislik kayıtları ve temiz ROS derlemesinin eksik bağımlılık durumu korunur.
+
+## Son mühendislik doğrulaması
+
+[Son rapor](closure/report.md) ayrı alçak engel haritasıyla başarılı tek Isaac taşımasını, 105’in tekrarlandığı eski harita denemesini, yeni Motion BVH 5/5 koşusunu, Gazebo demo kaydını ve temiz konteyner derlemesini içerir. Temas ve tekrar güvenilirliği konuları açıktır.

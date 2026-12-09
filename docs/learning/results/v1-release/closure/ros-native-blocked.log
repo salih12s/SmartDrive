@@ -1,0 +1,29 @@
+Starting >>> smartdrive_description
+Finished <<< smartdrive_description [7.25s]
+Starting >>> smartdrive_control
+--- stderr: smartdrive_control
+CMake Error at CMakeLists.txt:5 (find_package):
+  By not providing "Findhardware_interface.cmake" in CMAKE_MODULE_PATH this
+  project has asked CMake to find a package configuration file provided by
+  "hardware_interface", but CMake did not find one.
+
+  Could not find a package configuration file provided by
+  "hardware_interface" with any of the following names:
+
+    hardware_interfaceConfig.cmake
+    hardware_interface-config.cmake
+
+  Add the installation prefix of "hardware_interface" to CMAKE_PREFIX_PATH or
+  set "hardware_interface_DIR" to a directory containing one of the above
+  files.  If "hardware_interface" provides a separate development package or
+  SDK, be sure it has been installed.
+
+
+---
+Failed   <<< smartdrive_control [53.8s, exited with code 1]
+[Processing: smartdrive_control]
+
+Summary: 1 package finished [1min 1s]
+  1 package failed: smartdrive_control
+  1 package had stderr output: smartdrive_control
+  2 packages not processed

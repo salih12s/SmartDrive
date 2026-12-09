@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -21,6 +22,8 @@ def arguments():
     parser.add_argument("--no-moving-cart", action="store_true")
     parser.add_argument("--performance-report", type=Path)
     parser.add_argument("--scan-cutoff-s", type=float, default=-1.0)
+    parser.add_argument("--viewport-capture", type=Path)
+    parser.add_argument("--viewport-capture-s", type=float, default=24.0)
     return parser.parse_args()
 
 
@@ -249,6 +252,17 @@ def main():
 
     scan_sub = node.create_subscription(LaserScan, "/isaac/scan_raw",
                                         crop_scan, scan_qos)
+    viewport = None
+    if args.viewport_capture:
+        from omni.kit.viewport.utility import capture_viewport_to_file, get_active_viewport
+        viewport = get_active_viewport()
+        if viewport is None:
+            raise RuntimeError("Isaac viewport unavailable for capture")
+        camera = UsdGeom.Camera.Define(stage, "/World/PresentationCaptureCamera")
+        view = Gf.Matrix4d().SetLookAt(Gf.Vec3d(4.9, -7.0, 6.5), Gf.Vec3d(0, -0.5, 0.25), Gf.Vec3d(0, 0, 1))
+        camera.AddTransformOp().Set(view.GetInverse())
+        camera.CreateFocalLengthAttr(23)
+        viewport.camera_path = camera.GetPath()
     app_utils.play()
     app_utils.update_app(steps=10)
     all_joints = ["left_wheel_joint", "right_wheel_joint", "front_caster_swivel_joint",
@@ -275,6 +289,8 @@ def main():
         cart_translate.Set(Gf.Vec3d(-1.4, -1.35, 0.35))
     cart_x_samples = []
     frames = imu_count = odom_count = 0
+    capture_requested = False
+    capture_finished = False
     print(f"BACKEND_READY cmd=/isaac/cmd_vel odom=/odometry/wheel"
           f" lidar={lidar.paths[0]} imu={imu_frame} camera={not args.no_camera}"
           f" scan_fov={meta['horizontalFov']}", flush=True)
@@ -310,6 +326,16 @@ def main():
             wheel_target *= max_rad_s / peak
         robot.apply_wheel_actions(wheel_target)
         simulation_app.update()
+        if viewport is not None:
+            sim_elapsed = SimulationManager.get_simulation_time() - start_sim
+            if not capture_requested and sim_elapsed >= args.viewport_capture_s:
+                viewport.set_texture_resolution((1280, 720))
+                capture_viewport_to_file(viewport, str(args.viewport_capture))
+                capture_requested = True
+                print(f"VIEWPORT_CAPTURE sim_s={sim_elapsed:.3f}", flush=True)
+            if capture_requested and not capture_finished and args.viewport_capture.is_file():
+                capture_finished = True
+                viewport.set_texture_resolution((320, 180))
         for _ in range(5):
             rclpy.spin_once(node, timeout_sec=0.0)
         frames += 1
@@ -448,10 +474,18 @@ def main():
     app_utils.stop()
     node.destroy_node()
     rclpy.shutdown()
+    if args.viewport_capture and not capture_finished:
+        raise RuntimeError("Requested viewport capture did not finish")
 
 
 if __name__ == "__main__":
     try:
         main()
-    finally:
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        sys.stderr.flush()
+        simulation_app.close(exit_code=1)
+        raise
+    else:
         simulation_app.close()

@@ -1,0 +1,26 @@
+{
+  "category": "REAL isaac + RevF1 + ROS 2/Nav2 + Mission Gateway",
+  "missions": [
+    {
+      "index": 1,
+      "pickup": "pickup-west",
+      "dropoff": "dropoff-east",
+      "passed": false,
+      "checks": {},
+      "error": "RuntimeError: mission 26dc122c-0e7f-4f04-b610-0b60dbd8a634 ended FAILED: Nav2 REJECTED: Nav2 rejected goal",
+      "mission_id": "26dc122c-0e7f-4f04-b610-0b60dbd8a634"
+    }
+  ],
+  "required": 1,
+  "error": null,
+  "passed": false,
+  "startup": {
+    "backend": "isaac",
+    "robot_status": "IDLE",
+    "map_available": true,
+    "pose_xy": [
+      0.0053277717554983,
+      -1.8143511325037154e-05
+    ]
+  }
+}
