@@ -11,12 +11,14 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--mission-id', required=True)
     p.add_argument('--report', type=Path, required=True)
+    p.add_argument('--api', default='http://127.0.0.1:8080')
+    p.add_argument('--env', type=Path, default=Path('mission-control/.env'))
     args = p.parse_args()
-    key = env_file(Path('mission-control/.env'))['MISSION_OPERATOR_KEY']
+    key = env_file(args.env)['MISSION_OPERATOR_KEY']
     report = {'category': 'PostgreSQL persistence after real API restart',
               'checks': {}, 'error': None, 'passed': False}
     try:
-        req = urllib.request.Request('http://127.0.0.1:8080/api/state', headers={'X-Api-Key': key})
+        req = urllib.request.Request(args.api.rstrip('/') + '/api/state', headers={'X-Api-Key': key})
         with urllib.request.urlopen(req, timeout=5) as response:
             state = json.load(response)
         mission = next(x for x in state['missions'] if x['id'] == args.mission_id)

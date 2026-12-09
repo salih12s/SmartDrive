@@ -1,0 +1,6 @@
+SmartDrive gazebo-gateway already running in another terminal.
+SmartDrive gazebo-gateway already running in another terminal.
+SmartDrive emulator already running in another terminal.
+PTY, control socket, duplicate lock and Ctrl+C teardown passed
+Isaac backend, independent empty queue, panel and local DDS profile verified
+PowerShell parser passed

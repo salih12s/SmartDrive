@@ -2,19 +2,13 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. A single robot Mission Control application assigns transport jobs, waits for operator load/unload confirmation and records results in PostgreSQL. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
-![RevF1 model in RViz](docs/learning/results/revf1/rviz-model.png)
+![RevF1 factory showcase rendered in Isaac Sim 6.2](docs/learning/figures/v1-release/closure/factory.png)
 
-| Gazebo RevF1 navigation | Isaac Sim factory |
-|---|---|
-| ![Gazebo RevF1 navigation](docs/learning/results/revf1/gazebo-navigation.png) | ![Isaac Sim factory](docs/learning/results/isaac/overview.png) |
+![Mission Control operations workspace connected to Gazebo](docs/learning/figures/v1-release/premium-dashboard/desktop-1920.png)
 
-![Live Gazebo transport in the Mission Control operations workspace](docs/learning/figures/v1-release/premium-dashboard/desktop-1440.png)
+[RevF1 RTX close-up](docs/learning/figures/v1-release/closure/isometric.png) · [Live Isaac Mission Control run](docs/learning/figures/v1-release/closure/isaac-mission.png) · [Live Gazebo transport](docs/learning/figures/v1-release/closure/gazebo-mission.png) · [Measured LiDAR sample](docs/learning/figures/v1-release/closure/lidar.png) · [Full screen dashboard](docs/learning/figures/v1-release/premium-dashboard/factory-fullscreen.png) · [Mobile view](docs/learning/figures/v1-release/premium-dashboard/mobile.png)
 
-[Wide workspace](docs/learning/figures/v1-release/premium-dashboard/desktop-1920.png) · [Full screen factory](docs/learning/figures/v1-release/premium-dashboard/factory-fullscreen.png) · [RevF1 CAD close-up](docs/learning/figures/v1-release/premium-dashboard/robot-closeup.png) · [Mobile](docs/learning/figures/v1-release/premium-dashboard/mobile.png)
-
-Mission Control combines a factory viewport, a tabbed robot and mission inspector, and an expandable operations log. The browser loads a GLB assembled from the RevF1 CAD meshes. Static layouts are generated from Gazebo SDF and Isaac USDA, while AMCL pose, station coordinates, mission state and Nav2 paths come from live telemetry.
-
-[Isaac Sim RTX showcase](docs/learning/figures/v1-release/closure/factory.png) · [RevF1 CAD close-up](docs/learning/figures/v1-release/closure/isometric.png) · [Real Isaac Mission Control run](docs/learning/figures/v1-release/closure/isaac-mission.png) · [LiDAR sample](docs/learning/figures/v1-release/closure/lidar.png)
+Mission Control combines a factory viewport, a tabbed inspector and an operations log. The browser loads a GLB generated from RevF1 CAD meshes. Gazebo SDF and Isaac USD provide the static scene data. AMCL pose, station coordinates, mission states and Nav2 paths come from the running system.
 
 ## V1 scope and technology
 
@@ -44,54 +38,56 @@ flowchart LR
 
 The localization chain is `map → odom → base_link`: AMCL owns `map → odom`, EKF owns `odom → base_link`, and robot state publisher owns the sensor and wheel frames. The [Turkish technical portfolio](docs/learning/v1-technical-portfolio.md) covers components, topics, TF, firmware and Mission Control data flow.
 
-## Quick start: Gazebo + Mission Control
+## Run Gazebo and Mission Control
 
-Prerequisites: Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, `colcon`, Python 3 and Docker Compose. Install the Jazzy packages used by this workspace, including `ros-jazzy-ros2-control`, `ros-jazzy-pal-statistics`, `ros-jazzy-pal-statistics-msgs`, `ros-jazzy-gz-ros2-control`, `ros-jazzy-diff-drive-controller`, `ros-jazzy-joint-state-broadcaster`, `ros-jazzy-robot-localization`, `ros-jazzy-slam-toolbox`, `ros-jazzy-navigation2` and `ros-jazzy-nav2-bringup`. In WSL, enable Docker Desktop integration or run Compose in Windows. See the [platform setup guide](mission-control/README.md) and [clean installation](docs/learning/v1-clean-install.md).
+Use Ubuntu 24.04 or WSL2 with ROS 2 Jazzy, Gazebo Harmonic, Python 3 and Docker Compose. Use the clean install instructions to install the declared ROS dependencies and build the `build/clean/install` overlay. Docker Desktop on Windows can provide Compose from WSL. [Clean installation](docs/learning/v1-clean-install.md)
 
-From the repository root:
-
-```bash
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --base-paths src
-python3 mission-control/scripts/init_env.py --backend gazebo
-docker compose --env-file mission-control/.env -f mission-control/compose.yaml up -d --build
-```
-
-In two further terminals, from the repository root:
+From the repository root, run each command in its own terminal:
 
 ```bash
-# Terminal 1: Gazebo RevF1, saved map and Nav2
-source mission-control/scripts/ros_env.sh
-ros2 launch smartdrive_navigation factory.launch.py \
-  backend:=gazebo robot_variant:=revf1 mode:=navigation \
-  map:="$PWD/src/smartdrive_navigation/maps/factory.yaml" rviz:=false headless:=true
+tools/run_acceptance.sh gazebo services
+tools/run_acceptance.sh gazebo nav
+tools/run_acceptance.sh gazebo gateway
 ```
+
+Open `http://127.0.0.1:3004` using the operator key in the ignored `build/acceptance/profiles/gazebo/.env`. Enable the robot, create a pickup and dropoff job, then confirm loading and unloading. The launcher refuses a second gateway and asks the operator to review or cancel pending work before reconnecting. PostgreSQL retains task history in a named volume.
+
+For SLAM and keyboard driving, stop navigation and run `gazebo mapping` and `gazebo teleop` with the same launcher in separate terminals. The default Gazebo launch opens RViz. Set `SMARTDRIVE_GUI=0` for headless operation. A local STM32 serial emulator is available via `tools/run_acceptance.sh emulator`. [Manual acceptance guide in Turkish](docs/learning/v1-manual-acceptance.md)
+
+## Run Isaac Sim
+
+The Windows Isaac Sim 6.2 runtime uses a separate bridge, ROS domain, operator panel on port 3005 and PostgreSQL volume. Run `tools/run_acceptance.sh isaac dds` in WSL to generate the peer profile, then run the following in separate terminals:
 
 ```bash
-# Terminal 2: ROS 2 Mission Gateway
-source mission-control/scripts/ros_env.sh
-set -a; source mission-control/.env; set +a
-export MISSION_API_URL=http://127.0.0.1:8080 SMARTDRIVE_HARDWARE_DOMAIN_ID=0
-python3 mission-control/gateway/mission_gateway.py
+tools/run_acceptance.sh isaac services
+tools/run_acceptance.sh isaac sim
+tools/run_acceptance.sh isaac nav
+tools/run_acceptance.sh isaac gateway
 ```
 
-Open `http://127.0.0.1:3000` and sign in with the locally generated `MISSION_OPERATOR_KEY`. Select **Robotu etkinleştir**, create a pickup/dropoff job, then confirm load and unload. Credentials stay in the ignored `mission-control/.env`. The database uses a named Compose volume, so normal container restarts retain history. For mapping, use `mode:=mapping` and the [navigation guide](docs/learning/milestone-04-navigation.md).
+Wait for `BACKEND_READY` before starting Nav2 and for active Nav2 before connecting the gateway. To view the RTX presentation scene, use the separate showcase workflow. [Isaac setup and showcase](docs/learning/v1-clean-install.md#isaac-sim)
 
-The desktop panel starts in **3B**. Use **2B** to open the ROS occupancy grid and the expand button for full screen 3D. Camera controls include isometric, top, free and robot tracking. Selecting the robot opens telemetry. Mobile starts with 2D. The [dashboard validation report](docs/learning/results/v1-release/premium-dashboard/report.md) records the browser and Gazebo results, performance measurements and model generation commands.
+To shut down either profile, cancel active work and disarm the robot from the panel. Confirm the robot has stopped, then close the gateway and navigation/simulator terminals with Ctrl+C. Run `tools/run_acceptance.sh gazebo stop` or `tools/run_acceptance.sh isaac stop` to stop only that profile's containers. [Shutdown checklist](docs/learning/v1-manual-acceptance.md#14-kapatma-ve-yeniden-başlatma)
 
-Isaac Sim requires its installed Windows application, a separate ROS domain, Fast DDS peer profile, separate Compose project/database and the [Isaac run guide](docs/learning/milestone-05-isaac-sim.md). Never point an Isaac gateway at the Gazebo database. STM32 integration and commissioning gaps are in the [hardware guide](docs/learning/milestone-04d-hardware.md).
+## Release candidate materials
+
+- [V1.0 release notes draft](docs/learning/v1-release-notes-draft.md)
+- [Final verification report and raw evidence](docs/learning/results/v1-release/manual-preparation/report.md)
+- [Turkish manual acceptance steps](docs/learning/v1-manual-acceptance.md)
+- Combined demo `build/closure/smartdrive-v1-demo.mp4` (74.333 s) and Isaac Mission Control demo `build/closure/isaac-mission-control.mp4` (23.375 s). Both local files were decoded end to end. [Playback verification and checksums](docs/learning/results/v1-release/manual-preparation/video-check.json)
 
 ## Measured evidence
 
 | Test environment | Result | Record |
 |---|---|---|
 | Fresh native firmware CMake/CTest, Release | **17/17 passed**; the earlier 16/16 used a stale build tree without the `protocol` test | [V1 report](docs/learning/results/v1-release/report.md) |
-| Real Gazebo RevF1 + Nav2 + Mission Control | **3/3** Milestone 6 jobs and **two** additional V1 single task demos passed | [Mission Control report](docs/learning/results/mission-control/report.md), [V1 report](docs/learning/results/v1-release/report.md) |
+| Real Gazebo RevF1 + Nav2 + Mission Control | **3/3** Milestone 6 jobs and **two** earlier V1 single task demos passed | [Mission Control report](docs/learning/results/mission-control/report.md), [V1 report](docs/learning/results/v1-release/report.md) |
 | Gazebo cancellation, unreachable goal and API outage | Measured stop and failure/rearm behavior passed | [Safety records](docs/learning/results/mission-control/report.md) |
 | Isaac Sim Motion BVH moving obstacle | **5/5** functional checks in one run | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
 | Isaac Sim long navigation series | **10 successes in 11 attempts; series failed** because one timed out | [Milestone 5B report](docs/learning/results/isaac/5b/report.md) |
 | Closure Isaac Sim + Mission Control | **1/1** controlled transport on the low-obstacle map after two failed attempts | [Closure report](docs/learning/results/v1-release/closure/report.md) |
-| Independent Jazzy build | **5 packages built** in the official ROS container. Native WSL stopped at missing `hardware_interface`. | [Clean build record](docs/learning/results/v1-release/closure/ros-container.log) |
+| Independent Jazzy build | **5 projects built** in the official ROS container. Four ROS packages were installed and discovered. The fifth built the CMake firmware lab. | [Clean build record](docs/learning/results/v1-release/manual-preparation/ros-build.log) |
+| Final Gazebo and Mission Control acceptance regression | **19/19** live browser checks including one transport, **5/5** persistence checks | [Final verification report](docs/learning/results/v1-release/manual-preparation/report.md) |
 | Physical STM32/robot | **Not tested** | [Hardware report](docs/learning/results/hardware/report.md) |
 | 3D Mission Control + real Gazebo transport | **3/3** additional end-to-end tasks passed; live scene/API pose, heading, route and target browser checks **10/10** | [Visual polish report](docs/learning/results/v1-release/visual-polish/report.md) |
 
@@ -114,10 +110,12 @@ docs/learning/              Turkish guides, figures and raw test records
 
 ## Open engineering work
 
-- The original Isaac LiDAR map omitted a fixed low obstacle and reproduced Nav2 `ABORTED: 105`. With the obstacle marked in a separate map, one controlled Mission Control transport completed. The first pickup approach still entered recovery once. Repeat reliability remains open.
+- Detection of unknown low obstacles remains unresolved. The original Isaac LiDAR map omitted a fixed low obstacle and reproduced Nav2 `ABORTED: 105`. With the obstacle marked in a separate map, one controlled Mission Control transport completed. The first pickup approach still entered recovery once. Repeat reliability remains open.
 - Isaac Sim's front support wheel does not maintain continuous PhysX contact. Its strict four point contact test failed; inertia and load distribution remain estimates.
 - Gazebo has an intermittent Nav2 replanning failure; a successful regression does not close it.
 - The Isaac long mission series is **10/11**, not a passing reliability series. The 8 GB RTX 5060 is below Isaac Sim 6.2's published minimum and reduces real time performance.
 - Physical STM32, drivetrain, sensors, payload, battery, stop distance and safety circuitry have not been commissioned. No production, field readiness or safety certification is claimed.
 
-Next steps are mechanical contact analysis, repeatable long mission reliability runs, Gazebo replanning root cause analysis and supervised physical commissioning. No official release tag or main branch merge is part of this candidate.
+GitHub Actions remains blocked by the account billing issue. This candidate uses local and container evidence.
+
+Next steps are mechanical contact analysis, repeatable long mission reliability runs, Gazebo replanning root cause analysis and supervised physical commissioning. Manual acceptance, project version metadata and distribution licensing await owner decisions before an official tag, GitHub Release or merge.

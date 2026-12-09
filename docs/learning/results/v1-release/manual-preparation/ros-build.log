@@ -1,0 +1,21 @@
+#10 1.483 Starting >>> smartdrive_description
+#10 1.494 Starting >>> smartdrive_embedded_lab
+#10 2.170 Finished <<< smartdrive_embedded_lab [0.68s]
+#10 3.085 Finished <<< smartdrive_description [1.60s]
+#10 3.085 Starting >>> smartdrive_control
+#10 13.20 Finished <<< smartdrive_control [10.1s]
+#10 13.20 Starting >>> smartdrive_simulation
+#10 14.08 Finished <<< smartdrive_simulation [0.88s]
+#10 14.08 Starting >>> smartdrive_navigation
+#10 15.04 Finished <<< smartdrive_navigation [0.96s]
+#10 15.07 Summary: 5 packages finished [13.8s]
+/workspace/install/smartdrive_description
+/workspace/install/smartdrive_control
+/workspace/install/smartdrive_simulation
+/workspace/install/smartdrive_navigation
+/workspace/install/smartdrive_embedded_lab/share/smartdrive_embedded_lab/package.bash
+/workspace/install/smartdrive_embedded_lab/share/smartdrive_embedded_lab/package.ps1
+/workspace/install/smartdrive_embedded_lab/share/smartdrive_embedded_lab/package.sh
+/workspace/install/smartdrive_embedded_lab/share/smartdrive_embedded_lab/package.zsh
+/workspace/install/smartdrive_embedded_lab/share/smartdrive_embedded_lab/package.dsv
+Executable verified: /workspace/build/smartdrive_embedded_lab/smartdrive_lab

@@ -1,0 +1,10 @@
+{
+  "backend": "gazebo",
+  "mission_id": "a72175cc-1be3-485a-bb28-96eee696f9c9",
+  "checks": {
+    "queued_mission_refused_gateway_startup": true,
+    "cancelled_mission_retained_in_history": true,
+    "robot_remained_disarmed_and_offline": true
+  },
+  "passed": true
+}

@@ -1,0 +1,24 @@
+#15 [api build 4/6] RUN dotnet restore
+#15 [api build 4/6] RUN dotnet restore
+#26 [api build 6/6] RUN dotnet publish -c Release -o /app --no-restore
+#24 6.465 added 60 packages, and audited 61 packages in 6s
+#24 6.467 found 0 vulnerabilities
+#28 0.491 > tsc -b && vite build
+#26 [api build 6/6] RUN dotnet publish -c Release -o /app --no-restore
+#26 4.713   MissionControl.Api -> /src/bin/Release/net10.0/MissionControl.Api.dll
+#26 4.769   MissionControl.Api -> /app/
+#28 6.635 dist/assets/Factory3D-CHJS9NOL.js  1,011.05 kB │ gzip: 272.44 kB
+#28 6.635 (!) Some chunks are larger than 500 kB after minification. Consider:
+#28 6.636 ✓ built in 2.73s
+ Image smartdrive-accept-gazebo-web Built
+ Image smartdrive-accept-gazebo-api Built
+
+Final API source change rebuilt after the no-cache pass:
+#16 [api build 6/6] RUN dotnet publish -c Release -o /app --no-restore
+#16 [api build 6/6] RUN dotnet publish -c Release -o /app --no-restore
+#16 3.521   MissionControl.Api -> /src/bin/Release/net10.0/MissionControl.Api.dll
+#16 3.557   MissionControl.Api -> /app/
+ Image smartdrive-accept-gazebo-web Built
+ Image smartdrive-accept-gazebo-api Built
+#14 [api build 6/6] RUN dotnet publish -c Release -o /app --no-restore
+ Image smartdrive-accept-gazebo-api Built

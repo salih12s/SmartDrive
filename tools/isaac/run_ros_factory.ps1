@@ -10,17 +10,20 @@ param(
     [switch]$NoMovingCart,
     [string]$ReportPath = '',
     [string]$ViewportCapturePath = '',
-    [double]$ViewportCaptureS = 24.0
+    [double]$ViewportCaptureS = 24.0,
+    [string]$ProfilePath = ''
 )
 $ErrorActionPreference = 'Stop'
 $repo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+if (-not $ProfilePath) { $ProfilePath = Join-Path $repo 'build\isaac\fastdds.xml' }
+if (-not (Test-Path -LiteralPath $ProfilePath -PathType Leaf)) { throw "Fast DDS profile missing: $ProfilePath" }
 if (-not $ReportPath) { $ReportPath = Join-Path $repo 'build\isaac\backend-performance.json' }
 elseif (-not [System.IO.Path]::IsPathRooted($ReportPath)) {
     $ReportPath = Join-Path $repo $ReportPath
 }
 $localRoot = Join-Path $env:TEMP ("smartdrive-sensors-" + $PID)
 New-Item -ItemType Directory -Force -Path $localRoot | Out-Null
-Copy-Item (Join-Path $repo 'build\isaac\fastdds.xml') $localRoot -Force
+Copy-Item -LiteralPath $ProfilePath -Destination (Join-Path $localRoot 'fastdds.xml') -Force
 Copy-Item (Join-Path $repo 'assets\isaac\*') $localRoot -Recurse -Force
 Copy-Item (Join-Path $PSScriptRoot 'run_ros_factory.py') $localRoot -Force
 $env:ROS_DISTRO = 'jazzy'

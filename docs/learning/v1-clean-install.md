@@ -19,41 +19,32 @@ env -u AMENT_PREFIX_PATH -u COLCON_PREFIX_PATH -u CMAKE_PREFIX_PATH \
 
 Çalışma alanı yerine izlenen revizyonun temiz Docker derlemesi için `bash tools/ros/clean_build.sh HEAD` çalıştırın. Bu tarif CMake derleme, paket kurulum çıktıları ve firmware CMake keşfini doğrular. Gazebo ve Nav2 çalışma zamanı testi ayrı yapılır. Yerel demo overlay’leri `mission-control/scripts/ros_env.sh` tarafından kullanılabilir. Temiz yerel kurulumda yalnız `/opt/ros/jazzy/setup.bash` ve yeni derlemenin `build/clean/install/setup.bash` dosyasını kaynaklayın.
 
-## Gazebo ve Mission Control
+## Kabul profilleri
 
-Ana [çalıştırma rehberindeki](../../mission-control/README.md) Gazebo, Compose ve gateway adımlarını izleyin. Canlı panelden taşıma videosu çekmek için boş kuyruklu yerel test projesinde `mission-control/web` dizininden `node tests/premium_dashboard.mjs --record` çalıştırın. Kayıt giriş ekranından sonra başlar. Gerçek tarayıcı kareleri ve zaman damgaları `build/closure/gazebo-demo/frames` altına yazılır. OpenCV kurulu bir ortamda `python3 mission-control/scripts/encode_demo.py build/closure` mevcut Gazebo ve Isaac karelerinden birleşik MP4 üretir.
+`tools/run_acceptance.sh` Gazebo ve Isaac için birbirinden bağımsız port, ROS domain ve PostgreSQL hacmi kullanır. Temiz overlay varsayılan olarak `build/clean/install` altındadır. Kurulum farklı bir konumdaysa `SMARTDRIVE_ROS_INSTALL` ile belirtin. Zorunlu durumlarda mevcut demo overlay'ini `SMARTDRIVE_ACCEPT_LEGACY=1` ile açıkça seçebilirsiniz.
+
+| Profil | Docker servisleri | Simülasyon ve navigasyon | Panel |
+|---|---|---|---|
+| Gazebo, ROS domain 64 | `gazebo services` | RViz ve Nav2 için `gazebo nav`, SLAM için `gazebo mapping`, klavye için ayrı terminalde `gazebo teleop` | `http://127.0.0.1:3004` |
+| Isaac, ROS domain 65 | `isaac services` | Sırayla `isaac dds`, `isaac sim` ve ayrı terminalde `isaac nav` | `http://127.0.0.1:3005` |
+
+Tablodaki her komutun başına `tools/run_acceptance.sh` ekleyin. Nav2 aktif olduktan sonra ayrı terminalde `gazebo gateway` veya `isaac gateway` başlatın. Başlatıcı anahtar dosyasının konumunu yazar. Boşta durdurun, önce gateway ve simülasyon terminallerini kapatın, ardından ilgili profilde `stop` komutunu verin. PostgreSQL hacmi korunur. [Terminal düzeni ve manuel adımlar](v1-manual-acceptance.md)
+
+Temiz Docker tarifinde colcon dört ROS paketini ve `smartdrive_embedded_lab` CMake projesini keşfeder. Lab projesi `smartdrive_lab` çalıştırılabilir dosyasını derleme dizininde üretir. ROS paket kaydı ve çalıştırılabilir dosya kurulum kuralı tanımlamaz. Yerel `--base-paths src` derlemesi dört ROS paketine odaklanır. [Derleme kayıtları](results/v1-release/manual-preparation/report.md)
 
 ## Isaac Sim
 
-Gerçek RTX sunum çekimi için Windows’ta:
+Gerçek RTX sunum çekimi için Windows PowerShell’de depo kökünden çalıştırın:
 
 ```powershell
 .\tools\isaac\showcase.ps1 -Width 1920 -Height 1080
 ```
 
-İsteğe bağlı `-IsaacHome` ile 6.2 uygulama klasörü seçilir. Sahne, revize edilmiş materyaller ve görseller `build/closure/showcase` altındadır. Sunum kopyası kendi `scene` klasöründen açılır. Sensör ve navigasyon çalışmaları için `assets/isaac/factory.usda` ile [Isaac backend başlatma adımları](milestone-05-isaac-sim.md) kullanılır.
+İsteğe bağlı `-IsaacHome` ile 6.2 uygulama klasörü seçilir. Sahne ve görseller `build/closure/showcase` altındadır. Isaac Sim GUI’de `build/closure/showcase/scene/showcase.usda` dosyasını açın. Doğrulamada ayrı fizik sahnesi `assets/isaac/factory.usda` ve `isaac_factory_low_obstacle.yaml` haritası kullanılır. WSL NAT dışındaki ağlarda `isaac dds` komutundan önce `SMARTDRIVE_WINDOWS_IP` ve `SMARTDRIVE_WSL_IP` belirleyin. [Isaac backend rehberi](milestone-05-isaac-sim.md)
 
-Ayrı, yerel Mission Control projesi oluşturun. Örnekte API 8082 ve panel 3002’yi kullanır.
+## Demo kaydı
 
-```bash
-python3 mission-control/scripts/init_env.py --backend isaac --output build/isaac/mission.env
-printf 'MISSION_API_PORT=8082\nMISSION_WEB_PORT=3002\n' >> build/isaac/mission.env
-docker compose -p smartdrive-isaac --env-file build/isaac/mission.env \
-  -f mission-control/compose.yaml up -d --build
-```
-
-Isaac backend, ROS launch ve gateway aynı izole DDS alanını ve aynı Fast DDS eş profilini kullanır. Nav2 için `backend:=isaac robot_variant:=revf1 mode:=navigation` ve `map:="$PWD/src/smartdrive_navigation/maps/isaac_factory_low_obstacle.yaml"` verilebilir. Bu harita, 5B kaydına sabit alçak engelin USD ölçülerini ekler. Üretilen haritayı yeniden oluşturmak için:
-
-```bash
-python3 tools/isaac/prepare_closure_map.py --output src/smartdrive_navigation/maps/isaac_factory_low_obstacle.yaml
-set -a
-source build/isaac/mission.env
-set +a
-export MISSION_API_URL=http://127.0.0.1:8082 SMARTDRIVE_HARDWARE_DOMAIN_ID=0
-python3 mission-control/gateway/mission_gateway.py
-```
-
-Pillow ve PyYAML harita üretim aracına, matplotlib sensör grafiklerine gerekir. Gateway, Nav2 aktif olduktan sonra kaydolur. Panelden etkinleştirme hâlâ gereklidir. `gazebo_transport.py --backend isaac --api http://127.0.0.1:8082 --env build/isaac/mission.env --missions 1 --report-dir build/isaac/mission` ile tek kontrollü görev çalıştırılabilir.
+Boş kuyruklu Gazebo kabul profilinde `mission-control/web` dizininden `node tests/premium_dashboard.mjs --acceptance` ile tarayıcı regresyonu ve ekran görüntüsü alınabilir. Birleşik videoyu üretmek için tarihsel demo iş akışındaki `--record` seçeneğiyle hazırlanan gerçek Gazebo/Isaac karelerini OpenCV kurulu bir ortamda `python3 mission-control/scripts/encode_demo.py build/closure` komutuna verin. [Video kayıtları ve bütünlük kontrolü](results/v1-release/manual-preparation/video-check.json)
 
 ## Sürüm ve dağıtım hakları
 

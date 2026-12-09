@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const env = Object.fromEntries(fs.readFileSync('../.env', 'utf8').split(/\r?\n/)
+const acceptance = process.argv.includes('--acceptance');
+const env = Object.fromEntries(fs.readFileSync(acceptance ? '../../build/acceptance/profiles/gazebo/.env' : '../.env', 'utf8').split(/\r?\n/)
   .filter(line => line && !line.startsWith('#')).map(line => line.split(/=(.*)/s).slice(0, 2)));
-const base = 'http://127.0.0.1:3000';
+const base = acceptance ? 'http://127.0.0.1:3004' : 'http://127.0.0.1:3000';
 const key = env.MISSION_OPERATOR_KEY;
-const work = process.argv.includes('--record') ? '../../build/closure/gazebo-demo' : '../../build/premium-dashboard';
-const figures = process.argv.includes('--record') ? `${work}/screenshots` : '../../docs/learning/figures/v1-release/premium-dashboard';
+const work = acceptance ? '../../build/acceptance/browser' :
+  process.argv.includes('--record') ? '../../build/closure/gazebo-demo' : '../../build/premium-dashboard';
+const figures = acceptance || process.argv.includes('--record') ? `${work}/screenshots` : '../../docs/learning/figures/v1-release/premium-dashboard';
 fs.mkdirSync(figures, { recursive: true });
 fs.mkdirSync(work, { recursive: true });
 const report = { category: 'Real Edge, Gazebo RevF1, Nav2, Mission Control and PostgreSQL', checks: {}, observation: {}, error: null, passed: false };
