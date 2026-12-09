@@ -16,6 +16,7 @@
 | WSL sistem derlemesi | **BLOKE** | İki PAL paketi kurulu. Sistem önekinde `hardware_interface` ve `nav2_smac_planner` eksik. [Derleme hatası](ros-native-blocked.log) · [Kurulum](../../../v1-clean-install.md) |
 | Temiz firmware Release CTest | **17/17** | Temel commit’in kaynakları ile temiz koşu. Yerel `command_uart.c` düzenlemesi test ve commit dışında. [CTest](firmware-ctest.log) |
 | Python, .NET ve web | **Geçti** | Python compileall, CAD/manifest tutarlılığı, Docker .NET ve TypeScript/Vite derlemeleri. Actions dört CPU tabanlı işi tanımlar. |
+| GitHub Actions | **BLOKE** | İlk push’ta dört iş de GitHub hesap faturalandırma kilidi nedeniyle başlamadı. GitHub iş adımı veya derleme logu oluşturmadı. Yerel ve konteyner sonuçları yukarıda yer alır. [Actions koşusu](https://github.com/salih12s/SmartDrive/actions/runs/48333383683) |
 
 ## Isaac 105 hatası
 
