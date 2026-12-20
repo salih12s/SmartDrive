@@ -27,7 +27,7 @@ def distance(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def route(home, source, target, reservations, closed):
+def route(home, source, target, reservations, closed, *, eco=False):
     """Reserve both services and the return path before leaving home.
 
     A state includes time, so a blocked approach can wait at an earlier cell.
@@ -37,6 +37,9 @@ def route(home, source, target, reservations, closed):
     cells = (AISLES - set(closed)) | {home, source, target}
     start = (0, home, 0)
     frontier = [(0, start)]
+    # A move costs roughly three idle ticks in the battery model. At a fixed
+    # (time, position, service phase), only the path with fewer moves matters.
+    moves = {start: 0}
     parent = {start: None}
     actions = {}
     while frontier:
@@ -61,10 +64,18 @@ def route(home, source, target, reservations, closed):
             ]
         for q, j, action in options:
             nxt = t + 1, q, j
-            if nxt in parent or any(separation(p, q, a, b) < DIAMETER for a, b in reservations.get(t, ())):
+            count = moves[state] + int(q != p)
+            if nxt in parent and (not eco or moves[nxt] <= count):
+                continue
+            if any(separation(p, q, a, b) < DIAMETER for a, b in reservations.get(t, ())):
                 continue
             remaining = 0 if j == 7 else distance(q, goals[j])
             remaining += sum(distance(a, b) or 1 for a, b in zip(goals[j:], goals[j + 1 :]))
+            if eco:
+                travel = 0 if j == 7 else distance(q, goals[j])
+                travel += sum(distance(a, b) for a, b in zip(goals[j:], goals[j + 1 :]))
+                remaining += 2 * (count + travel)
+            moves[nxt] = count
             parent[nxt] = state
             actions[nxt] = action
             heappush(frontier, (t + 1 + remaining, nxt))

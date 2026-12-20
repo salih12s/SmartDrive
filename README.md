@@ -2,6 +2,16 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V6.5 · Forecasting, energy and maintenance
+
+Run `tools/v6/run.sh` and open [Analysis and maintenance](http://127.0.0.1:3009/production#analiz). With the simulation paused, enable **Otomatik sipariş** and select **30 dk ilerlet** twice. The first half hour trains the demand model. The second adds scored forecasts, robot energy use and machine condition trends.
+
+Run `tools/v6/run.sh compare` to replay four policies against identical simulated orders and outages. In this scenario, energy-aware routes plus predictive maintenance used 2.19% less robot energy and reduced summed line downtime from 33 to 11 minutes. Mean order completion time rose from 112.47 to 119.06 seconds. All policies shipped 367 units by the eight-hour cutoff and 370 after another 124 seconds. The vibration signal and failure threshold are simulated.
+
+[Turkish guide and assumptions](docs/learning/v65-optimization.md) · [Policy comparison](docs/learning/results/v65/comparison.json)
+
+![Demand forecast, battery consumption and line condition](docs/learning/figures/v65/analysis.png)
+
 ## V6.0 · Production and warehouse simulation
 
 Run `tools/v6/run.sh` with Python 3, NumPy and OpenCV. Open [Production](http://127.0.0.1:3009/production) and select **Başlat**. Try **Arıza ver** on one line, watch the other two keep working, then select **Onar**. Enable **Otomatik sipariş** for continuing demand.

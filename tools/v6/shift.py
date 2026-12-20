@@ -12,8 +12,8 @@ from planner import DIAMETER, PITCH, SECONDS
 from validate import audit, frame, require
 
 
-def run():
-    s = production.initial()
+def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None):
+    s = production.initial(eco=eco, predictive=predictive, wear=wear)
     plant = s['plant']
     lines = plant['lines']
     production.command(s, dict(action='automatic', enabled=True))
@@ -54,6 +54,8 @@ def run():
                     shipped=sum(l['shipped'] for l in lines.values()),
                 )
             )
+    if cutoff is not None:
+        cutoff(s)
     production.command(s, dict(action='automatic', enabled=False))
     for _ in range(500):
         if (
@@ -72,7 +74,14 @@ def run():
         requested == fleet['completed'] == sum(l['shipped'] for l in lines.values()), 'unfulfilled orders'
     )
     require(metrics['rejected'] == 8 and sum(l['scrap'] for l in lines.values()) == 8, 'wrong scrap count')
-    require(lines['Y']['downtime'] == 180 and lines['Z']['downtime'] == 120, 'downtime mismatch')
+    machines = plant['analysis']['machines']
+    require(
+        machines['Y']['counts']['fault'] * SECONDS == 180
+        and machines['Z']['counts']['fault'] * SECONDS == 120,
+        'downtime mismatch',
+    )
+    if collect is not None:
+        collect(s)
     require(
         all(l['supplied'] == l['stock'] + l['shipped'] + l['scrap'] for l in lines.values()), 'lost material'
     )

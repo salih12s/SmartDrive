@@ -118,7 +118,14 @@ def command(s, body):
         raise ValueError('Geçersiz işlem')
 
 
-def assign(s, optimized, table, stopped):
+def route_wh(path):
+    battery = Battery(100)
+    for _, _, action in path:
+        battery.consume(SECONDS, PITCH / SECONDS if action == 'move' else 0, arm=action in ('load', 'unload'))
+    return Battery.capacity - battery.wh
+
+
+def assign(s, optimized, table, stopped, eco):
     available = []
     for r in s['robots']:
         if r['path']:
@@ -149,9 +156,13 @@ def assign(s, optimized, table, stopped):
                     DOCKS[job['target']],
                     table,
                     [tuple(p) for p in s['closed']],
+                    eco=eco,
                 )
                 if path:
-                    cost = len(path) + 0.2 * sum(p[2] == 'wait' for p in path)
+                    if eco:
+                        cost = (round(route_wh(path), 8), len(path), -r['wh'])
+                    else:
+                        cost = len(path) + 0.2 * sum(p[2] == 'wait' for p in path)
                     choices.append((cost, job['id'], r['delivered'], r['name'], job, r, path))
                     if not optimized:
                         break
@@ -161,16 +172,18 @@ def assign(s, optimized, table, stopped):
         pending.remove(job)
         available.remove(robot)
         reserve(table, robot['pos'], path)
+        if eco:
+            job['planned_wh'] = round(route_wh(path), 5)
         job.update(robot=robot['name'], started=s['tick'], state='assigned')
         robot.update(path=path, job=job['id'], mode='pickup')
         event(s, 'assigned', robot, job)
 
 
-def step(s, optimized=True, *, traffic=None, stopped=()):
+def step(s, optimized=True, *, traffic=None, stopped=(), eco=False):
     if not s['running']:
         return
     traffic = traffic or {}
-    assign(s, optimized, {t: list(paths) for t, paths in traffic.items()}, stopped)
+    assign(s, optimized, {t: list(paths) for t, paths in traffic.items()}, stopped, eco)
     robots = s['robots']
     for i, r in enumerate(robots):
         a = tuple(r['pos'])

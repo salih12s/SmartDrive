@@ -1,0 +1,91 @@
+{
+  "duration_s": 28800,
+  "policies": {
+    "standard": {
+      "forecast": {
+        "windows": 90,
+        "mae": 0.448,
+        "last_window_mae": 0.733
+      },
+      "shipped_at_8h": 367,
+      "units_at_8h": 368,
+      "energy_wh": 806.95,
+      "wh_per_unit": 2.181,
+      "mean_order_s": 112.47,
+      "services": 0,
+      "wear_failures": 14,
+      "line_downtime_s": 1980,
+      "orders": 238,
+      "shipped": 370,
+      "drain_s": 124,
+      "min_gap_m": 1.25,
+      "charges": 22,
+      "distance_m": 6410.0
+    },
+    "eco": {
+      "forecast": {
+        "windows": 90,
+        "mae": 0.448,
+        "last_window_mae": 0.733
+      },
+      "shipped_at_8h": 367,
+      "units_at_8h": 368,
+      "energy_wh": 789.25,
+      "wh_per_unit": 2.133,
+      "mean_order_s": 124.47,
+      "services": 0,
+      "wear_failures": 14,
+      "line_downtime_s": 1980,
+      "orders": 238,
+      "shipped": 370,
+      "drain_s": 124,
+      "min_gap_m": 1.25,
+      "charges": 21,
+      "distance_m": 6135.0
+    },
+    "predictive": {
+      "forecast": {
+        "windows": 90,
+        "mae": 0.448,
+        "last_window_mae": 0.733
+      },
+      "shipped_at_8h": 367,
+      "units_at_8h": 368,
+      "energy_wh": 806.95,
+      "wh_per_unit": 2.181,
+      "mean_order_s": 107.04,
+      "services": 15,
+      "wear_failures": 0,
+      "line_downtime_s": 660,
+      "orders": 238,
+      "shipped": 370,
+      "drain_s": 124,
+      "min_gap_m": 1.25,
+      "charges": 22,
+      "distance_m": 6410.0
+    },
+    "combined": {
+      "forecast": {
+        "windows": 90,
+        "mae": 0.448,
+        "last_window_mae": 0.733
+      },
+      "shipped_at_8h": 367,
+      "units_at_8h": 368,
+      "energy_wh": 789.25,
+      "wh_per_unit": 2.133,
+      "mean_order_s": 119.06,
+      "services": 15,
+      "wear_failures": 0,
+      "line_downtime_s": 660,
+      "orders": 238,
+      "shipped": 370,
+      "drain_s": 124,
+      "min_gap_m": 1.25,
+      "charges": 21,
+      "distance_m": 6135.0
+    }
+  },
+  "saved_wh_pct": 2.19,
+  "downtime_reduction_pct": 66.67
+}

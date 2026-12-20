@@ -1,0 +1,203 @@
+#analysis[hidden],
+#operations[hidden] {
+  display: none;
+}
+#analysis {
+  display: grid;
+  gap: 16px;
+}
+.settings,
+.health-heading,
+.chart-key,
+#forecast,
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.settings {
+  padding: 12px 18px;
+}
+.settings label {
+  color: var(--text);
+  font-size: 13px;
+}
+#analysis button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.trends,
+.kpis,
+#machines {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+}
+.kpis {
+  grid-template-columns: repeat(5, 1fr);
+}
+#machines {
+  grid-template-columns: repeat(3, 1fr);
+}
+#machines section,
+.trends section {
+  display: flex;
+  flex-direction: column;
+}
+.health-heading,
+#forecast,
+.signal {
+  justify-content: space-between;
+}
+.health-heading {
+  margin-top: 8px;
+}
+#machines .bar b {
+  font-size: 12px;
+}
+.warn {
+  color: #ffbd7b;
+}
+.measure {
+  padding: 12px 18px 5px;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+.measure span {
+  color: var(--muted);
+}
+#machines button {
+  margin: 14px 18px;
+}
+#energy {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  flex: 1;
+}
+#energy .cell {
+  height: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #25364a;
+  margin: 9px 0 5px;
+}
+#energy .cell div {
+  height: 100%;
+}
+.signal {
+  height: 54px;
+}
+.signal strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 4px;
+}
+.signal svg {
+  width: 52%;
+  height: 45px;
+}
+.chart-key {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px 18px 0;
+}
+.chart-key span:before {
+  content: '';
+  background: var(--blue);
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.chart-key span:nth-child(2):before {
+  border-radius: 50%;
+  background: var(--mint);
+}
+.chart-key small {
+  margin-left: auto;
+}
+#chart {
+  width: 100%;
+  padding: 8px 12px;
+  margin: auto 0;
+}
+#chart text {
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+  text-anchor: middle;
+  fill: #acbfd9;
+}
+#forecast {
+  background: #19293a;
+  padding: 15px 18px;
+  color: #b2c8e2;
+  font-size: 13px;
+}
+#forecast b {
+  color: var(--mint);
+}
+@media (max-width: 1080px) {
+  .settings,
+  .health-heading {
+    gap: 12px;
+  }
+  .trends {
+    grid-template-columns: 1fr 340px;
+  }
+  .measure .line {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 930px) {
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #machines,
+  .trends {
+    grid-template-columns: 1fr;
+  }
+  .settings .spacer {
+    display: none;
+  }
+  #analysis .signal svg {
+    max-width: 200px;
+  }
+  .heading .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 650px) {
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpis .metric {
+    grid-column: auto;
+  }
+  .settings {
+    display: grid;
+    gap: 11px;
+  }
+  .chart-key,
+  #forecast {
+    gap: 8px;
+  }
+  .chart-key small {
+    margin-left: 0;
+  }
+  #analysis .metric strong {
+    font-size: 18px;
+  }
+  #analysis .metric:last-child {
+    grid-column: 1/-1;
+  }
+}

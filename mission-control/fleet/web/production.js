@@ -92,8 +92,13 @@ function initFloor(s) {
     .join('');
 }
 
-function mode(l) {
+function mode(l, machine) {
   if (l.fault) return ['fault', 'Arıza · ' + l.downtime + ' sn'];
+  if (machine.stop)
+    return [
+      'blocked',
+      (machine.stop === 'service' ? 'Bakım' : 'Onarım') + ' · ' + machine.remaining_s + ' sn',
+    ];
   if (l.rack === state.rack_limit && l.belt[2]) return ['blocked', 'Raf dolu'];
   if (l.belt[1]) return ['active', 'İşleniyor · ' + 4 * l.remaining + ' sn'];
   if (l.belt.some(Boolean) || l.queue.length) return ['active', 'Bant çalışıyor'];
@@ -103,7 +108,7 @@ function mode(l) {
 }
 
 function equipment(name, l, i) {
-  const [status, label] = mode(l);
+  const [status, label] = mode(l, state.insights.machines[name]);
   const article = $('line' + name);
   article.dataset.mode = status;
   article.querySelector('h3 span').textContent =
@@ -149,6 +154,7 @@ function paint(s) {
   if (!state) initFloor(s);
   const previous = state;
   state = s;
+  if (!$('analysis').hidden) showInsights(s);
   $('clock').textContent = time(s.clock);
   $('shift').textContent = s.shift === 'day' ? 'Gündüz vardiyası' : 'Gece vardiyası';
   $('connect').textContent = 'Bağlı';
@@ -176,7 +182,8 @@ function paint(s) {
     !previous ||
     previous.tick !== s.tick ||
     previous.running !== s.running ||
-    JSON.stringify(previous.lines) !== JSON.stringify(s.lines)
+    JSON.stringify(previous.lines) !== JSON.stringify(s.lines) ||
+    JSON.stringify(previous.insights.machines) !== JSON.stringify(s.insights.machines)
   ) {
     $('equipment').innerHTML = names.map((name, i) => equipment(name, s.lines[name], i)).join('');
     $('routes').innerHTML = s.robots
@@ -198,9 +205,11 @@ function paint(s) {
         ? 'Tamamlandı'
         : l.fault
           ? 'Arıza'
-          : o.pending === o.qty
-            ? 'Sırada'
-            : 'Üretimde';
+          : s.insights.machines[o.line].stop
+            ? 'Bakım'
+            : o.pending === o.qty
+              ? 'Sırada'
+              : 'Üretimde';
       return `<tr><td>#${o.id}</td><td>${o.line}</td><td>${['Normal', 'Yüksek', 'Acil'][o.priority]}</td><td>${o.done} / ${o.qty}</td><td class="${o.finished ? 'good' : l.fault ? 'bad' : ''}">${label}</td></tr>`;
     })
     .join('');
@@ -244,6 +253,7 @@ async function request(body) {
     $('connect').textContent = 'Bağlantı yok';
     $('connect').style.removeProperty('--dot');
     $('run').disabled = true;
+    if (!$('analysis').hidden) $('skip-hint').textContent = 'Bağlantı yok';
     if (body) warn('Komut sonucu alınamadı. Kayıtları kontrol edin.');
   } finally {
     if (body) busy = false;
@@ -270,4 +280,5 @@ async function poll() {
   await request();
   setTimeout(poll, 220);
 }
+setupInsights(request, () => state);
 poll();

@@ -11,6 +11,7 @@ import threading
 import time
 
 import engine
+import insights
 import production
 from planner import AISLES, DOCKS, SECONDS
 
@@ -44,6 +45,8 @@ class Control:
         self.db.execute('CREATE TABLE IF NOT EXISTS factory (id INTEGER PRIMARY KEY, data TEXT NOT NULL)')
         row = self.db.execute('SELECT data FROM factory WHERE id=?', (self.record,)).fetchone()
         self.state = json.loads(row[0]) if row else self.sim.initial()
+        if plant:
+            insights.initialize(self.state)
         self.state['running'] = False  # operator must explicitly resume after restart
         self.error = None
         self.save()
@@ -168,6 +171,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(path.read_bytes())
         assets = {
             '/production': ('production.html', 'text/html'),
+            '/insights.js': ('insights.js', 'text/javascript'),
+            '/insights.css': ('insights.css', 'text/css'),
             '/production.js': ('production.js', 'text/javascript'),
             '/production.css': ('production.css', 'text/css'),
             '/twin': ('twin.html', 'text/html'),
@@ -223,7 +228,7 @@ def serve(path, port, interval, twin=Path('build/v5')):
     ]
     for thread in threads:
         thread.start()
-    print(f'Mission Control V6 · http://127.0.0.1:{server.server_port}/production', flush=True)
+    print(f'Mission Control V6.5 · http://127.0.0.1:{server.server_port}/production', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

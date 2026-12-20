@@ -2,6 +2,7 @@
 
 from collections import Counter
 import engine
+import insights
 from planner import HORIZON, SECONDS
 
 RECIPES = {'X': ('A', 4), 'Y': ('B', 6), 'Z': ('C', 5)}
@@ -63,7 +64,7 @@ def order(s, line, qty, priority=0, defect=False):
     log(s, f'#{item["id"]} · {line} hattına {qty} adet sipariş')
 
 
-def initial():
+def initial(*, eco=True, predictive=True, wear=True):
     s = engine.initial()
     s['plant'] = dict(
         lines={
@@ -94,6 +95,7 @@ def initial():
     )
     for name in RECIPES:
         order(s, name, 2)
+    insights.initialize(s, eco=eco, predictive=predictive, wear=wear)
     return s
 
 
@@ -117,8 +119,21 @@ def command(s, body):
     name = body.get('line')
     if action in ('pause', 'start'):
         engine.command(s, body)
+    elif action == 'advance':
+        if s['running']:
+            raise ValueError('Hızlı ilerletmek için önce simülasyonu duraklatın')
+        s['running'] = True
+        try:
+            for _ in range(6 * insights.WINDOW):
+                step(s)
+        finally:
+            s['running'] = False
     elif action == 'order':
         order(s, name, body.get('qty'), body.get('priority', 0), body.get('defect', False))
+    elif action in ('eco', 'predictive') and type(body.get('enabled')) == bool:
+        plant[action] = body['enabled']
+        label = 'Enerji önceliği' if action == 'eco' else 'Kestirimci bakım'
+        log(s, label + (' açıldı' if body['enabled'] else ' kapatıldı'))
     elif action in ('automatic', 'logistics') and type(body.get('enabled')) == bool:
         plant[action] = body['enabled']
         if action == 'automatic':
@@ -128,7 +143,11 @@ def command(s, body):
                 line['refill'] = None
     elif name in tuple(RECIPES):
         line = plant['lines'][name]
-        if action in ('fault', 'repair') and line['fault'] != (action == 'fault'):
+        machine = plant['analysis']['machines'][name]
+        if action == 'service' and not line['fault'] and not machine['stop']:
+            insights.service(machine, 'service')
+            log(s, name + ' · Manuel bakım başlatıldı')
+        elif action in ('fault', 'repair') and line['fault'] != (action == 'fault'):
             line['fault'] = action == 'fault'
             log(s, name + (' · Arıza nedeniyle durdu' if line['fault'] else ' · Onarım tamamlandı'))
         elif action == 'supply' and line['stock'] < RAW_LIMIT:
@@ -152,6 +171,7 @@ def allocate(s):
         while (
             o['pending']
             and not line['fault']
+            and not plant['analysis']['machines'][o['line']]['stop']
             and line['stock']
             and line['inbound'] + len(line['queue']) < BUFFER
         ):
@@ -167,7 +187,12 @@ def allocate(s):
 
 def advance(s, name, line):
     """Advance downstream first. The middle position is the processing machine."""
-    if line['fault']:
+    analysis = s['plant']['analysis']
+    machine = analysis['machines'][name]
+    advance_belt, message = insights.station_tick(line, machine, analysis['wear'], RACK_LIMIT)
+    if message:
+        log(s, name + ' · ' + message)
+    if not advance_belt:
         line['downtime'] += SECONDS
         return
     belt = line['belt']
@@ -202,7 +227,19 @@ def step(s):
         order(s, tuple(RECIPES)[n % 3], 1 + (n // 3) % 2, int(n % 5 == 4))
         plant['generated'] += 1
         plant['next_order'] = tick + (20 if shift(tick) == 'day' else 32)
+    analysis = plant['analysis']
     for name, line in plant['lines'].items():
+        m = analysis['machines'][name]
+        if (
+            plant['predictive']
+            and not line['fault']
+            and not m['stop']
+            and m['left'] is not None
+            and m['left'] <= insights.WARNING
+            and (not line['remaining'] or m['left'] <= 2)
+        ):
+            insights.service(m, 'service')
+            log(s, name + ' · Titreşim eğilimine göre bakım başlatıldı')
         if plant['logistics']:
             if line['stock'] <= 2 and line['refill'] is None:
                 line['refill'] = tick + 8
@@ -212,8 +249,10 @@ def step(s):
                 ship(s, name, line)
     allocate(s)
     active = {r['job'] for r in s['robots'] if r['job']}
-    stopped = {k for k, v in plant['lines'].items() if v['fault']}
-    engine.step(s, traffic=reservations(tick), stopped=stopped)
+    stopped = {k for k, v in plant['lines'].items() if v['fault'] or analysis['machines'][k]['stop']}
+    engine.step(s, traffic=reservations(tick), stopped=stopped, eco=plant['eco'])
+    if (s['tick'] - analysis['start']) % insights.WINDOW == 0:
+        insights.close_window(s, shift(s['tick'] - insights.WINDOW) == 'night', shift(s['tick']) == 'night')
     if shift(tick) != shift(s['tick']):
         log(s, 'Gece vardiyası başladı' if shift(s['tick']) == 'night' else 'Gündüz vardiyası başladı')
     for name, line in plant['lines'].items():
@@ -284,7 +323,8 @@ def audit(s):
 def view(s):
     plant = s['plant']
     return dict(
-        **plant,
+        **{k: v for k, v in plant.items() if k != 'analysis'},
+        insights=insights.report(s),
         tick=s['tick'],
         running=s['running'],
         robots=s['robots'],
