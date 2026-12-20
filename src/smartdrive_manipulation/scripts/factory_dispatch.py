@@ -75,7 +75,7 @@ class GazeboShift(Shift):
             raise RuntimeError('unexpected contact during transfer')
         if pickup:
             self.pick = self.stop
-            return dict(center=self.pick['vision']['center_m'], tick=self.pick['end_tick'])
+            return dict(center=self.pick['vision']['center_m'], tick=self.pick['end_tick'], vision=self.pick['vision'])
         if not audit_load(rows, self.pick, self.stop, self.cursor[0]):
             raise RuntimeError('loaded transit audit failed')
         self.cursor = self.stop['end_tick'] // 20, (self.out / 'trace.csv').stat().st_size

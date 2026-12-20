@@ -214,7 +214,11 @@ def handle(nav, arm, names, camera, calibration, report, frame, reject, cursor=(
         outside = ((abs(u+.5-intrinsics[2])*scale > .38*intrinsics[0]) |
                    (abs(v+.5-intrinsics[5])*scale > .18*intrinsics[4]))
         image = (np.where(outside[..., None], np.uint8(0), rgb), depth, intrinsics)
-        report['vision'] = rgbd.locate(*image, pose, *calibration[1:], zone=(x+.08, x+.28, y+.43, y+.62))
+        locate = rgbd.locate
+        if os.environ.get('SMARTDRIVE_VISION') == 'learned':
+            from workpiece import detect
+            locate = detect
+        report['vision'] = locate(*image, pose, *calibration[1:], zone=(x+.08, x+.28, y+.43, y+.62))
         target = report['vision']['center_m']
     else:
         target = (x+.16, y+.54, .704)

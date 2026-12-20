@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartDrive · Filo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/fleet.css" />
+    <script defer src="/fleet.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M4 10 16 3 28 10 16 17Z M4 16 16 23 28 16 M4 22 16 29 28 22" /></svg
+        >SmartDrive
+      </div>
+      <span class="crumb">Mission Control</span><span class="version">V4.0</span>
+      <div class="spacer"></div>
+      <span id="connect">Bağlanıyor</span><span class="clock" id="clock">00:00:00</span>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">FABRİKA 01 &nbsp; / &nbsp; SİMÜLASYON</div>
+          <h1>Filo operasyonları</h1>
+        </div>
+        <div class="actions">
+          <a href="/jobs.csv" download="vardiya.csv">↓ &nbsp;CSV indir</a
+          ><button class="primary" id="run" disabled>Başlat</button>
+        </div>
+      </div>
+      <div role="alert" id="alert" hidden></div>
+      <section id="metrics" aria-label="Üretim göstergeleri"></section>
+      <div class="layout">
+        <section class="panel map">
+          <div class="bar">
+            <h2>Canlı saha</h2>
+            <span class="pill" id="status"></span><button id="lane">Orta koridoru kapat</button>
+          </div>
+          <svg
+            id="plant"
+            viewBox="0 0 800 418"
+            role="img"
+            aria-label="Üç robotun konumları, şarj yuvaları ve istasyonlar"
+          ></svg>
+          <div class="legend">
+            <span><b></b> Robot</span><span><b></b> Yük</span><span><b></b> Rezerve rota</span
+            ><span id="min"></span>
+          </div>
+        </section>
+        <aside>
+          <section class="panel robots">
+            <div class="bar">
+              <h2>Robotlar</h2>
+              <small>RevF1</small>
+            </div>
+            <div id="robots"></div>
+          </section>
+          <section class="panel">
+            <div class="bar"><h2>Taşıma emri</h2></div>
+            <form id="form">
+              <label
+                >Kaynak<select name="source">
+                  <option>A</option>
+                  <option>B</option>
+                  <option>C</option>
+                </select></label
+              >
+              <label
+                >Hedef<select name="target">
+                  <option value="Z">Z</option>
+                  <option>X</option>
+                  <option>Y</option>
+                </select></label
+              >
+              <label
+                >Öncelik<select name="priority">
+                  <option value="0">Normal</option>
+                  <option value="1">Yüksek</option>
+                  <option value="2">Acil</option>
+                </select></label
+              >
+              <label
+                >Görüntü örneği<select name="sample">
+                  <option value="normal">Standart</option>
+                  <option value="defect">Yanlış parça</option>
+                </select></label
+              >
+              <button class="primary">＋ &nbsp; Kuyruğa ekle</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+      <section class="panel log">
+        <div class="bar">
+          <nav aria-label="Kayıtlar">
+            <button data-tab="jobs" class="selected">İş emirleri</button
+            ><button data-tab="events">Olaylar</button><button data-tab="stats">Analiz</button>
+          </nav>
+          <span id="summary"></span>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <footer>SmartDrive &nbsp; / &nbsp; Filo simülasyonu <span>1 adım = 4 saniye</span></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+"""Local V4 Mission Control simulator. No ROS, serial or hardware commands."""
+
+import argparse
+import csv
+import io
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import sqlite3
+import threading
+
+import engine
+from planner import AISLES, DOCKS, SECONDS
+
+WEB = Path(__file__).parent / 'web'
+
+
+class Control:
+    def __init__(self, path):
+        self.lock = threading.Lock()
+        self.db = sqlite3.connect(path, check_same_thread=False)
+        self.db.execute('CREATE TABLE IF NOT EXISTS factory (id INTEGER PRIMARY KEY, data TEXT NOT NULL)')
+        row = self.db.execute('SELECT data FROM factory WHERE id=1').fetchone()
+        self.state = json.loads(row[0]) if row else engine.initial()
+        self.state['running'] = False  # operator must explicitly resume after restart
+        self.error = None
+        self.save()
+
+    def save(self):
+        with self.db:
+            self.db.execute('REPLACE INTO factory VALUES (1,?)', (json.dumps(self.state, allow_nan=False),))
+
+    def update(self, body=None):
+        with self.lock:
+            if body is None and not self.state['running']:
+                return
+            if self.error:
+                raise ValueError(self.error)
+            try:
+                if body is not None:
+                    engine.command(self.state, body)
+                else:
+                    engine.step(self.state)
+                    if all(
+                        not r['path'] and r['mode'] == 'idle' and r['wh'] >= engine.Battery.reserve
+                        for r in self.state['robots']
+                    ) and not any(j['state'] == 'queued' for j in self.state['jobs']):
+                        self.state['running'] = False
+                self.save()
+            except Exception as exc:
+                self.state = json.loads(self.db.execute('SELECT data FROM factory WHERE id=1').fetchone()[0])
+                if body is None or not isinstance(exc, ValueError):
+                    self.state['running'] = False
+                    self.error = 'Simülasyon durdu. Kayıtları inceleyin.'
+                raise
+
+    def view(self):
+        with self.lock:
+            return json.dumps(
+                dict(
+                    **self.state,
+                    metrics=engine.metrics(self.state),
+                    aisles=sorted(AISLES),
+                    docks=DOCKS,
+                    error=self.error,
+                ),
+                allow_nan=False,
+            ).encode()
+
+    def export(self):
+        buf = io.StringIO()
+        with self.lock:
+            writer = csv.DictWriter(
+                buf,
+                fieldnames=[
+                    'id',
+                    'source',
+                    'target',
+                    'priority',
+                    'state',
+                    'robot',
+                    'created_s',
+                    'started_s',
+                    'finished_s',
+                    'confidence',
+                ],
+                extrasaction='ignore',
+            )
+            writer.writeheader()
+            for job in self.state['jobs']:
+                times = {
+                    key + '_s': job[key] * SECONDS for key in ('created', 'started', 'finished') if key in job
+                }
+                writer.writerow(dict(**job, **times, confidence=job.get('vision', {}).get('confidence')))
+        return buf.getvalue().encode()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def reply(self, content, kind='application/json', code=200):
+        self.send_response(code)
+        self.send_header('Content-Type', kind + '; charset=utf-8')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', str(len(content)))
+        self.send_header(
+            'Content-Security-Policy',
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+        )
+        self.end_headers()
+        self.wfile.write(content)
+
+    def do_GET(self):
+        if self.path == '/api/state':
+            return self.reply(self.server.control.view())
+        if self.path == '/jobs.csv':
+            return self.reply(self.server.control.export(), 'text/csv')
+        assets = {
+            '/': ('index.html', 'text/html'),
+            '/fleet.css': ('fleet.css', 'text/css'),
+            '/fleet.js': ('fleet.js', 'text/javascript'),
+        }
+        if self.path not in assets:
+            return self.send_error(404)
+        name, mime = assets[self.path]
+        self.reply((WEB / name).read_bytes(), mime)
+
+    def do_POST(self):
+        if self.path != '/api/command':
+            return self.send_error(404)
+        if (
+            self.headers.get('Host')
+            not in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}')
+            or self.headers.get('X-SmartDrive') != 'fleet'
+            or self.headers.get_content_type() != 'application/json'
+        ):
+            return self.send_error(403)
+        try:
+            n = int(self.headers.get('Content-Length', 0))
+            if not 0 < n <= 2048:
+                raise ValueError('Geçersiz istek boyutu')
+            body = json.loads(self.rfile.read(n))
+            if not isinstance(body, dict):
+                raise ValueError('Geçersiz istek')
+            self.server.control.update(body)
+            self.reply(self.server.control.view())
+        except ValueError as exc:
+            self.reply(json.dumps(dict(error=str(exc))).encode(), code=400)
+
+
+def serve(path, port, interval):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    server.control = Control(path)
+    stop = threading.Event()
+
+    def worker():
+        while not stop.wait(interval):
+            server.control.update()
+
+    thread = threading.Thread(target=worker, daemon=True)
+    thread.start()
+    print(f'Mission Control V4 · http://127.0.0.1:{server.server_port}', flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop.set()
+        thread.join()
+        server.server_close()
+        server.control.db.close()
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--db', type=Path, default=Path('build/v4/fleet.sqlite3'))
+    p.add_argument('--port', type=int, default=3009)
+    p.add_argument('--interval', type=float, default=0.65, help='Wall seconds per 4 s simulation tick')
+    args = p.parse_args()
+    if not 0.02 <= args.interval <= 10:
+        p.error('interval must be 0.02–10')
+    serve(args.db, args.port, args.interval)

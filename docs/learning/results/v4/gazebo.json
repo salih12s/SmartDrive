@@ -1,0 +1,93 @@
+{
+  "engine": "Gazebo Harmonic",
+  "model": "RevF1",
+  "samples": 7291,
+  "seconds": 145.82,
+  "contacts": 0,
+  "results": [
+    {
+      "event": "result",
+      "jobs": 0,
+      "commandId": "0-pickup",
+      "missionId": "1",
+      "station": "A",
+      "status": "LOADED",
+      "center": [
+        0.21354792623095964,
+        -1.0945742394141387,
+        0.703999997138977
+      ],
+      "tick": 34980,
+      "vision": {
+        "center_m": [
+          0.21354792623095964,
+          -1.0945742394141387,
+          0.703999997138977
+        ],
+        "top_box_px": [
+          410,
+          221,
+          31,
+          31
+        ],
+        "top_depth_m": 0.722000002861023,
+        "confidence": 0.997715,
+        "model": "rgbd-qda-v1"
+      }
+    },
+    {
+      "event": "result",
+      "jobs": 1,
+      "commandId": "0-dropoff",
+      "missionId": "1",
+      "station": "B",
+      "status": "DELIVERED",
+      "error_mm": 0.518,
+      "travel_m": 5.921,
+      "lift_mm": 111.376,
+      "tick": 92020
+    },
+    {
+      "event": "result",
+      "jobs": 1,
+      "commandId": "1-pickup",
+      "missionId": "2",
+      "station": "B",
+      "status": "LOADED",
+      "center": [
+        1.9402174091641111,
+        2.939765366048349,
+        0.7039997587203979
+      ],
+      "tick": 103020,
+      "vision": {
+        "center_m": [
+          1.9402174091641111,
+          2.939765366048349,
+          0.7039997587203979
+        ],
+        "top_box_px": [
+          407,
+          231,
+          32,
+          31
+        ],
+        "top_depth_m": 0.722000241279602,
+        "confidence": 0.997715,
+        "model": "rgbd-qda-v1"
+      }
+    },
+    {
+      "event": "result",
+      "jobs": 2,
+      "commandId": "1-dropoff",
+      "missionId": "2",
+      "station": "C",
+      "status": "DELIVERED",
+      "error_mm": 0.694,
+      "travel_m": 4.115,
+      "lift_mm": 111.385,
+      "tick": 145820
+    }
+  ]
+}

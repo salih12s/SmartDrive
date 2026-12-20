@@ -2,6 +2,16 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V4.0 · Three-robot fleet
+
+Start `python3 mission-control/fleet/server.py` with NumPy and OpenCV installed and open [Mission Control V4](http://127.0.0.1:3009). Queue transfers from A/B/C to X/Y/Z. Try a wrong part or close the central aisle before starting. The local Python and SQLite simulator reserves time slots for pickup, delivery and return to three dedicated charge bays.
+
+![Three RevF1 robots with reserved routes in Mission Control V4](docs/learning/figures/v4/fleet.png)
+
+Across ten simulated order sets, the scheduler delivered 1,200 accepted parts, rejected 60 and reduced total simulated shift time by 14.76% compared with first-available dispatch. The lane simulation, the Isaac Sim articulation test and the two Gazebo RGB-D transfers are separate experiments. The generated USD timeline replays the fleet positions and load indicators.
+
+[Turkish setup and scope](docs/learning/v4-fleet.md) · [Scheduling comparison](docs/learning/results/v4/fleet.json) · [Isaac mechanics](docs/learning/results/v4/mechanics.json) · [Gazebo vision](docs/learning/results/v4/gazebo.json)
+
 ## V3.0 · Factory operations
 
 Queue A/B/C transfers in Mission Control. The pickup follows the same 80 g workpiece across jobs. The robot checks its energy reserve before pickup and can visit charger D. Each simulator keeps one world running throughout the session.

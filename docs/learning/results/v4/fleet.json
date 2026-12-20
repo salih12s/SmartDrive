@@ -1,0 +1,453 @@
+{
+  "orders_per_run": 126,
+  "totals": {
+    "first_available": {
+      "seconds": 57876,
+      "completed": 1200,
+      "rejected": 60,
+      "distance_m": 25765.0,
+      "consumed_wh": 3123.12,
+      "waiting_s": 4604
+    },
+    "route_cost": {
+      "seconds": 49336,
+      "completed": 1200,
+      "rejected": 60,
+      "distance_m": 23052.5,
+      "consumed_wh": 2826.93,
+      "waiting_s": 2712
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "first_available": {
+        "seconds": 5792,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 74.59,
+        "cycle_s": 66.17,
+        "utilization": 61.92,
+        "distance_m": 2585.0,
+        "loaded_m": 920.0,
+        "consumed_wh": 313.3,
+        "charges": 8,
+        "waiting_s": 472,
+        "closest_m": 1.25,
+        "by_robot": [
+          38,
+          44,
+          38
+        ]
+      },
+      "route_cost": {
+        "seconds": 5164,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 83.66,
+        "cycle_s": 61.33,
+        "utilization": 63.9,
+        "distance_m": 2370.0,
+        "loaded_m": 917.5,
+        "consumed_wh": 289.59,
+        "charges": 7,
+        "waiting_s": 300,
+        "closest_m": 1.25,
+        "by_robot": [
+          38,
+          45,
+          37
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "first_available": {
+        "seconds": 5820,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 74.23,
+        "cycle_s": 65.8,
+        "utilization": 61.35,
+        "distance_m": 2572.5,
+        "loaded_m": 917.5,
+        "consumed_wh": 311.94,
+        "charges": 8,
+        "waiting_s": 464,
+        "closest_m": 1.25,
+        "by_robot": [
+          39,
+          42,
+          39
+        ]
+      },
+      "route_cost": {
+        "seconds": 5008,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 86.26,
+        "cycle_s": 60.57,
+        "utilization": 65.76,
+        "distance_m": 2360.0,
+        "loaded_m": 907.5,
+        "consumed_wh": 288.7,
+        "charges": 6,
+        "waiting_s": 312,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          46,
+          34
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "first_available": {
+        "seconds": 5696,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 75.84,
+        "cycle_s": 62.53,
+        "utilization": 61.63,
+        "distance_m": 2552.5,
+        "loaded_m": 890.0,
+        "consumed_wh": 308.68,
+        "charges": 8,
+        "waiting_s": 348,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          40,
+          40
+        ]
+      },
+      "route_cost": {
+        "seconds": 4784,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 90.3,
+        "cycle_s": 58.23,
+        "utilization": 65.72,
+        "distance_m": 2242.5,
+        "loaded_m": 875.0,
+        "consumed_wh": 275.97,
+        "charges": 6,
+        "waiting_s": 240,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          43,
+          37
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "first_available": {
+        "seconds": 5704,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 75.74,
+        "cycle_s": 63.63,
+        "utilization": 61.83,
+        "distance_m": 2550.0,
+        "loaded_m": 877.5,
+        "consumed_wh": 309.02,
+        "charges": 8,
+        "waiting_s": 404,
+        "closest_m": 1.25,
+        "by_robot": [
+          38,
+          43,
+          39
+        ]
+      },
+      "route_cost": {
+        "seconds": 4796,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 90.08,
+        "cycle_s": 57.97,
+        "utilization": 66.25,
+        "distance_m": 2262.5,
+        "loaded_m": 850.0,
+        "consumed_wh": 278.39,
+        "charges": 6,
+        "waiting_s": 276,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          45,
+          35
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "first_available": {
+        "seconds": 5760,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 75.0,
+        "cycle_s": 64.7,
+        "utilization": 61.74,
+        "distance_m": 2555.0,
+        "loaded_m": 887.5,
+        "consumed_wh": 310.29,
+        "charges": 8,
+        "waiting_s": 476,
+        "closest_m": 1.25,
+        "by_robot": [
+          37,
+          41,
+          42
+        ]
+      },
+      "route_cost": {
+        "seconds": 4820,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 89.63,
+        "cycle_s": 59.1,
+        "utilization": 66.47,
+        "distance_m": 2295.0,
+        "loaded_m": 887.5,
+        "consumed_wh": 281.45,
+        "charges": 6,
+        "waiting_s": 252,
+        "closest_m": 1.25,
+        "by_robot": [
+          42,
+          42,
+          36
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "first_available": {
+        "seconds": 5732,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 75.37,
+        "cycle_s": 63.43,
+        "utilization": 61.48,
+        "distance_m": 2550.0,
+        "loaded_m": 857.5,
+        "consumed_wh": 308.93,
+        "charges": 8,
+        "waiting_s": 396,
+        "closest_m": 1.25,
+        "by_robot": [
+          41,
+          40,
+          39
+        ]
+      },
+      "route_cost": {
+        "seconds": 4732,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 91.29,
+        "cycle_s": 58.1,
+        "utilization": 66.22,
+        "distance_m": 2237.5,
+        "loaded_m": 855.0,
+        "consumed_wh": 275.3,
+        "charges": 6,
+        "waiting_s": 224,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          43,
+          37
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "first_available": {
+        "seconds": 5880,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 73.47,
+        "cycle_s": 65.93,
+        "utilization": 62.11,
+        "distance_m": 2645.0,
+        "loaded_m": 937.5,
+        "consumed_wh": 319.45,
+        "charges": 8,
+        "waiting_s": 476,
+        "closest_m": 1.25,
+        "by_robot": [
+          39,
+          41,
+          40
+        ]
+      },
+      "route_cost": {
+        "seconds": 5360,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 80.6,
+        "cycle_s": 60.2,
+        "utilization": 61.57,
+        "distance_m": 2390.0,
+        "loaded_m": 925.0,
+        "consumed_wh": 290.95,
+        "charges": 7,
+        "waiting_s": 236,
+        "closest_m": 1.25,
+        "by_robot": [
+          41,
+          45,
+          34
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "first_available": {
+        "seconds": 5792,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 74.59,
+        "cycle_s": 64.67,
+        "utilization": 62.06,
+        "distance_m": 2585.0,
+        "loaded_m": 915.0,
+        "consumed_wh": 313.55,
+        "charges": 8,
+        "waiting_s": 496,
+        "closest_m": 1.25,
+        "by_robot": [
+          40,
+          40,
+          40
+        ]
+      },
+      "route_cost": {
+        "seconds": 4940,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 87.45,
+        "cycle_s": 59.83,
+        "utilization": 65.13,
+        "distance_m": 2287.5,
+        "loaded_m": 895.0,
+        "consumed_wh": 281.36,
+        "charges": 6,
+        "waiting_s": 316,
+        "closest_m": 1.25,
+        "by_robot": [
+          41,
+          45,
+          34
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "first_available": {
+        "seconds": 5864,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 73.67,
+        "cycle_s": 65.4,
+        "utilization": 61.71,
+        "distance_m": 2607.5,
+        "loaded_m": 907.5,
+        "consumed_wh": 315.85,
+        "charges": 9,
+        "waiting_s": 496,
+        "closest_m": 1.25,
+        "by_robot": [
+          42,
+          39,
+          39
+        ]
+      },
+      "route_cost": {
+        "seconds": 4852,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 89.04,
+        "cycle_s": 59.63,
+        "utilization": 66.09,
+        "distance_m": 2292.5,
+        "loaded_m": 900.0,
+        "consumed_wh": 281.36,
+        "charges": 6,
+        "waiting_s": 268,
+        "closest_m": 1.25,
+        "by_robot": [
+          37,
+          44,
+          39
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "first_available": {
+        "seconds": 5836,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 74.02,
+        "cycle_s": 66.47,
+        "utilization": 61.64,
+        "distance_m": 2562.5,
+        "loaded_m": 930.0,
+        "consumed_wh": 312.11,
+        "charges": 8,
+        "waiting_s": 576,
+        "closest_m": 1.25,
+        "by_robot": [
+          41,
+          41,
+          38
+        ]
+      },
+      "route_cost": {
+        "seconds": 4880,
+        "completed": 120,
+        "rejected": 6,
+        "queued": 0,
+        "per_hour": 88.52,
+        "cycle_s": 59.67,
+        "utilization": 66.34,
+        "distance_m": 2315.0,
+        "loaded_m": 915.0,
+        "consumed_wh": 283.86,
+        "charges": 6,
+        "waiting_s": 288,
+        "closest_m": 1.25,
+        "by_robot": [
+          39,
+          42,
+          39
+        ]
+      }
+    }
+  ]
+}
