@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartDrive · Üretim</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/fleet.css" />
+    <link rel="stylesheet" href="/production.css" />
+    <script defer src="/production.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M4 10 16 3 28 10 16 17Z M4 16 16 23 28 16 M4 22 16 29 28 22" /></svg
+        >SmartDrive
+      </div>
+      <span class="crumb">Mission Control</span><span class="version">V6.0</span>
+      <div class="spacer"></div>
+      <a href="/">Filo</a><a href="/twin">Dijital ikiz</a>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">FABRİKA 01 &nbsp; / &nbsp; SİMÜLASYON</div>
+          <h1>Üretim merkezi</h1>
+        </div>
+        <div class="actions">
+          <span id="shift"></span><strong class="clock" id="clock"></strong>
+          <button class="primary" id="run" disabled>Başlat</button>
+        </div>
+      </div>
+      <div role="alert" id="alert" hidden></div>
+      <section id="metrics" aria-label="Üretim göstergeleri"></section>
+      <div class="workspace">
+        <section class="panel floor">
+          <div class="bar">
+            <h2>Canlı saha</h2>
+            <span class="pill" id="status"></span><span id="connect" role="status">Bağlanıyor</span>
+          </div>
+          <svg
+            id="floor"
+            viewBox="0 0 900 536"
+            role="img"
+            aria-label="Hammadde rafları, üç robot, forklift ve yaya geçişi ile üç üretim bandı"
+          ></svg>
+          <div class="key">
+            <span>Robot</span><span>Parça</span><span>Forklift</span><span>Yaya</span
+            ><span>Planlanan rota</span>
+          </div>
+        </section>
+        <section class="panel lines">
+          <div class="bar">
+            <h2>Üretim hatları</h2>
+            <label><input type="checkbox" id="logistics" /> Otomatik lojistik</label>
+          </div>
+          <div id="lines"></div>
+        </section>
+      </div>
+      <div class="work">
+        <section class="panel">
+          <div class="bar">
+            <h2>Yeni sipariş</h2>
+            <label><input id="automatic" type="checkbox" /> Otomatik sipariş</label>
+          </div>
+          <form id="order">
+            <label
+              >Ürün<select name="line">
+                <option value="X">X · A rafı</option>
+                <option value="Y">Y · B rafı</option>
+                <option value="Z">Z · C rafı</option>
+              </select></label
+            >
+            <label>Adet<input type="number" name="qty" min="1" max="24" required value="2" /></label>
+            <label
+              >Öncelik<select name="priority">
+                <option value="0">Normal</option>
+                <option value="1">Yüksek</option>
+                <option value="2">Acil</option>
+              </select></label
+            >
+            <label class="sample"><input type="checkbox" name="defect" /> İlk parça hatalı</label>
+            <button type="submit">+ &nbsp; Sipariş ekle</button>
+          </form>
+        </section>
+        <section class="panel records">
+          <div class="bar">
+            <h2>Siparişler</h2>
+            <small id="summary"></small>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Hat</th>
+                  <th>Öncelik</th>
+                  <th>Üretim</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="orders"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="bar"><h2>Olaylar</h2></div>
+          <div class="scroll" id="events"></div>
+        </section>
+      </div>
+      <footer>RevF1 · 1 adım = 4 simülasyon saniyesi<span id="safety"></span></footer>
+    </main>
+  </body>
+</html>

@@ -118,8 +118,7 @@ def command(s, body):
         raise ValueError('Geçersiz işlem')
 
 
-def assign(s, optimized):
-    table = {}
+def assign(s, optimized, table, stopped):
     available = []
     for r in s['robots']:
         if r['path']:
@@ -130,7 +129,9 @@ def assign(s, optimized):
         return
     # Older orders earn one priority level every two simulated minutes.
     rank = lambda job: job['created'] // 30 - job['priority']
-    pending = sorted((j for j in s['jobs'] if j['state'] == 'queued'), key=rank)
+    pending = sorted(
+        (j for j in s['jobs'] if j['state'] == 'queued' and j['target'] not in stopped), key=rank
+    )
     while available and pending:
         # Bounded lookahead within the oldest priority group. Identical OD pairs
         # share the same cost, so keep only their earliest work order.
@@ -165,14 +166,20 @@ def assign(s, optimized):
         event(s, 'assigned', robot, job)
 
 
-def step(s, optimized=True):
+def step(s, optimized=True, *, traffic=None, stopped=()):
     if not s['running']:
         return
-    assign(s, optimized)
+    traffic = traffic or {}
+    assign(s, optimized, {t: list(paths) for t, paths in traffic.items()}, stopped)
     robots = s['robots']
     for i, r in enumerate(robots):
         a = tuple(r['pos'])
         b = tuple(r['path'][0][:2]) if r['path'] else a
+        for c, d in traffic.get(0, ()):
+            gap = separation(a, b, c, d)
+            if gap < DIAMETER:
+                raise RuntimeError('Traffic conflict')
+            s['traffic_gap'] = min(s.get('traffic_gap', gap), gap)
         for other in robots[:i]:
             c = tuple(other['pos'])
             d = tuple(other['path'][0][:2]) if other['path'] else c

@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "simulation_s": 28800,
+  "drain_s": 124,
+  "hourly_cumulative": [
+    {
+      "hour": 1,
+      "orders": 34,
+      "produced": 52,
+      "shipped": 51
+    },
+    {
+      "hour": 2,
+      "orders": 63,
+      "produced": 96,
+      "shipped": 96
+    },
+    {
+      "hour": 3,
+      "orders": 92,
+      "produced": 142,
+      "shipped": 142
+    },
+    {
+      "hour": 4,
+      "orders": 121,
+      "produced": 188,
+      "shipped": 187
+    },
+    {
+      "hour": 5,
+      "orders": 150,
+      "produced": 232,
+      "shipped": 231
+    },
+    {
+      "hour": 6,
+      "orders": 179,
+      "produced": 278,
+      "shipped": 277
+    },
+    {
+      "hour": 7,
+      "orders": 208,
+      "produced": 324,
+      "shipped": 322
+    },
+    {
+      "hour": 8,
+      "orders": 238,
+      "produced": 368,
+      "shipped": 367
+    }
+  ],
+  "orders": 238,
+  "units": 370,
+  "rejected": 8,
+  "minimum_traffic_distance_m": 1.25,
+  "fleet": {
+    "distance_m": 6410.0,
+    "loaded_m": 1890.0,
+    "closest_m": 1.25,
+    "completed": 370
+  },
+  "charges": 22,
+  "lines": {
+    "X": {
+      "supplied": 122,
+      "stock": 6,
+      "shipped": 116,
+      "scrap": 0,
+      "downtime": 0
+    },
+    "Y": {
+      "supplied": 153,
+      "stock": 5,
+      "shipped": 140,
+      "scrap": 8,
+      "downtime": 180
+    },
+    "Z": {
+      "supplied": 122,
+      "stock": 8,
+      "shipped": 114,
+      "scrap": 0,
+      "downtime": 120
+    }
+  }
+}

@@ -11,6 +11,7 @@ import threading
 import time
 
 import engine
+import production
 from planner import AISLES, DOCKS, SECONDS
 
 WEB = Path(__file__).parent / 'web'
@@ -35,19 +36,27 @@ def snapshot(root, source):
 
 
 class Control:
-    def __init__(self, path):
+    def __init__(self, path, *, plant=False):
+        self.sim = production if plant else engine
+        self.record = 2 if plant else 1
         self.lock = threading.Lock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute('CREATE TABLE IF NOT EXISTS factory (id INTEGER PRIMARY KEY, data TEXT NOT NULL)')
-        row = self.db.execute('SELECT data FROM factory WHERE id=1').fetchone()
-        self.state = json.loads(row[0]) if row else engine.initial()
+        row = self.db.execute('SELECT data FROM factory WHERE id=?', (self.record,)).fetchone()
+        self.state = json.loads(row[0]) if row else self.sim.initial()
         self.state['running'] = False  # operator must explicitly resume after restart
         self.error = None
         self.save()
 
     def save(self):
         with self.db:
-            self.db.execute('REPLACE INTO factory VALUES (1,?)', (json.dumps(self.state, allow_nan=False),))
+            self.db.execute(
+                'REPLACE INTO factory VALUES (?,?)',
+                (
+                    self.record,
+                    json.dumps(self.state, allow_nan=False),
+                ),
+            )
 
     def update(self, body=None):
         with self.lock:
@@ -57,17 +66,23 @@ class Control:
                 raise ValueError(self.error)
             try:
                 if body is not None:
-                    engine.command(self.state, body)
+                    self.sim.command(self.state, body)
                 else:
-                    engine.step(self.state)
-                    if all(
-                        not r['path'] and r['mode'] == 'idle' and r['wh'] >= engine.Battery.reserve
-                        for r in self.state['robots']
-                    ) and not any(j['state'] == 'queued' for j in self.state['jobs']):
+                    self.sim.step(self.state)
+                    if (
+                        self.sim is engine
+                        and all(
+                            not r['path'] and r['mode'] == 'idle' and r['wh'] >= engine.Battery.reserve
+                            for r in self.state['robots']
+                        )
+                        and not any(j['state'] == 'queued' for j in self.state['jobs'])
+                    ):
                         self.state['running'] = False
                 self.save()
             except Exception as exc:
-                self.state = json.loads(self.db.execute('SELECT data FROM factory WHERE id=1').fetchone()[0])
+                self.state = json.loads(
+                    self.db.execute('SELECT data FROM factory WHERE id=?', (self.record,)).fetchone()[0]
+                )
                 if body is None or not isinstance(exc, ValueError):
                     self.state['running'] = False
                     self.error = 'Simülasyon durdu. Kayıtları inceleyin.'
@@ -75,6 +90,10 @@ class Control:
 
     def view(self):
         with self.lock:
+            if self.sim is production:
+                return json.dumps(
+                    dict(**production.view(self.state), error=self.error), allow_nan=False
+                ).encode()
             return json.dumps(
                 dict(
                     **self.state,
@@ -131,6 +150,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
+        if self.path == '/api/production':
+            return self.reply(self.server.plant.view())
         if self.path == '/api/state':
             return self.reply(self.server.control.view())
         if self.path == '/jobs.csv':
@@ -146,6 +167,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_error(404)
                 return self.reply(path.read_bytes())
         assets = {
+            '/production': ('production.html', 'text/html'),
+            '/production.js': ('production.js', 'text/javascript'),
+            '/production.css': ('production.css', 'text/css'),
             '/twin': ('twin.html', 'text/html'),
             '/twin.css': ('twin.css', 'text/css'),
             '/twin.js': ('twin.js', 'text/javascript'),
@@ -159,7 +183,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((WEB / name).read_bytes(), mime)
 
     def do_POST(self):
-        if self.path != '/api/command':
+        if self.path not in ('/api/command', '/api/production'):
             return self.send_error(404)
         if (
             self.headers.get('Host')
@@ -175,8 +199,9 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n))
             if not isinstance(body, dict):
                 raise ValueError('Geçersiz istek')
-            self.server.control.update(body)
-            self.reply(self.server.control.view())
+            control = self.server.plant if self.path == '/api/production' else self.server.control
+            control.update(body)
+            self.reply(control.view())
         except ValueError as exc:
             self.reply(json.dumps(dict(error=str(exc))).encode(), code=400)
 
@@ -186,24 +211,30 @@ def serve(path, port, interval, twin=Path('build/v5')):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.twin = twin
     server.control = Control(path)
+    server.plant = Control(path, plant=True)
     stop = threading.Event()
 
-    def worker():
+    def worker(control):
         while not stop.wait(interval):
-            server.control.update()
+            control.update()
 
-    thread = threading.Thread(target=worker, daemon=True)
-    thread.start()
-    print(f'Mission Control V5 · http://127.0.0.1:{server.server_port}', flush=True)
+    threads = [
+        threading.Thread(target=worker, args=(c,), daemon=True) for c in (server.control, server.plant)
+    ]
+    for thread in threads:
+        thread.start()
+    print(f'Mission Control V6 · http://127.0.0.1:{server.server_port}/production', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
         stop.set()
-        thread.join()
+        for thread in threads:
+            thread.join()
         server.server_close()
         server.control.db.close()
+        server.plant.db.close()
 
 
 if __name__ == '__main__':

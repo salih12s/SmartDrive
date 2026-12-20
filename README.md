@@ -2,6 +2,18 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V6.0 · Production and warehouse simulation
+
+Run `tools/v6/run.sh` with Python 3, NumPy and OpenCV. Open [Production](http://127.0.0.1:3009/production) and select **Başlat**. Try **Arıza ver** on one line, watch the other two keep working, then select **Onar**. Enable **Otomatik sipariş** for continuing demand.
+
+Three robots share one discrete-event simulation with material shelves, conveyors, machines, finished goods, a forklift and a pedestrian. The fleet planner reserves the crossings as well as the robot routes. Production and the original fleet exercise save separate sessions. The Gazebo and Isaac Sim experiments remain independent.
+
+The eight-hour scenario received 238 orders for 370 units. It shipped 367 by the cutoff and the final three within 124 additional simulated seconds. Two machine outages and eight rejected parts were included.
+
+[Turkish operator guide](docs/learning/v6-production.md) · [Reproducible shift report](docs/learning/results/v6/shift.json)
+
+![SmartDrive production floor, stocks and orders](docs/learning/figures/v6/production.png)
+
 ## V5.0 · Simulation digital twin
 
 Run `tools/v5/run.sh` with Python, NumPy and OpenCV. Open [Digital Twin](http://127.0.0.1:3009/twin) to scrub the included recordings. The dashboard works without ROS, a GPU or a physical robot. For live data, start a simulation in another terminal and select **Canlı izle**.

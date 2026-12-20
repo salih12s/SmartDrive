@@ -461,3 +461,7 @@ footer {
     font-size: 13px;
   }
 }
+
+.heading .actions {
+  flex-wrap: wrap;
+}

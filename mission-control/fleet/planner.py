@@ -6,6 +6,7 @@ import math
 
 PITCH = 1.25
 SECONDS = 4
+HORIZON = 72
 DIAMETER = 0.90  # 0.858 m swept RevF1 disk plus clearance
 BAYS = ((0, 1), (6, 2), (0, 3))
 DOCKS = dict(A=(1, 0), B=(3, 0), C=(5, 0), X=(1, 4), Y=(3, 4), Z=(5, 4))
@@ -47,7 +48,7 @@ def route(home, source, target, reservations, closed):
                 path.append([*state[1], actions[state]])
                 state = parent[state]
             return path[::-1]
-        if t >= 72:
+        if t >= HORIZON:
             continue
         if k in (1, 2, 4, 5):
             options = [(p, k + 1, {1: 'inspect', 2: 'load', 4: 'unload', 5: 'deliver'}[k])]
