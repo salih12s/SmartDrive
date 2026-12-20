@@ -215,6 +215,8 @@ class FactoryNav(Approach):
         self.clock.publish(Clock(clock=now))
         dl, dr = .08*(state.left-previous.left), .08*(state.right-previous.right)
         dt = (state.tick-previous.tick)*.001
+        if hasattr(self, 'observe'):
+            self.observe(state, dt)
         wheels = Odometry()
         wheels.header.stamp = now
         wheels.header.frame_id, wheels.child_frame_id = 'odom', 'base_link'

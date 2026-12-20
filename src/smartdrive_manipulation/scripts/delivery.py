@@ -140,12 +140,17 @@ def execute(physics, out, plan, pickup):
             raise RuntimeError('delivery failed')
 
 
-def trace(out):
+def trace(out, cursor=(0, 0)):
     with (out / 'trace.csv').open() as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        if cursor[1]:
+            # The physics worker is paused at the preceding verified release.
+            reader.fieldnames = next(reader.reader)
+            f.seek(cursor[1])
+        rows = list(reader)
     if not rows or any(abs(float(r['time'])-.02*i) > 1e-6 or
                        any(not math.isfinite(float(v)) for k, v in r.items() if k != 'phase')
-                       for i, r in enumerate(rows, 1)):
+                       for i, r in enumerate(rows, cursor[0]+1)):
         raise RuntimeError('missing or invalid delivery trace')
     return rows
 

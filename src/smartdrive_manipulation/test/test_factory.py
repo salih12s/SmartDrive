@@ -90,3 +90,35 @@ def test_shift(tmp_path):
     actual = rows[place_b['end_tick']//20-1]
     assert math.dist(pick_b['vision']['center_m'], [float(actual['part_'+k]) for k in 'xyz']) < .004
     assert rows[-1]['stowed'] == '1'
+
+
+def test_resume_trace_at_verified_release(tmp_path):
+    import delivery
+
+    path = tmp_path / 'trace.csv'
+    prefix = 'time,phase,speed\n0.02,brake,0\n'
+    path.write_text(prefix+'0.04,drive,.2\n')
+    assert delivery.trace(tmp_path, (1, len(prefix))) == delivery.trace(tmp_path)[1:]
+    with pytest.raises(RuntimeError, match='invalid delivery trace'):
+        delivery.trace(tmp_path, (0, len(prefix)))
+
+
+@pytest.mark.parametrize('failures', [1, 3])
+def test_nav2_retries_are_bounded(tmp_path, failures):
+    from unittest.mock import Mock
+
+    from factory_dispatch import GazeboShift
+
+    nav = Mock()
+    nav.go.side_effect = [RuntimeError('Nav2 error 1')] * failures + [[]]
+    shift = GazeboShift(tmp_path, nav, None, None, {}, None, RuntimeError)
+    with patch('factory_dispatch.visual_stop'):
+        if failures == 3:
+            with pytest.raises(RuntimeError, match='Nav2 error'):
+                shift.travel('A')
+            assert shift.station is None and shift.recoveries == 0
+        else:
+            shift.travel('A')
+            assert shift.station == 'A' and shift.recoveries == 1
+    assert nav.go.call_count == min(failures+1, 3)
+    assert nav.brake.call_count == 50*shift.replans

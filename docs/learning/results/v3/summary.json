@@ -1,0 +1,13 @@
+{
+  "engine": "Isaac Sim PhysX",
+  "completed": 100,
+  "steps": 83570,
+  "physics_s": 4178.5,
+  "clock_s": 7403.24755521755,
+  "min_clearance_m": 0.03317473916683722,
+  "charges": 5,
+  "replans": 37,
+  "recoveries": 3,
+  "station": "D",
+  "passed": true
+}

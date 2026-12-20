@@ -12,7 +12,7 @@ export type Robot = {
   routeJson: string | null; diagnosticsJson: string | null; telemetryAt: string | null;
 };
 export type Event = { id: number; missionId: string | null; type: string; message: string; at: string };
-export type Snapshot = { robot: Robot; missions: Mission[]; stations: Station[];
+export type Snapshot = { nextSource?: string | null; robot: Robot; missions: Mission[]; stations: Station[];
   events: Event[]; mapAvailable: boolean; backend: string };
 export type Grid = { width: number; height: number; resolution: number;
   originX: number; originY: number; data: number[]; at: string };

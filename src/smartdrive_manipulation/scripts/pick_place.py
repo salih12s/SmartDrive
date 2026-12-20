@@ -306,8 +306,13 @@ def main():
                         help='Displace the test piece in vision mode (default 80 0).')
     parser.add_argument('--empty', action='store_true', help='Vision test with no workpiece.')
     args = parser.parse_args()
+    if args.dispatch and args.factory:
+        if not args.output or args.empty or args.offset_mm:
+            parser.error('Factory dispatch requires an output directory and a single workpiece')
+        from factory_dispatch import run
+        return run(args, prepare, write_plan, JOINTS, MotionRejected)
     if args.dispatch and not args.delivery:
-        parser.error('--dispatch requires --delivery')
+        parser.error('--dispatch requires --delivery or --factory')
     if args.factory:
         from factory_ops import run
         if args.empty or args.offset_mm:

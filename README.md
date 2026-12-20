@@ -2,9 +2,24 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V3.0 · Factory operations
+
+Queue A/B/C transfers in Mission Control. The pickup follows the same 80 g workpiece across jobs. The robot checks its energy reserve before pickup and can visit charger D. Each simulator keeps one world running throughout the session.
+
+| Profile | Panel | API | Simulation |
+|---|---|---|---|
+| `gazebo-v3` | [3007](http://127.0.0.1:3007) | 8087 | RevF1, Nav2, RGB-D, MoveIt 2 and friction grasp |
+| `isaac-v3` | [3008](http://127.0.0.1:3008) | 8088 | Kinematic chassis and vacuum tool, dynamic PhysX payload, scripted traffic and A* |
+
+The standalone Isaac Sim run completed 100 transfers, covered 455.735 m under load, recovered from three planned data interruptions and returned to D. Gazebo and the Mission Control queue have separate, shorter integration tests.
+
+[Setup and validation in Turkish](docs/learning/v3-factory.md) · [Gazebo results](docs/learning/results/v3/gazebo.json) · [Isaac endurance audit](docs/learning/results/v3/audit.json)
+
+![Mission Control tracking a loaded transfer in Gazebo](docs/learning/figures/v3/gazebo.png)
+
 ## V2.5 · Continuous factory simulation
 
-Run `tools/v2/run.sh --factory` for two deliveries in one Gazebo world. RevF1 leaves D, waits for a moving cart, carries the same 80 g cube from A through the rack aisle to B, measures it again at B, delivers it to C and parks at D. The experiment uses simulated lidar and IMU, wheel odometry, EKF, AMCL, Nav2, floor markers and two RGB-D views. The route is a local scenario. Mission Control still runs the V2 two-station profile.
+Run `tools/v2/run.sh --factory` for two deliveries in one Gazebo world. RevF1 leaves D, waits for a moving cart, carries the same 80 g cube from A through the rack aisle to B, measures it again at B, delivers it to C and parks at D. The experiment uses simulated lidar and IMU, wheel odometry, EKF, AMCL, Nav2, floor markers and two RGB-D views. This local scenario is independent of the V2 and V3 Mission Control profiles.
 
 [Factory setup, assumptions and checks](docs/learning/v2-manipulation.md#deney-6--kesintisiz-fabrika-turu) · [Factory replay screenshot](docs/learning/figures/v2-bench/factory.png)
 

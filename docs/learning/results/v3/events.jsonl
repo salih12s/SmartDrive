@@ -1,0 +1,396 @@
+{"event": "charged", "jobs": 0, "station": "D", "duration_s": 768.1266666666668}
+{"event": "blocked", "jobs": 0, "location": [-1.5811320754716982, -1.65], "at": 1.35}
+{"event": "replan", "jobs": 0, "previous": [[0.05, -1.65]], "path": [[0.05, -1.65]]}
+{"event": "dock", "jobs": 0, "station": "A", "at": 8.4}
+{"event": "result", "jobs": 0, "commandId": "0-pickup", "missionId": "1", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 0, "location": [1.091530612244898, -1.451326530612245], "at": 21.05}
+{"event": "replan", "jobs": 0, "previous": [[1.78, -1.32], [1.78, 2.4]], "path": [[1.2, -1.7], [1.9, -1.8], [2.3, -1.7], [3.3, -0.6], [3.3, 2.1], [3.0, 2.4], [1.78, 2.4]]}
+{"event": "blocked", "jobs": 0, "location": [2.781927710843373, -1.169879518072289], "at": 33.550000000000004}
+{"event": "replan", "jobs": 0, "previous": [[1.2, -1.7], [1.9, -1.8], [2.3, -1.7], [3.3, -0.6], [3.3, 2.1], [3.0, 2.4], [1.78, 2.4]], "path": [[2.1, -0.8], [1.9, -0.5], [1.78, 2.4]]}
+{"event": "dock", "jobs": 0, "station": "B", "at": 53.400000000000006}
+{"event": "result", "jobs": 1, "commandId": "0-dropoff", "missionId": "1", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 7.206282978750288, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 1, "commandId": "1-pickup", "missionId": "2", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 1, "station": "C", "at": 91.65}
+{"event": "result", "jobs": 2, "commandId": "1-dropoff", "missionId": "2", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 2, "commandId": "2-pickup", "missionId": "3", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 2, "location": [-0.9342857142857143, 0.17885714285714283], "at": 117.05000000000001}
+{"event": "replan", "jobs": 2, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 2, "station": "A", "at": 135.95000000000002}
+{"event": "result", "jobs": 3, "commandId": "2-dropoff", "missionId": "3", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 3, "commandId": "3-pickup", "missionId": "4", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 3, "station": "B", "at": 175.25}
+{"event": "result", "jobs": 4, "commandId": "3-dropoff", "missionId": "4", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 4, "commandId": "4-pickup", "missionId": "5", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 4, "station": "C", "at": 213.5}
+{"event": "result", "jobs": 5, "commandId": "4-dropoff", "missionId": "5", "station": "C", "status": "DELIVERED", "error_mm": 0.0017783446034568072, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 5, "commandId": "5-pickup", "missionId": "6", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 5, "location": [-0.9342857142857143, 0.17885714285714283], "at": 238.9}
+{"event": "replan", "jobs": 5, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 5, "station": "A", "at": 257.8}
+{"event": "result", "jobs": 6, "commandId": "5-dropoff", "missionId": "6", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 6, "commandId": "6-pickup", "missionId": "7", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 6, "station": "B", "at": 297.1}
+{"event": "result", "jobs": 7, "commandId": "6-dropoff", "missionId": "7", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 7, "commandId": "7-pickup", "missionId": "8", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 7, "station": "C", "at": 335.35}
+{"event": "result", "jobs": 8, "commandId": "7-dropoff", "missionId": "8", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 8, "commandId": "8-pickup", "missionId": "9", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 8, "location": [-0.9342857142857143, 0.17885714285714283], "at": 360.75}
+{"event": "replan", "jobs": 8, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 8, "station": "A", "at": 379.65000000000003}
+{"event": "result", "jobs": 9, "commandId": "8-dropoff", "missionId": "9", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 9, "commandId": "9-pickup", "missionId": "10", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "stale_sample", "jobs": 9, "at": 398.95000000000005, "location": [0.04999999999999999, -1.65]}
+{"event": "stale_sample", "jobs": 9, "at": 399.35, "location": [0.04999999999999999, -1.65]}
+{"event": "sensor_recovered", "jobs": 9, "attempt": 3, "at": 399.75}
+{"event": "dock", "jobs": 9, "station": "B", "at": 419.75}
+{"event": "result", "jobs": 10, "commandId": "9-dropoff", "missionId": "10", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 10, "commandId": "10-pickup", "missionId": "11", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 10, "station": "C", "at": 458.0}
+{"event": "result", "jobs": 11, "commandId": "10-dropoff", "missionId": "11", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 11, "commandId": "11-pickup", "missionId": "12", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 11, "location": [-0.9342857142857143, 0.17885714285714283], "at": 483.40000000000003}
+{"event": "replan", "jobs": 11, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 11, "station": "A", "at": 502.3}
+{"event": "result", "jobs": 12, "commandId": "11-dropoff", "missionId": "12", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 12, "commandId": "12-pickup", "missionId": "13", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 12, "station": "B", "at": 541.6}
+{"event": "result", "jobs": 13, "commandId": "12-dropoff", "missionId": "13", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 13, "commandId": "13-pickup", "missionId": "14", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 13, "station": "C", "at": 579.85}
+{"event": "result", "jobs": 14, "commandId": "13-dropoff", "missionId": "14", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 14, "commandId": "14-pickup", "missionId": "15", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 14, "location": [-0.9342857142857143, 0.17885714285714283], "at": 605.25}
+{"event": "replan", "jobs": 14, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 14, "station": "A", "at": 624.1500000000001}
+{"event": "result", "jobs": 15, "commandId": "14-dropoff", "missionId": "15", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 15, "commandId": "15-pickup", "missionId": "16", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 15, "station": "B", "at": 663.45}
+{"event": "result", "jobs": 16, "commandId": "15-dropoff", "missionId": "16", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 16, "commandId": "16-pickup", "missionId": "17", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 16, "station": "C", "at": 701.7}
+{"event": "result", "jobs": 17, "commandId": "16-dropoff", "missionId": "17", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 17, "commandId": "17-pickup", "missionId": "18", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 17, "location": [-0.9342857142857143, 0.17885714285714283], "at": 727.1}
+{"event": "replan", "jobs": 17, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 17, "station": "A", "at": 746.0}
+{"event": "result", "jobs": 18, "commandId": "17-dropoff", "missionId": "18", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 18, "commandId": "18-pickup", "missionId": "19", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 18, "station": "B", "at": 785.3000000000001}
+{"event": "result", "jobs": 19, "commandId": "18-dropoff", "missionId": "19", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 19, "commandId": "19-pickup", "missionId": "20", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 19, "station": "C", "at": 823.5500000000001}
+{"event": "result", "jobs": 20, "commandId": "19-dropoff", "missionId": "20", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 20, "commandId": "20-pickup", "missionId": "21", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 20, "location": [-0.9342857142857143, 0.17885714285714283], "at": 848.95}
+{"event": "replan", "jobs": 20, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 20, "station": "A", "at": 867.85}
+{"event": "result", "jobs": 21, "commandId": "20-dropoff", "missionId": "21", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 21, "commandId": "21-pickup", "missionId": "22", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 21, "station": "B", "at": 907.1500000000001}
+{"event": "result", "jobs": 22, "commandId": "21-dropoff", "missionId": "22", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 22, "commandId": "22-pickup", "missionId": "23", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 22, "station": "C", "at": 945.4000000000001}
+{"event": "result", "jobs": 23, "commandId": "22-dropoff", "missionId": "23", "station": "C", "status": "DELIVERED", "error_mm": 0.0017783446034568072, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 23, "commandId": "23-pickup", "missionId": "24", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 23, "location": [-0.9342857142857143, 0.17885714285714283], "at": 970.8000000000001}
+{"event": "replan", "jobs": 23, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 23, "station": "A", "at": 989.7}
+{"event": "result", "jobs": 24, "commandId": "23-dropoff", "missionId": "24", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 24, "commandId": "24-pickup", "missionId": "25", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 24, "station": "B", "at": 1029.0}
+{"event": "result", "jobs": 25, "commandId": "24-dropoff", "missionId": "25", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 25, "commandId": "25-pickup", "missionId": "26", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 25, "station": "C", "at": 1067.25}
+{"event": "result", "jobs": 26, "commandId": "25-dropoff", "missionId": "26", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 26, "commandId": "26-pickup", "missionId": "27", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 26, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1092.65}
+{"event": "replan", "jobs": 26, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 26, "station": "A", "at": 1111.55}
+{"event": "result", "jobs": 27, "commandId": "26-dropoff", "missionId": "27", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 27, "commandId": "27-pickup", "missionId": "28", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 27, "station": "B", "at": 1150.8500000000001}
+{"event": "result", "jobs": 28, "commandId": "27-dropoff", "missionId": "28", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 28, "commandId": "28-pickup", "missionId": "29", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 28, "station": "C", "at": 1189.1000000000001}
+{"event": "result", "jobs": 29, "commandId": "28-dropoff", "missionId": "29", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 29, "commandId": "29-pickup", "missionId": "30", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 29, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1214.5}
+{"event": "replan", "jobs": 29, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 29, "station": "A", "at": 1233.4}
+{"event": "result", "jobs": 30, "commandId": "29-dropoff", "missionId": "30", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 30, "station": "D", "at": 1257.5}
+{"event": "charged", "jobs": 30, "station": "D", "duration_s": 736.4452054037394}
+{"event": "dock", "jobs": 30, "station": "A", "at": 1263.3000000000002}
+{"event": "result", "jobs": 30, "commandId": "30-pickup", "missionId": "31", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 30, "station": "B", "at": 1292.7}
+{"event": "result", "jobs": 31, "commandId": "30-dropoff", "missionId": "31", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 31, "commandId": "31-pickup", "missionId": "32", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 31, "station": "C", "at": 1330.95}
+{"event": "result", "jobs": 32, "commandId": "31-dropoff", "missionId": "32", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 32, "commandId": "32-pickup", "missionId": "33", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 32, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1356.3500000000001}
+{"event": "replan", "jobs": 32, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 32, "station": "A", "at": 1375.25}
+{"event": "result", "jobs": 33, "commandId": "32-dropoff", "missionId": "33", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 33, "commandId": "33-pickup", "missionId": "34", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 33, "station": "B", "at": 1414.5500000000002}
+{"event": "result", "jobs": 34, "commandId": "33-dropoff", "missionId": "34", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 34, "commandId": "34-pickup", "missionId": "35", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 34, "station": "C", "at": 1452.8000000000002}
+{"event": "result", "jobs": 35, "commandId": "34-dropoff", "missionId": "35", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 35, "commandId": "35-pickup", "missionId": "36", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 35, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1478.2}
+{"event": "replan", "jobs": 35, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 35, "station": "A", "at": 1497.1000000000001}
+{"event": "result", "jobs": 36, "commandId": "35-dropoff", "missionId": "36", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 36, "commandId": "36-pickup", "missionId": "37", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 36, "station": "B", "at": 1536.4}
+{"event": "result", "jobs": 37, "commandId": "36-dropoff", "missionId": "37", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 37, "commandId": "37-pickup", "missionId": "38", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 37, "station": "C", "at": 1574.65}
+{"event": "result", "jobs": 38, "commandId": "37-dropoff", "missionId": "38", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 38, "commandId": "38-pickup", "missionId": "39", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 38, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1600.0500000000002}
+{"event": "replan", "jobs": 38, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 38, "station": "A", "at": 1618.95}
+{"event": "result", "jobs": 39, "commandId": "38-dropoff", "missionId": "39", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 39, "commandId": "39-pickup", "missionId": "40", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "stale_sample", "jobs": 39, "at": 1638.25, "location": [0.04999999999999999, -1.65]}
+{"event": "stale_sample", "jobs": 39, "at": 1638.65, "location": [0.04999999999999999, -1.65]}
+{"event": "sensor_recovered", "jobs": 39, "attempt": 3, "at": 1639.0500000000002}
+{"event": "dock", "jobs": 39, "station": "B", "at": 1659.0500000000002}
+{"event": "result", "jobs": 40, "commandId": "39-dropoff", "missionId": "40", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 40, "commandId": "40-pickup", "missionId": "41", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 40, "station": "C", "at": 1697.3000000000002}
+{"event": "result", "jobs": 41, "commandId": "40-dropoff", "missionId": "41", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 41, "commandId": "41-pickup", "missionId": "42", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 41, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1722.7}
+{"event": "replan", "jobs": 41, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 41, "station": "A", "at": 1741.6000000000001}
+{"event": "result", "jobs": 42, "commandId": "41-dropoff", "missionId": "42", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 42, "commandId": "42-pickup", "missionId": "43", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 42, "station": "B", "at": 1780.9}
+{"event": "result", "jobs": 43, "commandId": "42-dropoff", "missionId": "43", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 43, "commandId": "43-pickup", "missionId": "44", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 43, "station": "C", "at": 1819.15}
+{"event": "result", "jobs": 44, "commandId": "43-dropoff", "missionId": "44", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 44, "commandId": "44-pickup", "missionId": "45", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 44, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1844.5500000000002}
+{"event": "replan", "jobs": 44, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 44, "station": "A", "at": 1863.45}
+{"event": "result", "jobs": 45, "commandId": "44-dropoff", "missionId": "45", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 45, "commandId": "45-pickup", "missionId": "46", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 45, "station": "B", "at": 1902.75}
+{"event": "result", "jobs": 46, "commandId": "45-dropoff", "missionId": "46", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 46, "commandId": "46-pickup", "missionId": "47", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 46, "station": "C", "at": 1941.0}
+{"event": "result", "jobs": 47, "commandId": "46-dropoff", "missionId": "47", "station": "C", "status": "DELIVERED", "error_mm": 0.0017783446034568072, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 47, "commandId": "47-pickup", "missionId": "48", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 47, "location": [-0.9342857142857143, 0.17885714285714283], "at": 1966.4}
+{"event": "replan", "jobs": 47, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 47, "station": "A", "at": 1985.3000000000002}
+{"event": "result", "jobs": 48, "commandId": "47-dropoff", "missionId": "48", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 48, "commandId": "48-pickup", "missionId": "49", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 48, "station": "B", "at": 2024.6000000000001}
+{"event": "result", "jobs": 49, "commandId": "48-dropoff", "missionId": "49", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 49, "commandId": "49-pickup", "missionId": "50", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 49, "station": "C", "at": 2062.85}
+{"event": "result", "jobs": 50, "commandId": "49-dropoff", "missionId": "50", "station": "C", "status": "DELIVERED", "error_mm": 0.0017783446034568072, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 50, "commandId": "50-pickup", "missionId": "51", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 50, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2088.25}
+{"event": "replan", "jobs": 50, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 50, "station": "A", "at": 2107.15}
+{"event": "result", "jobs": 51, "commandId": "50-dropoff", "missionId": "51", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 51, "commandId": "51-pickup", "missionId": "52", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 51, "station": "B", "at": 2146.4500000000003}
+{"event": "result", "jobs": 52, "commandId": "51-dropoff", "missionId": "52", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 52, "commandId": "52-pickup", "missionId": "53", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 52, "station": "C", "at": 2184.7000000000003}
+{"event": "result", "jobs": 53, "commandId": "52-dropoff", "missionId": "53", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 53, "commandId": "53-pickup", "missionId": "54", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 53, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2210.1}
+{"event": "replan", "jobs": 53, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 53, "station": "A", "at": 2229.0}
+{"event": "result", "jobs": 54, "commandId": "53-dropoff", "missionId": "54", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 54, "commandId": "54-pickup", "missionId": "55", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 54, "station": "B", "at": 2268.3}
+{"event": "result", "jobs": 55, "commandId": "54-dropoff", "missionId": "55", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 55, "commandId": "55-pickup", "missionId": "56", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 55, "station": "C", "at": 2306.55}
+{"event": "result", "jobs": 56, "commandId": "55-dropoff", "missionId": "56", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 56, "commandId": "56-pickup", "missionId": "57", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 56, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2331.9500000000003}
+{"event": "replan", "jobs": 56, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 56, "station": "A", "at": 2350.85}
+{"event": "result", "jobs": 57, "commandId": "56-dropoff", "missionId": "57", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 57, "commandId": "57-pickup", "missionId": "58", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 57, "station": "B", "at": 2390.15}
+{"event": "result", "jobs": 58, "commandId": "57-dropoff", "missionId": "58", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 58, "commandId": "58-pickup", "missionId": "59", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 58, "station": "C", "at": 2428.4}
+{"event": "result", "jobs": 59, "commandId": "58-dropoff", "missionId": "59", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 59, "commandId": "59-pickup", "missionId": "60", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 59, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2453.8}
+{"event": "replan", "jobs": 59, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 59, "station": "A", "at": 2472.7000000000003}
+{"event": "result", "jobs": 60, "commandId": "59-dropoff", "missionId": "60", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 60, "station": "D", "at": 2496.8}
+{"event": "charged", "jobs": 60, "station": "D", "duration_s": 729.7358034919174}
+{"event": "dock", "jobs": 60, "station": "A", "at": 2502.6000000000004}
+{"event": "result", "jobs": 60, "commandId": "60-pickup", "missionId": "61", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 60, "station": "B", "at": 2532.0}
+{"event": "result", "jobs": 61, "commandId": "60-dropoff", "missionId": "61", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 61, "commandId": "61-pickup", "missionId": "62", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 61, "station": "C", "at": 2570.25}
+{"event": "result", "jobs": 62, "commandId": "61-dropoff", "missionId": "62", "station": "C", "status": "DELIVERED", "error_mm": 0.0017783446034568072, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 62, "commandId": "62-pickup", "missionId": "63", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 62, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2595.65}
+{"event": "replan", "jobs": 62, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 62, "station": "A", "at": 2614.55}
+{"event": "result", "jobs": 63, "commandId": "62-dropoff", "missionId": "63", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 63, "commandId": "63-pickup", "missionId": "64", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 63, "station": "B", "at": 2653.8500000000004}
+{"event": "result", "jobs": 64, "commandId": "63-dropoff", "missionId": "64", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 64, "commandId": "64-pickup", "missionId": "65", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 64, "station": "C", "at": 2692.1000000000004}
+{"event": "result", "jobs": 65, "commandId": "64-dropoff", "missionId": "65", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 65, "commandId": "65-pickup", "missionId": "66", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 65, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2717.5}
+{"event": "replan", "jobs": 65, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 65, "station": "A", "at": 2736.4}
+{"event": "result", "jobs": 66, "commandId": "65-dropoff", "missionId": "66", "station": "A", "status": "DELIVERED", "error_mm": 0.001839818604715259, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 66, "commandId": "66-pickup", "missionId": "67", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 66, "station": "B", "at": 2775.7000000000003}
+{"event": "result", "jobs": 67, "commandId": "66-dropoff", "missionId": "67", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 67, "commandId": "67-pickup", "missionId": "68", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 67, "station": "C", "at": 2813.9500000000003}
+{"event": "result", "jobs": 68, "commandId": "67-dropoff", "missionId": "68", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 68, "commandId": "68-pickup", "missionId": "69", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 68, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2839.3500000000004}
+{"event": "replan", "jobs": 68, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 68, "station": "A", "at": 2858.25}
+{"event": "result", "jobs": 69, "commandId": "68-dropoff", "missionId": "69", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 69, "commandId": "69-pickup", "missionId": "70", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 69, "station": "B", "at": 2897.55}
+{"event": "result", "jobs": 70, "commandId": "69-dropoff", "missionId": "70", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 70, "commandId": "70-pickup", "missionId": "71", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 70, "station": "C", "at": 2935.8}
+{"event": "result", "jobs": 71, "commandId": "70-dropoff", "missionId": "71", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 71, "commandId": "71-pickup", "missionId": "72", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 71, "location": [-0.9342857142857143, 0.17885714285714283], "at": 2961.2000000000003}
+{"event": "replan", "jobs": 71, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 71, "station": "A", "at": 2980.1000000000004}
+{"event": "result", "jobs": 72, "commandId": "71-dropoff", "missionId": "72", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 72, "commandId": "72-pickup", "missionId": "73", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 72, "station": "B", "at": 3019.4}
+{"event": "result", "jobs": 73, "commandId": "72-dropoff", "missionId": "73", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 73, "commandId": "73-pickup", "missionId": "74", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 73, "station": "C", "at": 3057.65}
+{"event": "result", "jobs": 74, "commandId": "73-dropoff", "missionId": "74", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 74, "commandId": "74-pickup", "missionId": "75", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 74, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3083.05}
+{"event": "replan", "jobs": 74, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 74, "station": "A", "at": 3101.9500000000003}
+{"event": "result", "jobs": 75, "commandId": "74-dropoff", "missionId": "75", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 75, "commandId": "75-pickup", "missionId": "76", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 75, "station": "B", "at": 3141.25}
+{"event": "result", "jobs": 76, "commandId": "75-dropoff", "missionId": "76", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 76, "commandId": "76-pickup", "missionId": "77", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 76, "station": "C", "at": 3179.5}
+{"event": "result", "jobs": 77, "commandId": "76-dropoff", "missionId": "77", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 77, "commandId": "77-pickup", "missionId": "78", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 77, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3204.9}
+{"event": "replan", "jobs": 77, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 77, "station": "A", "at": 3223.8}
+{"event": "result", "jobs": 78, "commandId": "77-dropoff", "missionId": "78", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 78, "commandId": "78-pickup", "missionId": "79", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 78, "station": "B", "at": 3263.1000000000004}
+{"event": "result", "jobs": 79, "commandId": "78-dropoff", "missionId": "79", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 79, "commandId": "79-pickup", "missionId": "80", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "stale_sample", "jobs": 79, "at": 3282.4, "location": [1.78, 2.3999999999999995]}
+{"event": "stale_sample", "jobs": 79, "at": 3282.8, "location": [1.78, 2.3999999999999995]}
+{"event": "sensor_recovered", "jobs": 79, "attempt": 3, "at": 3283.2000000000003}
+{"event": "dock", "jobs": 79, "station": "C", "at": 3302.15}
+{"event": "result", "jobs": 80, "commandId": "79-dropoff", "missionId": "80", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 80, "commandId": "80-pickup", "missionId": "81", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 80, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3327.55}
+{"event": "replan", "jobs": 80, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 80, "station": "A", "at": 3346.4500000000003}
+{"event": "result", "jobs": 81, "commandId": "80-dropoff", "missionId": "81", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 81, "commandId": "81-pickup", "missionId": "82", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 81, "station": "B", "at": 3385.75}
+{"event": "result", "jobs": 82, "commandId": "81-dropoff", "missionId": "82", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 82, "commandId": "82-pickup", "missionId": "83", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 82, "station": "C", "at": 3424.0}
+{"event": "result", "jobs": 83, "commandId": "82-dropoff", "missionId": "83", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 83, "commandId": "83-pickup", "missionId": "84", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 83, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3449.4}
+{"event": "replan", "jobs": 83, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 83, "station": "A", "at": 3468.3}
+{"event": "result", "jobs": 84, "commandId": "83-dropoff", "missionId": "84", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 84, "commandId": "84-pickup", "missionId": "85", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 84, "station": "B", "at": 3507.6000000000004}
+{"event": "result", "jobs": 85, "commandId": "84-dropoff", "missionId": "85", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 85, "commandId": "85-pickup", "missionId": "86", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 85, "station": "C", "at": 3545.8500000000004}
+{"event": "result", "jobs": 86, "commandId": "85-dropoff", "missionId": "86", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 86, "commandId": "86-pickup", "missionId": "87", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 86, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3571.25}
+{"event": "replan", "jobs": 86, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 86, "station": "A", "at": 3590.15}
+{"event": "result", "jobs": 87, "commandId": "86-dropoff", "missionId": "87", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 87, "commandId": "87-pickup", "missionId": "88", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 87, "station": "B", "at": 3629.4500000000003}
+{"event": "result", "jobs": 88, "commandId": "87-dropoff", "missionId": "88", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 88, "commandId": "88-pickup", "missionId": "89", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 88, "station": "C", "at": 3667.7000000000003}
+{"event": "result", "jobs": 89, "commandId": "88-dropoff", "missionId": "89", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 89, "commandId": "89-pickup", "missionId": "90", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 89, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3693.1000000000004}
+{"event": "replan", "jobs": 89, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 89, "station": "A", "at": 3712.0}
+{"event": "result", "jobs": 90, "commandId": "89-dropoff", "missionId": "90", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 90, "station": "D", "at": 3736.1000000000004}
+{"event": "charged", "jobs": 90, "station": "D", "duration_s": 729.7358034919174}
+{"event": "dock", "jobs": 90, "station": "A", "at": 3741.9}
+{"event": "result", "jobs": 90, "commandId": "90-pickup", "missionId": "91", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 90, "station": "B", "at": 3771.3}
+{"event": "result", "jobs": 91, "commandId": "90-dropoff", "missionId": "91", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 91, "commandId": "91-pickup", "missionId": "92", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 91, "station": "C", "at": 3809.55}
+{"event": "result", "jobs": 92, "commandId": "91-dropoff", "missionId": "92", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 92, "commandId": "92-pickup", "missionId": "93", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 92, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3834.9500000000003}
+{"event": "replan", "jobs": 92, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 92, "station": "A", "at": 3853.8500000000004}
+{"event": "result", "jobs": 93, "commandId": "92-dropoff", "missionId": "93", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 93, "commandId": "93-pickup", "missionId": "94", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 93, "station": "B", "at": 3893.15}
+{"event": "result", "jobs": 94, "commandId": "93-dropoff", "missionId": "94", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 94, "commandId": "94-pickup", "missionId": "95", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 94, "station": "C", "at": 3931.4}
+{"event": "result", "jobs": 95, "commandId": "94-dropoff", "missionId": "95", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 95, "commandId": "95-pickup", "missionId": "96", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 95, "location": [-0.9342857142857143, 0.17885714285714283], "at": 3956.8}
+{"event": "replan", "jobs": 95, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 95, "station": "A", "at": 3975.7000000000003}
+{"event": "result", "jobs": 96, "commandId": "95-dropoff", "missionId": "96", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 96, "commandId": "96-pickup", "missionId": "97", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 96, "station": "B", "at": 4015.0}
+{"event": "result", "jobs": 97, "commandId": "96-dropoff", "missionId": "97", "station": "B", "status": "DELIVERED", "error_mm": 0.001708073298595538, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 97, "commandId": "97-pickup", "missionId": "98", "station": "B", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 97, "station": "C", "at": 4053.25}
+{"event": "result", "jobs": 98, "commandId": "97-dropoff", "missionId": "98", "station": "C", "status": "DELIVERED", "error_mm": 0.0018548514352514172, "travel_m": 3.2082758722636173, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 98, "commandId": "98-pickup", "missionId": "99", "station": "C", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 98, "location": [-0.9342857142857143, 0.17885714285714283], "at": 4078.65}
+{"event": "replan", "jobs": 98, "previous": [[-0.6, -1.4], [-0.2, -1.6], [0.05, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.6, -0.8], [-1.3, -1.1], [-0.2, -1.6], [0.05, -1.65]]}
+{"event": "dock", "jobs": 98, "station": "A", "at": 4097.55}
+{"event": "result", "jobs": 99, "commandId": "98-dropoff", "missionId": "99", "station": "A", "status": "DELIVERED", "error_mm": 0.0018490810479973188, "travel_m": 4.902307627067976, "lift_mm": 241.99997997283938}
+{"event": "result", "jobs": 99, "commandId": "99-pickup", "missionId": "100", "station": "A", "status": "LOADED", "lift_mm": 241.99997997283938}
+{"event": "dock", "jobs": 99, "station": "B", "at": 4136.85}
+{"event": "result", "jobs": 100, "commandId": "99-dropoff", "missionId": "100", "station": "B", "status": "DELIVERED", "error_mm": 0.0017815381591267084, "travel_m": 5.4811927776368305, "lift_mm": 241.99997997283938}
+{"event": "blocked", "jobs": 100, "location": [-0.8959641255605382, 0.18071748878923777], "at": 4163.35}
+{"event": "replan", "jobs": 100, "previous": [[0.6, 2.4], [0.0, 1.9], [-1.85, -1.65]], "path": [[-1.3, 0.2], [-1.6, -0.1], [-1.85, -1.65]]}
+{"event": "dock", "jobs": 100, "station": "D", "at": 4178.5}
+{"event": "charged", "jobs": 100, "station": "D", "duration_s": 260.7040761633091}

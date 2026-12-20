@@ -15,7 +15,7 @@ target_link_libraries(bench_physics PRIVATE gz-sim8::gz-sim8)
 install(TARGETS bench_physics DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/pick_place.py DESTINATION lib/${PROJECT_NAME} RENAME pick_place)
 install(FILES scripts/rgbd.py scripts/obstacle.py scripts/docking.py scripts/station_nav.py scripts/delivery.py scripts/fiducial.py
-        scripts/factory_nav.py scripts/factory_ops.py
+        scripts/factory_nav.py scripts/factory_ops.py scripts/shift_control.py scripts/factory_dispatch.py
         DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config urdf worlds DESTINATION share/${PROJECT_NAME})
 

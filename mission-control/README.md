@@ -1,5 +1,7 @@
 # SmartDrive Mission Control
 
+**V3 fabrika vardiyası** için [kurulum ve kabul testlerini](../docs/learning/v3-factory.md) izle. Gazebo paneli 3007, Isaac Sim paneli 3008 numaralı portta çalışır. Her profil kendi veritabanını ve operatör anahtarını kullanır.
+
 **V2 otonom taşıma** için [iki istasyonlu Gazebo profilini](../docs/learning/v2-manipulation.md#mission-control-ile-çalıştırma) kullan. Bu profil 3006 numaralı portta çalışır. Aşağıdaki kurulum, operatör onaylı V1 akışını anlatır.
 
 ## V1

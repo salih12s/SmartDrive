@@ -26,6 +26,18 @@ public sealed class MissionCoordinator(
     private const string RobotId = "smartdrive-01";
     private string AllowedBackend => config["Mission:Backend"] ?? "gazebo";
 
+    private bool FactoryShift => AllowedBackend is "gazebo-v3" or "isaac-v3";
+
+    // One workpiece, so each queued pickup must follow the preceding drop.
+    private static async Task<string> NextSource(MissionDb db, RobotRuntime robot)
+    {
+        var last = await db.Missions.Where(m => m.State == MissionStates.Queued ||
+            MissionStates.Active.Contains(m.State)).OrderByDescending(m => m.CreatedAt).FirstOrDefaultAsync();
+        if (last != null) return last.DropoffStationId;
+        var diag = JsonSerializer.Deserialize<Dictionary<string,string>>(robot.DiagnosticsJson ?? "{}");
+        return diag?.GetValueOrDefault("cargo") ?? "v3-a";
+    }
+
     private static void Event(MissionDb db, Guid? id, string type, string message) =>
         db.Events.Add(new MissionEvent { MissionId = id, Type = type, Message = message });
 
@@ -38,9 +50,21 @@ public sealed class MissionCoordinator(
         await db.Missions.Where(x => x.RobotId == RobotId && MissionStates.Active.Contains(x.State))
             .SingleOrDefaultAsync();
 
-    private static void FailActive(MissionDb db, Mission? mission, string reason)
+    private async Task CancelDependents(MissionDb db, Mission mission)
+    {
+        if (!FactoryShift) return;
+        foreach (var dependent in await db.Missions.Where(m => m.State == MissionStates.Queued &&
+                 m.CreatedAt > mission.CreatedAt).ToListAsync()) {
+            dependent.State = MissionStates.Cancelled;
+            dependent.CompletedAt = dependent.UpdatedAt = DateTime.UtcNow;
+            Event(db, dependent.Id, "cancelled", "Önceki teslimat tamamlanamadı");
+        }
+    }
+
+    private async Task FailActive(MissionDb db, Mission? mission, string reason)
     {
         if (mission is null) return;
+        await CancelDependents(db, mission);
         mission.State = MissionStates.Failed;
         mission.FailureReason = reason;
         mission.ActiveCommandId = null;
@@ -89,7 +113,7 @@ public sealed class MissionCoordinator(
         var stations = await db.Stations.OrderBy(x => x.Id).ToListAsync();
         var events = await db.Events.OrderByDescending(x => x.Id).Take(100).ToListAsync();
         return new { robot, missions, pendingMissions, stations, events,
-            mapAvailable = map.Current is not null, backend = AllowedBackend };
+            nextSource = FactoryShift ? await NextSource(db, robot) : null, mapAvailable = map.Current is not null, backend = AllowedBackend };
     }
 
     public object? Map() => map.Current;
@@ -111,7 +135,12 @@ public sealed class MissionCoordinator(
             }
             var stations = await db.Stations.Where(x =>
                 x.Id == request.PickupStationId || x.Id == request.DropoffStationId).ToListAsync();
-            if (stations.Count != 2 ||
+            if (FactoryShift) {
+                if (request.Priority != 0 || stations.Count != 2 || stations.Any(x => x.Kind != "transfer"))
+                    throw new DomainError(400, "Factory transfers use FIFO, priority 0 and stations A/B/C");
+                if (request.PickupStationId != await NextSource(db, await Robot(db)))
+                    throw new DomainError(409, "Küpün sıradaki istasyonu değişti. Kuyruğu yenileyin.");
+            } else if (stations.Count != 2 ||
                 !stations.Any(x => x.Id == request.PickupStationId && x.Kind == "pickup") ||
                 !stations.Any(x => x.Id == request.DropoffStationId && x.Kind == "dropoff"))
                 throw new DomainError(400, "Invalid pickup or dropoff station");
@@ -168,6 +197,7 @@ public sealed class MissionCoordinator(
             if (mission.State == MissionStates.Cancelled) return mission;
             if (MissionStates.IsTerminal(mission.State)) throw new DomainError(409, $"Mission is {mission.State}");
             var active = mission.RobotId is not null;
+            await CancelDependents(db, mission);
             mission.State = MissionStates.Cancelled;
             mission.ActiveCommandId = null;
             mission.CompletedAt = mission.UpdatedAt = DateTime.UtcNow;
@@ -215,7 +245,7 @@ public sealed class MissionCoordinator(
             robot.Armed = false;
             var active = await Active(db);
             if (active is not null) {
-                FailActive(db, active, "Operator disarmed robot");
+                await FailActive(db, active, "Operator disarmed robot");
                 db.Commands.RemoveRange(await db.Commands.Where(x => x.MissionId == active.Id && x.ClaimedAt == null).ToListAsync());
                 db.Commands.Add(new GatewayCommand { MissionId = active.Id, Kind = "cancel" });
             }
@@ -235,7 +265,7 @@ public sealed class MissionCoordinator(
 
     public async Task<RobotRuntime> Register(RegisterGatewayRequest request)
     {
-        if (request.Backend != AllowedBackend || request.Backend is not ("gazebo" or "isaac" or "gazebo-v2"))
+        if (request.Backend != AllowedBackend || request.Backend is not ("gazebo" or "isaac" or "gazebo-v2" or "gazebo-v3" or "isaac-v3"))
             throw new DomainError(403, "Mission gateway is limited to the configured simulation backend");
         if (string.IsNullOrWhiteSpace(request.SessionId) || request.SessionId.Length > 128)
             throw new DomainError(400, "Invalid session ID");
@@ -243,8 +273,9 @@ public sealed class MissionCoordinator(
         try {
             await using var db = await factory.CreateDbContextAsync();
             var robot = await Robot(db);
-            FailActive(db, await Active(db), "Gateway reconnected; operator re-arm required");
+            await FailActive(db, await Active(db), "Gateway reconnected; operator re-arm required");
             db.Commands.RemoveRange(await db.Commands.Where(x => x.ClaimedAt == null).ToListAsync());
+            if (FactoryShift) robot.DiagnosticsJson = null;
             robot.GatewaySessionId = request.SessionId;
             robot.Backend = request.Backend;
             robot.Armed = false;
@@ -318,20 +349,20 @@ public sealed class MissionCoordinator(
             if (mission is null) return; // duplicate or stale result
             mission.ActiveCommandId = null;
             mission.UpdatedAt = DateTime.UtcNow;
-            if (AllowedBackend == "gazebo-v2") {
+            if (AllowedBackend == "gazebo-v2" || FactoryShift) {
                 if (request.Status == "LOADED" && mission.State == MissionStates.ToPickup) {
-                    Event(db, mission.Id, "load_verified", "A · Kavrama ve taşıma pozisyonu doğrulandı");
+                    Event(db, mission.Id, "load_verified", $"{char.ToUpperInvariant(mission.PickupStationId[^1])} · Kavrama ve taşıma pozisyonu doğrulandı");
                     var station = await db.Stations.SingleAsync(x => x.Id == mission.DropoffStationId);
                     EnqueueNavigate(db, mission, station, "dropoff");
                 } else if (request.Status == "DELIVERED" && mission.State == MissionStates.ToDropoff) {
                     mission.State = MissionStates.Completed;
                     mission.CompletedAt = mission.UpdatedAt;
                     robot.Status = RobotStates.Idle;
-                    Event(db, mission.Id, "delivery_verified", "B · Bırakma ve kolun toplanması doğrulandı");
+                    Event(db, mission.Id, "delivery_verified", $"{char.ToUpperInvariant(mission.DropoffStationId[^1])} · Bırakma ve kolun toplanması doğrulandı");
                     await db.SaveChangesAsync();
                     await StartNext(db, robot);
                 } else {
-                    FailActive(db, mission, $"V2 {request.Status}: {request.Error ?? "unexpected phase"}");
+                    await FailActive(db, mission, $"{AllowedBackend} {request.Status}: {request.Error ?? "unexpected phase"}");
                     robot.Armed = false;
                     robot.Status = RobotStates.Fault;
                 }
@@ -344,7 +375,7 @@ public sealed class MissionCoordinator(
                 robot.Status = RobotStates.Waiting;
                 Event(db, mission.Id, "dropoff_arrived", "Waiting for operator unload confirmation");
             } else {
-                FailActive(db, mission, $"Nav2 {request.Status}: {request.Error ?? "unknown"}");
+                await FailActive(db, mission, $"Nav2 {request.Status}: {request.Error ?? "unknown"}");
                 robot.Armed = false;
                 robot.Status = RobotStates.Fault;
             }
@@ -383,7 +414,7 @@ public sealed class MissionCoordinator(
                 if (faultLines.Count > 0 && robot.Armed) {
                     var active = await Active(db);
                     if (active is not null) {
-                        FailActive(db, active, "ROS diagnostic fault");
+                        await FailActive(db, active, "ROS diagnostic fault");
                         db.Commands.RemoveRange(await db.Commands.Where(x => x.MissionId == active.Id && x.ClaimedAt == null).ToListAsync());
                         db.Commands.Add(new GatewayCommand { MissionId = active.Id, Kind = "cancel" });
                     }
@@ -419,7 +450,7 @@ public sealed class MissionCoordinator(
             var robot = await Robot(db);
             if (robot.Status == RobotStates.Offline || robot.LastSeenAt is null ||
                 DateTime.UtcNow - robot.LastSeenAt <= TimeSpan.FromSeconds(6)) return;
-            FailActive(db, await Active(db), "Mission gateway heartbeat lost");
+            await FailActive(db, await Active(db), "Mission gateway heartbeat lost");
             db.Commands.RemoveRange(await db.Commands.Where(x => x.ClaimedAt == null).ToListAsync());
             robot.Armed = false;
             robot.Status = RobotStates.Offline;

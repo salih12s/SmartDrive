@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_prefix, get_package_share_path
 
+import numpy as np
+
 import delivery
 import docking
 import fiducial
@@ -24,7 +26,7 @@ STATIONS = {'A': (7, .05, -1.65), 'B': (12, 1.78, 2.40),
 OPTICS = (.062, 2.74, .068)
 
 
-def layout(out):
+def layout(out, dispatch=False):
     scene = ET.parse(out / 'scene.sdf')
     world = scene.find('world')
     factory = ET.parse(get_package_share_path('smartdrive_navigation') /
@@ -32,6 +34,19 @@ def layout(out):
     world.append(factory.find("plugin[@filename='gz-sim-imu-system']"))
     crossing = get_package_share_path('smartdrive_manipulation') / 'worlds/crossing.sdf'
     world.append(ET.parse(crossing).find('model'))
+    if dispatch:
+        # Conservative collision boxes for an autonomous forklift and a pedestrian.
+        fork = world.find("model[@name='crossing']")
+        for size in fork.findall('.//size'):
+            size.text = '.44 .50 .8'
+        person = deepcopy(fork)
+        person.set('name', 'pedestrian')
+        person.find('pose').text = '1.02 -3.15 .86 0 0 0'
+        for size in person.findall('.//size'):
+            size.text = '.32 .32 1.7'
+        for color in person.findall('.//material/*'):
+            color.text = '.8 .15 .28 1'
+        world.append(person)
     obstacles = []
     for model in factory.findall('model'):
         if model.get('name') == 'ground_plane':
@@ -82,7 +97,7 @@ def layout(out):
             table.append(shape)
         if name == 'A':
             world.find("model[@name='workpiece']/pose").text = f'{x+.164} {y+.556} .704 0 0 0'
-        if name != 'C':
+        if name != "C" or dispatch:
             device = deepcopy(camera)
             device.set('name', 'overhead_rgbd'+suffix)
             sensor = device.find('link/sensor')
@@ -175,7 +190,7 @@ def execute(nav, plan, pickup):
     nav.brake()
 
 
-def handle(nav, arm, names, camera, calibration, report, frame, reject):
+def handle(nav, arm, names, camera, calibration, report, frame, reject, cursor=(0, 0)):
     out, name = nav.out, report['station']
     _, x, y = STATIONS[name]
     pickup = camera is not None
@@ -191,6 +206,14 @@ def handle(nav, arm, names, camera, calibration, report, frame, reject):
                 raise reject('moved_during_scan')
 
         image = sensor.capture(nav.physics, capture, advance)
+        # Limit orange segmentation to the tabletop footprint. Other vehicles
+        # can enter the camera frustum but cannot be picked off the floor.
+        rgb, depth, intrinsics = image
+        v, u = np.ogrid[:rgb.shape[0], :rgb.shape[1]]
+        scale = pose[2]-calibration[2]-calibration[1]
+        outside = ((abs(u+.5-intrinsics[2])*scale > .38*intrinsics[0]) |
+                   (abs(v+.5-intrinsics[5])*scale > .18*intrinsics[4]))
+        image = (np.where(outside[..., None], np.uint8(0), rgb), depth, intrinsics)
         report['vision'] = rgbd.locate(*image, pose, *calibration[1:], zone=(x+.08, x+.28, y+.43, y+.62))
         target = report['vision']['center_m']
     else:
@@ -202,7 +225,10 @@ def handle(nav, arm, names, camera, calibration, report, frame, reject):
     first = int(nav.state.tick)//20
     report['first_arm_tick'] = 20*(first+1)
     execute(nav, plan, pickup)
-    rows = delivery.trace(out)
+    rows = delivery.trace(out, cursor)
+    first -= cursor[0]
+    if first < 0 or len(rows)+cursor[0] != int(nav.state.tick)//20:
+        raise RuntimeError("trace cursor out of sync")
     samples = rows[first:first+len(plan)//20]
     if len(samples) != len(plan)//20:
         raise RuntimeError('incomplete arm trace')
@@ -224,9 +250,9 @@ def handle(nav, arm, names, camera, calibration, report, frame, reject):
     return rows
 
 
-def audit_load(rows, pickup, dropoff):
-    start = pickup['end_tick']//20-1
-    end = dropoff['first_arm_tick']//20-1
+def audit_load(rows, pickup, dropoff, offset=0):
+    start = pickup['end_tick']//20-1-offset
+    end = dropoff['first_arm_tick']//20-1-offset
     transit = rows[start:end]
     distance = sum(float(r['speed'])*.02 for r in transit)
     turn = sum(abs(float(r['yaw_rate']))*.02 for r in transit)

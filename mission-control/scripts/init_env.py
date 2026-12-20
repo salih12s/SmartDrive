@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--backend', choices=('gazebo', 'isaac', 'gazebo-v2'), default='gazebo')
+    parser.add_argument('--backend', choices=('gazebo', 'isaac', 'gazebo-v2', 'gazebo-v3', 'isaac-v3'), default='gazebo')
     parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1] / '.env')
     args = parser.parse_args()
     path = args.output

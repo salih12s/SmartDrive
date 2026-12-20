@@ -1,0 +1,167 @@
+{
+  "backend": "gazebo-v3",
+  "samples": 9836,
+  "duration_s": 196.72,
+  "traces_checked": [
+    "barrier_contact_ticks",
+    "pedestal_contact_ticks"
+  ],
+  "contacts": 0,
+  "forklift_m": 3.00018,
+  "pedestrian_m": 2.3504,
+  "events": [
+    {
+      "event": "charged",
+      "jobs": 0,
+      "station": "D",
+      "duration_s": 768.2322222222228
+    },
+    {
+      "event": "result",
+      "jobs": 0,
+      "commandId": "d8da497d-79f4-4734-a4d8-5e12cb591efc",
+      "missionId": "d50c70a8-439d-4aa7-ac6e-34202f69384b",
+      "station": "A",
+      "status": "LOADED",
+      "center": [
+        0.21354792623095964,
+        -1.0945742394141387,
+        0.703999997138977
+      ],
+      "tick": 34580
+    },
+    {
+      "event": "result",
+      "jobs": 1,
+      "commandId": "2114ac52-8a32-49d2-9507-e3ab7c85c7dd",
+      "missionId": "d50c70a8-439d-4aa7-ac6e-34202f69384b",
+      "station": "B",
+      "status": "DELIVERED",
+      "error_mm": 1.756,
+      "travel_m": 5.976,
+      "lift_mm": 111.385,
+      "tick": 92320
+    },
+    {
+      "event": "result",
+      "jobs": 1,
+      "commandId": "808da1f1-21d3-40fb-beaa-1cbbb6860f4d",
+      "missionId": "ac4d8617-955b-4483-b041-b2385023d96e",
+      "station": "B",
+      "status": "LOADED",
+      "center": [
+        1.9419977891629507,
+        2.939923582492257,
+        0.7039996395111083
+      ],
+      "tick": 103460
+    },
+    {
+      "event": "result",
+      "jobs": 2,
+      "commandId": "6193c7f7-d2a0-40ca-887c-c29673598d3d",
+      "missionId": "ac4d8617-955b-4483-b041-b2385023d96e",
+      "station": "C",
+      "status": "DELIVERED",
+      "error_mm": 2.393,
+      "travel_m": 4.102,
+      "lift_mm": 111.381,
+      "tick": 145920
+    },
+    {
+      "event": "result",
+      "jobs": 2,
+      "commandId": "f54e0228-2cde-4ea9-bfa2-849ef471fb32",
+      "missionId": "5b2ba32e-69af-4914-9aa9-e1669c17172a",
+      "station": "C",
+      "status": "LOADED",
+      "center": [
+        -1.0926529300202525,
+        2.209923586651543,
+        0.7039999375343322
+      ],
+      "tick": 157020
+    },
+    {
+      "event": "result",
+      "jobs": 3,
+      "commandId": "a4550946-8dc5-4ce7-8fef-a6ca1d2952b0",
+      "missionId": "5b2ba32e-69af-4914-9aa9-e1669c17172a",
+      "station": "A",
+      "status": "DELIVERED",
+      "error_mm": 1.492,
+      "travel_m": 5.063,
+      "lift_mm": 111.384,
+      "tick": 196720
+    }
+  ],
+  "repeat": {
+    "samples": 7356,
+    "duration_s": 147.12,
+    "contacts": 0,
+    "missions": {
+      "ede8da60-c0a2-47cf-8739-d919b7f343f7": "COMPLETED",
+      "87a70341-1b79-4a3f-bd1a-54f46d534123": "COMPLETED"
+    },
+    "events": [
+      {
+        "event": "charged",
+        "jobs": 0,
+        "station": "D",
+        "duration_s": 768.2237777777783
+      },
+      {
+        "event": "result",
+        "jobs": 0,
+        "commandId": "ef0f50be-459a-4073-8557-14e20ae62142",
+        "missionId": "87a70341-1b79-4a3f-bd1a-54f46d534123",
+        "station": "A",
+        "status": "LOADED",
+        "center": [
+          0.21354792623095964,
+          -1.0945742394141387,
+          0.703999997138977
+        ],
+        "tick": 35780
+      },
+      {
+        "event": "result",
+        "jobs": 1,
+        "commandId": "198532ea-254b-43d8-9986-fbead4ba095a",
+        "missionId": "87a70341-1b79-4a3f-bd1a-54f46d534123",
+        "station": "B",
+        "status": "DELIVERED",
+        "error_mm": 0.503,
+        "travel_m": 5.922,
+        "lift_mm": 111.386,
+        "tick": 93220
+      },
+      {
+        "event": "result",
+        "jobs": 1,
+        "commandId": "cec6ea68-002a-41a0-8f79-12253fe4c791",
+        "missionId": "ede8da60-c0a2-47cf-8739-d919b7f343f7",
+        "station": "B",
+        "status": "LOADED",
+        "center": [
+          1.9404476770506613,
+          2.939923575837398,
+          0.7039991626739501
+        ],
+        "tick": 104200
+      },
+      {
+        "event": "result",
+        "jobs": 2,
+        "commandId": "8190c1c3-5d2b-449e-b97c-d5bf2149cae1",
+        "missionId": "ede8da60-c0a2-47cf-8739-d919b7f343f7",
+        "station": "C",
+        "status": "DELIVERED",
+        "error_mm": 1.404,
+        "travel_m": 4.122,
+        "lift_mm": 111.379,
+        "tick": 147120
+      }
+    ]
+  }
+}

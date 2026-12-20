@@ -58,7 +58,8 @@ int main(int argc, char **argv) try {
 
   std::vector<sim::Joint> joints;
   sim::Link part, palm, base;
-  sim::Joint lane;
+  sim::Joint lane, walkway;
+  bool walking = false;
   bool crossing = false, moving = false;
   std::vector<sim::Joint> wheels;
   std::array<double, 2> drive{};
@@ -97,7 +98,7 @@ int main(int argc, char **argv) try {
       ecm.CreateComponent(pedestal, sim::components::ContactSensorData());
       // The factory fixture keeps the same free robot and workpiece for each job.
       for (const auto &name : {"east_wall", "west_wall", "north_wall", "south_wall",
-                               "rack_a", "rack_b", "pallet", "crate", "crossing"}) {
+                               "rack_a", "rack_b", "pallet", "crate", "crossing", "pedestrian"}) {
         sim::Model obstacle(world.ModelByName(ecm, name));
         if (!obstacle.Valid(ecm)) continue;
         if (std::string(name) == "crossing") {
@@ -105,6 +106,11 @@ int main(int argc, char **argv) try {
           lane = sim::Joint(obstacle.JointByName(ecm, "lane"));
           if (!lane.Valid(ecm)) throw std::runtime_error("missing cart lane");
           lane.EnablePositionCheck(ecm);
+        }
+        if (std::string(name) == "pedestrian") {
+          walkway = sim::Joint(obstacle.JointByName(ecm, "lane"));
+          if (!walkway.Valid(ecm)) throw std::runtime_error("missing pedestrian path");
+          walkway.EnablePositionCheck(ecm);
         }
         sim::Link body(obstacle.LinkByName(ecm, "body"));
         const auto shape = body.CollisionByName(ecm, "collision");
@@ -127,6 +133,7 @@ int main(int argc, char **argv) try {
       trace << ",base_x,base_y,base_z,roll,pitch,yaw,speed,yaw_rate,left_rad,right_rad,"
                "left_cmd,right_cmd,pedestal_contact_ticks,stowed";
       if (crossing) trace << ",cart_travel";
+      if (walkway.Valid(ecm)) trace << ",pedestrian_travel";
     }
     trace << '\n';
     if (block.Valid(ecm)) part = sim::Link(block.LinkByName(ecm, "block"));
@@ -141,6 +148,10 @@ int main(int argc, char **argv) try {
     }
   });
   fixture.OnPreUpdate([&](const auto &info, auto &ecm) {
+    if (walkway.Valid(ecm)) {
+      walking |= carrying && drive[0] + drive[1] > 0;
+      walkway.SetVelocity(ecm, {walking && walkway.Position(ecm)->at(0) < 2.35 ? .52 : 0.});
+    }
     if (crossing) {
       // The cart starts with the first departure and moves independently.
       moving |= drive[0] + drive[1] > 0;
@@ -232,6 +243,7 @@ int main(int argc, char **argv) try {
       feedback = state.str();
       trace << ',' << feedback;
       if (crossing) trace << ',' << lane.Position(ecm)->at(0);
+      if (walkway.Valid(ecm)) trace << ',' << walkway.Position(ecm)->at(0);
     }
     trace << '\n';
     if (mobile) trace.flush();
