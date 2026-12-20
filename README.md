@@ -2,9 +2,19 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V5.0 · Simulation digital twin
+
+Run `tools/v5/run.sh` with Python, NumPy and OpenCV. Open [Digital Twin](http://127.0.0.1:3009/twin) to scrub the included recordings. The dashboard works without ROS, a GPU or a physical robot. For live data, start a simulation in another terminal and select **Canlı izle**.
+
+Three articulated RevF1 robots each lifted a free 80 g cube, drove 1.5 m and released it in a shared Isaac Sim scene. The largest measured placement error was 3.14 mm. Separate Gazebo runs tested a neural RGB-D part classifier in two consecutive deliveries and checked Nav2 recovery from sensor loss. The ROS 2 STM32 driver passed 14 checks against a software serial emulator. These experiments use independent clocks and the twin has read-only access.
+
+[Setup and results in Turkish](docs/learning/v5-twin.md) · [PhysX](docs/learning/results/v5/transfer.json) · [Gazebo](docs/learning/results/v5/factory.json) · [Virtual motors](docs/learning/results/v5/motors.json)
+
+![Three simultaneous payload transfers in the digital twin](docs/learning/figures/v5/twin.png)
+
 ## V4.0 · Three-robot fleet
 
-Start `python3 mission-control/fleet/server.py` with NumPy and OpenCV installed and open [Mission Control V4](http://127.0.0.1:3009). Queue transfers from A/B/C to X/Y/Z. Try a wrong part or close the central aisle before starting. The local Python and SQLite simulator reserves time slots for pickup, delivery and return to three dedicated charge bays.
+Start `python3 mission-control/fleet/server.py` with NumPy and OpenCV installed and open [Mission Control](http://127.0.0.1:3009). Queue transfers from A/B/C to X/Y/Z. Try a wrong part or close the central aisle before starting. The local Python and SQLite simulator reserves time slots for pickup, delivery and return to three dedicated charge bays.
 
 ![Three RevF1 robots with reserved routes in Mission Control V4](docs/learning/figures/v4/fleet.png)
 

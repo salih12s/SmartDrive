@@ -94,7 +94,8 @@ def test_restart_preserves_custody_and_reservations_but_requires_resume(tmp_path
 
 
 @pytest.mark.parametrize('problem', ['missing', 'multiple', 'color', 'shape', 'invalid_depth', 'calibration'])
-def test_detector_refuses_unsafe_input(problem):
+@pytest.mark.parametrize('classifier', ['qda', 'deep'])
+def test_detector_refuses_unsafe_input(problem, classifier):
     rgb = np.zeros((80, 120, 3), dtype=np.uint8)
     rgb[:] = [250, 160, 48]
     d = np.full((80, 120), 0.77)
@@ -103,7 +104,14 @@ def test_detector_refuses_unsafe_input(problem):
 
     def locate():
         return detect(
-            rgb, d, k, (0, 0, 1.45, 0, math.pi / 2, math.pi / 2), 0.048, 0.68, (-0.1, 0.1, -0.1, 0.1)
+            rgb,
+            d,
+            k,
+            (0, 0, 1.45, 0, math.pi / 2, math.pi / 2),
+            0.048,
+            0.68,
+            (-0.1, 0.1, -0.1, 0.1),
+            classifier=classifier,
         )
 
     assert locate()['confidence'] >= 0.95

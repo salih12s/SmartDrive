@@ -1,4 +1,4 @@
-"""Local V4 Mission Control simulator. No ROS, serial or hardware commands."""
+"""Local Mission Control simulator and read-only simulation telemetry."""
 
 import argparse
 import csv
@@ -8,11 +8,30 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sqlite3
 import threading
+import time
 
 import engine
 from planner import AISLES, DOCKS, SECONDS
 
 WEB = Path(__file__).parent / 'web'
+
+
+REPLAYS = WEB.parents[2] / 'docs/learning/results/v5'
+SOURCES = ('gazebo', 'stm32-pty', 'transfer')
+
+
+def snapshot(root, source):
+    if source not in SOURCES:
+        return {'live': False}
+    try:
+        data = json.loads((root / source / 'latest.json').read_bytes())
+        age = time.time() - data['at']
+        valid = len(data['robots']) == 3 if source == 'transfer' else len(data['pose']) == 5
+        if data['source'] == source and 0 <= age < 1.5 and valid:
+            return {'live': True, 'frame': data}
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return {'live': False}
 
 
 class Control:
@@ -116,7 +135,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(self.server.control.view())
         if self.path == '/jobs.csv':
             return self.reply(self.server.control.export(), 'text/csv')
+        for source in SOURCES:
+            if self.path == f'/api/twin/{source}/live':
+                return self.reply(json.dumps(snapshot(self.server.twin, source)).encode())
+            if self.path == f'/api/twin/{source}/replay':
+                path = self.server.twin / source / 'replay.json'
+                if not path.is_file():
+                    path = REPLAYS / f'{source}-replay.json'
+                if not path.is_file():
+                    return self.send_error(404)
+                return self.reply(path.read_bytes())
         assets = {
+            '/twin': ('twin.html', 'text/html'),
+            '/twin.css': ('twin.css', 'text/css'),
+            '/twin.js': ('twin.js', 'text/javascript'),
             '/': ('index.html', 'text/html'),
             '/fleet.css': ('fleet.css', 'text/css'),
             '/fleet.js': ('fleet.js', 'text/javascript'),
@@ -149,9 +181,10 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(json.dumps(dict(error=str(exc))).encode(), code=400)
 
 
-def serve(path, port, interval):
+def serve(path, port, interval, twin=Path('build/v5')):
     path.parent.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    server.twin = twin
     server.control = Control(path)
     stop = threading.Event()
 
@@ -161,7 +194,7 @@ def serve(path, port, interval):
 
     thread = threading.Thread(target=worker, daemon=True)
     thread.start()
-    print(f'Mission Control V4 · http://127.0.0.1:{server.server_port}', flush=True)
+    print(f'Mission Control V5 · http://127.0.0.1:{server.server_port}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -178,7 +211,8 @@ if __name__ == '__main__':
     p.add_argument('--db', type=Path, default=Path('build/v4/fleet.sqlite3'))
     p.add_argument('--port', type=int, default=3009)
     p.add_argument('--interval', type=float, default=0.65, help='Wall seconds per 4 s simulation tick')
+    p.add_argument('--twin-dir', type=Path, default=Path('build/v5'))
     args = p.parse_args()
     if not 0.02 <= args.interval <= 10:
         p.error('interval must be 0.02–10')
-    serve(args.db, args.port, args.interval)
+    serve(args.db, args.port, args.interval, args.twin_dir)

@@ -106,7 +106,7 @@ def mount(stage, root, urdf):
     return drives
 
 
-def run(app, local, out):
+def assemble(app, local):
     import omni.usd, omni.physx
     from pxr import UsdGeom as G, UsdPhysics as P, Gf
 
@@ -139,8 +139,7 @@ def run(app, local, out):
     bind(floor.GetPrim(), 'GroundGrip')
     robots = []
     urdf = ET.parse(local / 'mobile.urdf')
-    velocities = (0.18, 0.12, 0.07)
-    for i in range(len(velocities)):
+    for i in range(3):
         root = f'/World/AMR{i + 1}'
         robot = G.Xform.Define(stage, root)
         robot.GetPrim().GetReferences().AddReference(str(local / 'factory.usda'), '/World/Robot')
@@ -163,6 +162,15 @@ def run(app, local, out):
             for side in ('left', 'right')
         ]
         robots.append((root, drives, wheels))
+    return stage, robots
+
+
+def run(app, local, out):
+    import omni.physx
+    from pxr import UsdGeom as G
+
+    stage, robots = assemble(app, local)
+    velocities = (0.18, 0.12, 0.07)
     app.update()
     stage.Flatten().Export(str(out / 'revf1-fleet.usdc'))
     physics = omni.physx.get_physx_interface()

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartDrive · Dijital ikiz</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/fleet.css" />
+    <link rel="stylesheet" href="/twin.css" />
+    <script defer src="/twin.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M4 10 16 3 28 10 16 17Z M4 16 16 23 28 16 M4 22 16 29 28 22" /></svg
+        >SmartDrive
+      </div>
+      <span class="crumb">Mission Control</span><span class="version">V5.0</span>
+      <div class="spacer"></div>
+      <a href="/">← Filo paneli</a>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">REVF1 &nbsp; / &nbsp; SİMÜLASYON</div>
+          <h1>Dijital ikiz</h1>
+        </div>
+        <div class="actions">
+          <select id="source" aria-label="Deney">
+            <option value="transfer">Isaac Sim · Üç robot</option>
+            <option value="gazebo">Gazebo · Navigasyon</option>
+            <option value="stm32-pty">STM32 · Sanal motorlar</option>
+          </select>
+          <button id="live" hidden>Canlı izle</button>
+        </div>
+      </div>
+      <div class="twin">
+        <section class="panel">
+          <div class="bar">
+            <h2 id="scene"></h2>
+            <span id="connect" role="status"></span>
+          </div>
+          <canvas width="900" height="540" aria-label="Simülasyon konumları ve ölçümler"></canvas>
+          <div class="controls">
+            <button id="play" class="primary">Oynat</button>
+            <input type="range" min="0" max="1000" value="0" id="seek" aria-label="Kayıt konumu" />
+            <output id="time"></output>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="bar">
+            <h2>Telemetri</h2>
+            <span id="phase" class="pill"></span>
+          </div>
+          <div id="readings"></div>
+          <p id="note"></p>
+        </section>
+      </div>
+      <footer>Salt okunur · Her deney kendi simülasyon saatini kullanır.</footer>
+    </main>
+  </body>
+</html>

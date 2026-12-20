@@ -1,0 +1,90 @@
+.twin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 29%);
+  gap: 18px;
+}
+.twin .panel {
+  display: flex;
+  flex-direction: column;
+}
+.twin .bar {
+  flex: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  background: #0c1521;
+  margin: auto 0;
+}
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 15px;
+  border-top: 1px solid var(--edge);
+}
+#play {
+  min-width: 90px;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+output {
+  font: 13px monospace;
+  flex-shrink: 0;
+}
+#readings {
+  padding: 0 20px;
+}
+#readings h3 {
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+#readings div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 2;
+  color: #adc3db;
+}
+#readings b {
+  color: var(--text);
+  font-family: monospace;
+}
+#note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: auto 0 0;
+  padding: 24px 20px;
+}
+@media (max-width: 950px) {
+  .twin {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  select {
+    max-width: 58vw;
+  }
+  .controls {
+    gap: 8px;
+    padding: 9px;
+  }
+  output {
+    font-size: 11px;
+  }
+  #play {
+    min-width: 68px;
+    padding: 8px;
+  }
+}
+#source {
+  width: auto;
+  margin: 0;
+}
+#live {
+  white-space: nowrap;
+}

@@ -40,7 +40,9 @@ def score(color):
     return float(p[0] / p.sum()) if likelihood[0] > 1 else 0.0
 
 
-def detect(rgb, depth, k, pose, side, table_z, zone):
+def detect(rgb, depth, k, pose, side, table_z, zone, classifier='qda'):
+    if classifier not in ('qda', 'deep'):
+        raise ValueError('unknown classifier')
     if (
         len(k) != 9
         or len(pose) != 6
@@ -75,7 +77,12 @@ def detect(rgb, depth, k, pose, side, table_z, zone):
         ]
         if not (zone[0] <= center[0] <= zone[1] and zone[2] <= center[1] <= zone[3]):
             continue
-        confidence = score(np.median(rgb[mask], axis=0))
+        if classifier == 'deep':
+            from deep_vision import score as neural_score
+
+            confidence = neural_score(rgb[y : y + h, x : x + w])
+        else:
+            confidence = score(np.median(rgb[mask], axis=0))
         if confidence >= 0.95:
             found.append(
                 dict(
@@ -83,7 +90,7 @@ def detect(rgb, depth, k, pose, side, table_z, zone):
                     top_box_px=[x, y, w, h],
                     top_depth_m=d,
                     confidence=round(confidence, 6),
-                    model='rgbd-qda-v1',
+                    model='rgbd-mlp-v1' if classifier == 'deep' else 'rgbd-qda-v1',
                 )
             )
     if len(found) != 1:

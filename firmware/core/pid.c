@@ -10,7 +10,7 @@ static float clamp_duty(float value)
 bool pid_init(Pid *pid, PidConfig config)
 {
     *pid = (Pid){.config = config};
-    return config.mode >= PID_MODE_P && config.mode <= PID_MODE_PID &&
+    return (config.mode == PID_MODE_P || config.mode == PID_MODE_PI || config.mode == PID_MODE_PID) &&
            isfinite(config.kp) && config.kp >= 0.0f &&
            isfinite(config.ki) && config.ki >= 0.0f &&
            isfinite(config.kd) && config.kd >= 0.0f &&

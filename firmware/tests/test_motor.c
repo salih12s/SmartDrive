@@ -51,6 +51,10 @@ static bool test_pid(void)
     CHECK(pid.integral < integral && pid.integral >= 0.0f);
 
     PidConfig mode = config.pid;
+    mode.mode = (PidMode) -1;
+    CHECK(!pid_init(&pid, mode));
+    mode.mode = (PidMode) 3;
+    CHECK(!pid_init(&pid, mode));
     mode.mode = PID_MODE_P;
     CHECK(pid_init(&pid, mode));
     CHECK(pid_step(&pid, 50.0f, 45.0f, MOTOR_DT_S, &duty));

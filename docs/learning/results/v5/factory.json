@@ -1,0 +1,112 @@
+{
+  "scenario": "factory",
+  "passed": true,
+  "checks": {
+    "delivery_AB": true,
+    "delivery_BC": true,
+    "crossing_stop": true,
+    "no_contact": true,
+    "returned": true,
+    "live_sensors": true
+  },
+  "stations": [
+    {
+      "station": "A",
+      "action": "pick",
+      "marker": 7,
+      "verified_tick": 24240,
+      "position_error_mm": 1.444,
+      "vision": {
+        "center_m": [
+          0.21354792623095964,
+          -1.0945742394141387,
+          0.703999997138977
+        ],
+        "top_box_px": [
+          410,
+          221,
+          31,
+          31
+        ],
+        "top_depth_m": 0.722000002861023,
+        "confidence": 0.999751,
+        "model": "rgbd-mlp-v1"
+      },
+      "end_tick": 34780
+    },
+    {
+      "station": "B",
+      "action": "place",
+      "marker": 12,
+      "verified_tick": 77820,
+      "position_error_mm": 3.324,
+      "end_tick": 87520,
+      "placement_error_mm": 1.541,
+      "loaded_travel_m": 5.886,
+      "minimum_loaded_lift_mm": 111.364
+    },
+    {
+      "station": "B",
+      "action": "pick",
+      "marker": 12,
+      "verified_tick": 88440,
+      "position_error_mm": 3.324,
+      "vision": {
+        "center_m": [
+          1.9381222048063815,
+          2.9399235849878287,
+          0.7039998183250427
+        ],
+        "top_box_px": [
+          406,
+          231,
+          32,
+          31
+        ],
+        "top_depth_m": 0.7220001816749573,
+        "confidence": 0.999753,
+        "model": "rgbd-mlp-v1"
+      },
+      "end_tick": 98620
+    },
+    {
+      "station": "C",
+      "action": "place",
+      "marker": 23,
+      "verified_tick": 132040,
+      "position_error_mm": 2.466,
+      "end_tick": 141720,
+      "placement_error_mm": 1.589,
+      "loaded_travel_m": 4.114,
+      "minimum_loaded_lift_mm": 111.38
+    },
+    {
+      "station": "D",
+      "action": "park",
+      "marker": 30,
+      "verified_tick": 176640,
+      "position_error_mm": 2.479
+    }
+  ],
+  "completed_jobs": 2,
+  "samples": {
+    "lidar": 1386,
+    "imu": 5538,
+    "ekf": 6906,
+    "amcl": 882
+  },
+  "lidar_stops": [
+    {
+      "start_ms": 6040,
+      "range_m": 0.5869976885647634,
+      "end_ms": 6100
+    },
+    {
+      "start_ms": 104400,
+      "range_m": 0.4856081207520544,
+      "end_ms": 104640
+    }
+  ],
+  "duration_s": 176.78,
+  "stale_stop_samples": 0
+}

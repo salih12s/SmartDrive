@@ -33,6 +33,7 @@ def observe(job):
         0.048,
         0.68,
         (-0.09, 0.09, -0.06, 0.06),
+        classifier='deep',
     )
 
 

@@ -1,0 +1,15 @@
+{
+  "classes": [
+    "orange",
+    "steel",
+    "yellow",
+    "red",
+    "green",
+    "graphite"
+  ],
+  "train": 5400,
+  "test": 1800,
+  "accuracy": 0.9872222222222222,
+  "false_accept": 0,
+  "false_reject": 0
+}

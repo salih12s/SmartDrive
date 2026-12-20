@@ -27,7 +27,7 @@ jobs:
       - run: python -m compileall -q tools mission-control src tests
       - run: python tools/revf1/prepare_dashboard.py --check
       - run: python -m pip install pytest numpy opencv-python-headless
-      - run: python -m pytest -q mission-control/tests/test_factory_gateway.py mission-control/tests/test_fleet.py
+      - run: python -m pytest -q mission-control/tests/test_factory_gateway.py mission-control/tests/test_fleet.py mission-control/tests/test_twin.py
 
   frontend:
     runs-on: ubuntu-24.04
