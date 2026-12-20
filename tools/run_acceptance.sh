@@ -9,10 +9,12 @@ usage() {
 Usage:
   tools/run_acceptance.sh gazebo services|mapping|nav|teleop|gateway|shell|status|logs|stop
   tools/run_acceptance.sh isaac  services|dds|sim|nav|gateway|shell|status|logs|stop
+  tools/run_acceptance.sh gazebo-v2 services|gateway|status|logs|stop
   tools/run_acceptance.sh emulator
 
 Gazebo: ROS domain 64, API 8084, panel 3004.
 Isaac: ROS domain 65, API 8085, panel 3005.
+Gazebo V2: per-run ROS domain, API 8086, panel 3006. Build via tools/v2/run.sh --delivery.
 ROS install: build/clean/install, or SMARTDRIVE_ROS_INSTALL.
 To use the already verified local development overlay: SMARTDRIVE_ACCEPT_LEGACY=1.
 Set SMARTDRIVE_GUI=0 for headless mapping or navigation. Set SMARTDRIVE_MAP
@@ -47,6 +49,10 @@ if [[ $# != 2 ]]; then usage; exit 2; fi
 profile="$1"
 action="$2"
 case "$profile" in
+    gazebo-v2)
+        api_port=8086; web_port=3006
+        case "$action" in services|gateway|status|logs|stop) ;; *) usage; exit 2 ;; esac
+        ;;
     gazebo) domain=64; api_port=8084; web_port=3004 ;;
     isaac)  domain=65; api_port=8085; web_port=3005 ;;
     *) usage; exit 2 ;;
@@ -131,7 +137,8 @@ try:
                MISSION_GATEWAY_KEY=values["MISSION_GATEWAY_KEY"])
 except (OSError, URLError, KeyError, ValueError) as error:
     raise SystemExit(f"Mission Control gateway startup refused: {error}") from None
-os.execve(sys.executable, [sys.executable, "mission-control/gateway/mission_gateway.py"], env)
+gateway = "delivery_gateway.py" if backend == "gazebo-v2" else "mission_gateway.py"
+os.execve(sys.executable, [sys.executable, "mission-control/gateway/" + gateway], env)
 PY
 }
 
@@ -271,7 +278,13 @@ PY
         ;;
     gateway)
         lock "$profile-gateway"
-        ros_environment
+        if [[ $profile == gazebo-v2 ]]; then
+            source /opt/ros/jazzy/setup.bash
+            source tools/v2/moveit_env.sh
+            source build/v2/install/local_setup.bash
+        else
+            ros_environment
+        fi
         check_gateway
         ;;
     teleop)

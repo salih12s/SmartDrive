@@ -1,0 +1,137 @@
+{
+  "scenario": "delivery",
+  "passed": true,
+  "checks": {
+    "clear_7": true,
+    "gripped": true,
+    "clear_12": true,
+    "loaded_drive": true,
+    "no_contact": true,
+    "placed": true,
+    "released_and_parked": true
+  },
+  "stations": [
+    {
+      "planner": "Nav2 NavFn",
+      "controller": "Nav2 Regulated Pure Pursuit",
+      "path_points": 138,
+      "goal_x_m": 0.0,
+      "nav2_succeeded": true,
+      "wheel_odom": [
+        -0.007074469122359024,
+        -1.7729889148615042e-09,
+        2.01295108943446e-07
+      ],
+      "stale_stop_samples": 0,
+      "observations": [
+        {
+          "pose": [
+            -0.018137605824702595,
+            0.0,
+            0.0
+          ],
+          "stamp_ns": 7800000000
+        },
+        {
+          "pose": [
+            -0.00038590650690856584,
+            0.0,
+            0.0
+          ],
+          "stamp_ns": 8700000000
+        }
+      ],
+      "marker": 7,
+      "verified_tick": 9440,
+      "stamp_ns": 9400000000,
+      "station_pose": [
+        -0.00038590650690856584,
+        0.0,
+        0.0
+      ],
+      "position_error_mm": 0.386,
+      "first_arm_tick": 10080,
+      "planning": {
+        "planner": "Quintic interpolation",
+        "collision": "MoveIt 2 / FCL",
+        "margin_mm": 12.0,
+        "legs": {},
+        "status": "executed",
+        "checked_samples": 9840,
+        "measured_samples": 492,
+        "measured_collisions": 0,
+        "barrier_contact_ticks": 0
+      }
+    },
+    {
+      "planner": "Nav2 NavFn",
+      "controller": "Nav2 Regulated Pure Pursuit",
+      "path_points": 158,
+      "goal_x_m": 1.6,
+      "nav2_succeeded": true,
+      "wheel_odom": [
+        1.5922489056530862,
+        -1.880499801429026e-09,
+        1.9886153850697518e-07
+      ],
+      "stale_stop_samples": 0,
+      "observations": [
+        {
+          "pose": [
+            -0.01878078333621687,
+            0.0,
+            0.0
+          ],
+          "stamp_ns": 28400000000
+        },
+        {
+          "pose": [
+            -0.0005145420092114211,
+            0.0,
+            0.0
+          ],
+          "stamp_ns": 29400000000
+        }
+      ],
+      "marker": 12,
+      "verified_tick": 30140,
+      "stamp_ns": 30100000000,
+      "station_pose": [
+        1.5994854579907887,
+        0.0,
+        0.0
+      ],
+      "position_error_mm": 0.515,
+      "first_arm_tick": 30160,
+      "planning": {
+        "planner": "Quintic interpolation",
+        "collision": "MoveIt 2 / FCL",
+        "margin_mm": 12.0,
+        "legs": {},
+        "status": "executed",
+        "checked_samples": 9200,
+        "measured_samples": 460,
+        "measured_collisions": 0,
+        "barrier_contact_ticks": 0
+      }
+    }
+  ],
+  "vision": {
+    "center_m": [
+      0.1635479127292754,
+      0.5554257601379381,
+      0.7040000567436218
+    ],
+    "top_depth_m": 0.7219999432563782,
+    "top_box_px": [
+      410,
+      221,
+      31,
+      31
+    ]
+  },
+  "duration_s": 39.34,
+  "placement_error_mm": 0.418,
+  "loaded_travel_mm": 1599.826,
+  "minimum_loaded_lift_mm": 111.387
+}

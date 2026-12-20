@@ -192,3 +192,8 @@ td button { min-height: 26px; }
   .inspector-body { overflow: visible; }
   .records-body { max-height: 250px; }
 }
+
+.delivery-view { position: absolute; inset: 0; background: #132234; display: flex; flex-direction: column; }
+.delivery-view svg { flex: 1; min-height: 0; width: 100%; }
+.delivery-caption { border-top: 1px solid var(--line); padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #b5c8dc; }
+.delivery-caption strong { color: #69ebd2; }

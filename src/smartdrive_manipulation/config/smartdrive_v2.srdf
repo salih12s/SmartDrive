@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot name="smartdrive_v2">
+  <virtual_joint name="bench_anchor" type="fixed" parent_frame="bench_origin" child_link="base_link"/>
+  <group name="arm">
+    <chain base_link="mast_link" tip_link="tool0"/>
+  </group>
+  <group name="gripper">
+    <joint name="left_finger"/>
+    <joint name="right_finger"/>
+  </group>
+  <end_effector name="clamp" parent_link="gripper_link" group="gripper" parent_group="arm"/>
+  <!-- Only mechanically connected pairs may overlap at the joint housing. -->
+  <disable_collisions link1="base_link" link2="left_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="right_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="front_caster_link" link2="front_support_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="rear_caster_link" link2="rear_support_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="mast_link" reason="Adjacent"/>
+  <disable_collisions link1="mast_link" link2="turret_link" reason="Adjacent"/>
+  <disable_collisions link1="turret_link" link2="upper_arm_link" reason="Adjacent"/>
+  <disable_collisions link1="upper_arm_link" link2="elbow_link" reason="Adjacent"/>
+  <disable_collisions link1="elbow_link" link2="forearm_link" reason="Adjacent"/>
+  <disable_collisions link1="forearm_link" link2="wrist_link" reason="Adjacent"/>
+  <disable_collisions link1="wrist_link" link2="gripper_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_link" link2="left_pad" reason="Adjacent"/>
+  <disable_collisions link1="gripper_link" link2="right_pad" reason="Adjacent"/>
+</robot>

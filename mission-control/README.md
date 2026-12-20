@@ -1,4 +1,8 @@
-# SmartDrive Mission Control V1
+# SmartDrive Mission Control
+
+**V2 otonom taşıma** için [iki istasyonlu Gazebo profilini](../docs/learning/v2-manipulation.md#mission-control-ile-çalıştırma) kullan. Bu profil 3006 numaralı portta çalışır. Aşağıdaki kurulum, operatör onaylı V1 akışını anlatır.
+
+## V1
 
 Tek RevF1 robot için ASP.NET Core 10 API, EF Core/PostgreSQL görev kaydı, React/TypeScript paneli, SignalR canlı bildirimleri, Three.js/React Three Fiber 3B fabrika görünümü ve ROS 2 Jazzy `rclpy` gateway. Gazebo ana doğrulama ortamıdır. Isaac Sim aynı gateway ile ayrı backend/ROS domain ve ayrı veritabanı dağıtımı olarak kullanılabilir. STM32 görev dispatch'i kod düzeyinde kapalıdır.
 

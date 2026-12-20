@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smartdrive_v2">
+  <xacro:include filename="$(find smartdrive_description)/urdf/smartdrive_revf1.urdf.xacro"/>
+  <!-- Concept geometry in metres. No production arm, motor or payload rating implied. -->
+  <material name="ivory"><color rgba="0.82 0.86 0.86 1"/></material>
+  <xacro:macro name="box" params="xyz size material">
+    <visual>
+      <origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+    <collision><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry></collision>
+  </xacro:macro>
+  <xacro:macro name="housing" params="xyz radius length material rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+  <xacro:macro name="inertia" params="mass center x y z">
+    <inertial>
+      <mass value="${mass}"/><origin xyz="${center}"/>
+      <inertia ixx="${mass*(y*y+z*z)/12}" iyy="${mass*(x*x+z*z)/12}"
+               izz="${mass*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+  <xacro:macro name="rotary" params="name parent child xyz axis lower upper effort">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${xyz}"/><axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="1.5"/>
+      <dynamics damping="0.05"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Deck is at 349 mm above the floor. base_link is at axle height. -->
+  <joint name="mast_mount" type="fixed">
+    <parent link="base_link"/><child link="mast_link"/><origin xyz="0 0 0.269"/>
+  </joint>
+  <link name="mast_link">
+    <xacro:inertia mass="2.8" center="0 0 0.180" x="0.105" y="0.105" z="0.360"/>
+    <xacro:housing xyz="0 0 0.012" radius="0.088" length="0.024" material="anthracite"/>
+    <xacro:housing xyz="0 0 0.028" radius="0.077" length="0.008" material="petrol_green"/>
+    <xacro:box xyz="0 0 0.188" size="0.104 0.104 0.312" material="ivory"/>
+    <xacro:housing xyz="0 0 0.352" radius="0.075" length="0.016" material="anthracite"/>
+    <xacro:housing xyz="0 0 0.363" radius="0.073" length="0.006" material="status_lens"/>
+  </link>
+  <xacro:rotary name="shoulder_pan" parent="mast_link" child="turret_link" xyz="0 0 0.366"
+                axis="0 0 1" lower="-2.95" upper="2.95" effort="45"/>
+  <link name="turret_link">
+    <xacro:inertia mass="1.15" center="0 0 0.035" x="0.12" y="0.12" z="0.09"/>
+    <xacro:housing xyz="0 0 0.025" radius="0.072" length="0.05" material="anthracite"/>
+    <collision><origin xyz="0 0 0.025"/><geometry><cylinder radius="0.072" length="0.05"/></geometry></collision>
+  </link>
+  <xacro:rotary name="shoulder_pitch" parent="turret_link" child="upper_arm_link"
+                xyz="0 0 0.070" axis="0 1 0" lower="-2.40" upper="1.00" effort="55"/>
+  <link name="upper_arm_link">
+    <xacro:inertia mass="1.6" center="0.15 0 0" x="0.36" y="0.08" z="0.08"/>
+    <xacro:box xyz="0.180 0 0" size="0.34 0.075 0.075" material="ivory"/>
+    <xacro:housing xyz="0 0 0" radius="0.060" length="0.122" rpy="${pi/2} 0 0" material="anthracite"/>
+    <xacro:housing xyz="0 0 0" radius="0.044" length="0.124" rpy="${pi/2} 0 0" material="petrol_green"/>
+    <xacro:housing xyz="0 0 0" radius="0.033" length="0.126" rpy="${pi/2} 0 0" material="machined_metal"/>
+  </link>
+  <xacro:rotary name="elbow_pitch" parent="upper_arm_link" child="elbow_link"
+                xyz="0.36 0 0" axis="0 1 0" lower="0" upper="2.65" effort="40"/>
+  <link name="elbow_link">
+    <xacro:inertia mass="0.72" center="0.037 0 0" x="0.13" y="0.080" z="0.08"/>
+    <xacro:box xyz="0.05 0 0" size="0.10 0.065 0.065" material="ivory"/>
+    <xacro:housing xyz="0 0 0" radius="0.051" length="0.097" rpy="${pi/2} 0 0" material="anthracite"/>
+    <xacro:housing xyz="0 0 0" radius="0.037" length="0.099" rpy="${pi/2} 0 0" material="petrol_green"/>
+    <xacro:housing xyz="0 0 0" radius="0.026" length="0.101" rpy="${pi/2} 0 0" material="machined_metal"/>
+  </link>
+  <xacro:rotary name="forearm_roll" parent="elbow_link" child="forearm_link"
+                xyz="0.10 0 0" axis="1 0 0" lower="-3.14" upper="3.14" effort="14"/>
+  <link name="forearm_link">
+    <xacro:inertia mass="0.65" center="0.11 0 0" x="0.22" y="0.06" z="0.06"/>
+    <xacro:box xyz="0.11 0 0" size="0.215 0.058 0.058" material="ivory"/>
+    <xacro:housing xyz="0 0 0" radius="0.047" length="0.038" rpy="0 ${pi/2} 0" material="anthracite"/>
+    <xacro:housing xyz="0.015 0 0" radius="0.048" length="0.007" rpy="0 ${pi/2} 0" material="petrol_green"/>
+  </link>
+  <xacro:rotary name="wrist_pitch" parent="forearm_link" child="wrist_link"
+                xyz="0.22 0 0" axis="0 1 0" lower="-2.40" upper="2.40" effort="12"/>
+  <link name="wrist_link">
+    <xacro:inertia mass="0.42" center="0.020 0 0" x="0.070" y="0.070" z="0.070"/>
+    <xacro:housing xyz="0 0 0" radius="0.042" length="0.081" rpy="${pi/2} 0 0" material="anthracite"/>
+    <xacro:housing xyz="0 0 0" radius="0.030" length="0.083" rpy="${pi/2} 0 0" material="petrol_green"/>
+    <collision><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="0.042" length="0.081"/></geometry></collision>
+  </link>
+  <xacro:rotary name="tool_roll" parent="wrist_link" child="gripper_link"
+                xyz="0.05 0 0" axis="1 0 0" lower="-3.14" upper="3.14" effort="8"/>
+  <link name="gripper_link">
+    <xacro:inertia mass="0.36" center="0.026 0 0" x="0.055" y="0.125" z="0.052"/>
+    <xacro:housing xyz="0 0 0" radius="0.035" length="0.028" rpy="0 ${pi/2} 0" material="machined_metal"/>
+    <xacro:box xyz="0.030 0 0" size="0.038 0.123 0.052" material="anthracite"/>
+  </link>
+  <joint name="tool_center" type="fixed">
+    <parent link="gripper_link"/><child link="tool0"/><origin xyz="0.100 0 0"/>
+  </joint>
+  <link name="tool0"/>
+  <xacro:macro name="finger" params="side sign">
+    <!-- Position is the distance from the centreline to the inner pad. -->
+    <joint name="${side}_finger" type="prismatic">
+      <parent link="gripper_link"/><child link="${side}_pad"/>
+      <origin xyz="0.082 ${0.006*sign} 0"/><axis xyz="0 ${sign} 0"/>
+      <limit lower="0" upper="0.045" effort="6" velocity="0.15"/>
+      <dynamics damping="0.5"/>
+    </joint>
+    <link name="${side}_pad">
+      <xacro:inertia mass="0.08" center="0 0 0" x="0.066" y="0.012" z="0.036"/>
+      <xacro:box xyz="0 0 0" size="0.066 0.012 0.036" material="rubber_detail"/>
+    </link>
+    <gazebo reference="${side}_pad"><mu1>1.1</mu1><mu2>1.1</mu2></gazebo>
+  </xacro:macro>
+  <xacro:finger side="left" sign="1"/>
+  <xacro:finger side="right" sign="-1"/>
+</robot>

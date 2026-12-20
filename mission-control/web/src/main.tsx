@@ -1,3 +1,4 @@
+import { DeliveryView } from './DeliveryView';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HubConnectionBuilder, HubConnectionState } from '@microsoft/signalr';
@@ -138,7 +139,12 @@ function App() {
   }, [robot.diagnosticsJson]);
   const stationName = (id: string) => state?.stations.find(station => station.id === id)?.name || id;
   const focus = state?.stations.find(station => station.id === focusId) || null;
-  const backend = state?.backend === 'isaac' ? 'ISAAC SIM' : state?.backend === 'gazebo' ? 'GAZEBO' : 'BEKLENİYOR';
+  const mobileArm = state?.backend === 'gazebo-v2';
+  // A new V2 job creates a new Gazebo world. Do not show the previous
+  // robot pose as a live reading while waiting for the first trace sample.
+  const deliverySample = active?.startedAt && (!robot.telemetryAt ||
+    Date.parse(robot.telemetryAt) < Date.parse(active.startedAt)) ? null : diagnostics;
+  const backend = mobileArm ? 'GAZEBO V2' : state?.backend === 'isaac' ? 'ISAAC SIM' : state?.backend === 'gazebo' ? 'GAZEBO' : 'BEKLENİYOR';
 
   const selectView = (next: '2d' | '3d') => {
     if (next === '3d' && (sceneFault || !webglAvailable())) {
@@ -241,21 +247,22 @@ function App() {
     <main className="workspace">
       <section className={`visual-card ${full ? 'is-full' : ''}`} ref={factory} id="factory" aria-label="Dijital ikiz">
         <header className="scene-header">
-          <div><h2>Fabrika sahası</h2><small>{backendId === 'isaac' ? 'Isaac / USD' : backendId === 'gazebo' ? 'Gazebo / SDF' : 'Backend bekleniyor'} <span>·</span> map</small></div>
+          {mobileArm ? <div><h2>İstasyonlar arası taşıma</h2><small>Gazebo · A → B · 80 g</small></div> : <div><h2>Fabrika sahası</h2><small>{backendId === 'isaac' ? 'Isaac / USD' : backendId === 'gazebo' ? 'Gazebo / SDF' : 'Backend bekleniyor'} <span>·</span> map</small></div>}
           <div className="scene-actions">
-            <div className="switch" role="tablist" aria-label="Harita görünümü">
+            {!mobileArm && <div className="switch" role="tablist" aria-label="Harita görünümü">
               <button role="tab" aria-selected={view === '3d'} aria-label="3D sahne" onClick={() => selectView('3d')}>3B</button>
               <button role="tab" aria-selected={view === '2d'} aria-label="2D harita" onClick={() => selectView('2d')}>2B</button>
-            </div>
+            </div>}
             <button className="icon-button fullscreen" aria-label={full ? 'Tam ekrandan çık' : 'Tam ekran'}
               title={full ? 'Tam ekrandan çık' : 'Tam ekran'} onClick={() => void toggleFullscreen()}>
               <Icon name={full ? 'close' : 'expand'} />
             </button>
           </div>
         </header>
-        {fallback && <p className="fallback-note" role="status">{fallback}</p>}
+        {!mobileArm && fallback && <p className="fallback-note" role="status">{fallback}</p>}
         <div className="scene-frame">
-          {view === '3d' ? backendId
+          {mobileArm ? <DeliveryView robot={robot} stations={state.stations} sample={deliverySample} online={online} active={!!active} />
+            : view === '3d' ? backendId
             ? <SceneErrorBoundary onFailure={() => { setSceneFault(true); setView('2d'); setFallback('3B görüntüleme hatası. Canlı 2B harita açık.'); }}>
               <Suspense fallback={<div className="scene-loading">3B sahne hazırlanıyor…</div>}>
                 <Factory3D grid={grid} robot={robot} stations={state?.stations ?? []} active={active} online={online} points={points}
@@ -274,7 +281,7 @@ function App() {
           </div>}
         </div>
         <div className="scene-footer">
-          {view === '3d' && <><div className="camera-modes" aria-label="Kamera modu">
+          {mobileArm ? <small>Üstten görünüm · Turuncu küp · Kesikli çizgi koridor eksenini gösterir</small> : view === '3d' && <><div className="camera-modes" aria-label="Kamera modu">
             {([['iso', 'İzometrik'], ['top', 'Üstten'], ['follow', 'Robot takibi'], ['free', 'Serbest']] as const).map(([mode, name]) =>
               <button key={mode} disabled={mode === 'follow' && robot.x === null} aria-pressed={cameraMode === mode}
                 onClick={() => setCamera(mode)}>{name}</button>)}
@@ -286,7 +293,7 @@ function App() {
             <option value="">İstasyon odağı</option>
             {state?.stations.map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
           </select></>}
-          {view === '2d' && <small>ROS doluluk haritası · map</small>}
+          {!mobileArm && view === '2d' && <small>ROS doluluk haritası · map</small>}
         </div>
       </section>
 
@@ -317,13 +324,14 @@ function App() {
             </div> : <p className="task-idle"><Icon name="tasks" />Aktif taşıma görevi yok.</p>}
             <form className="mission-form" onSubmit={event => {
               event.preventDefault();
-              void act('/api/missions', { pickupStationId: pickup, dropoffStationId: dropoff, priority }, crypto.randomUUID());
+              void act('/api/missions', { pickupStationId: mobileArm ? 'v2-a' : pickup,
+                dropoffStationId: mobileArm ? 'v2-b' : dropoff, priority }, crypto.randomUUID());
             }}>
-              <h3>Yeni taşıma görevi</h3>
-              <label>Yükleme istasyonu<select value={pickup} onChange={event => setPickup(event.target.value)}>
+              <h3>{mobileArm ? 'Otomatik kavrama ve teslimat' : 'Yeni taşıma görevi'}</h3>
+              <label>Yükleme istasyonu<select value={mobileArm ? 'v2-a' : pickup} onChange={event => setPickup(event.target.value)}>
                 {state?.stations.filter(station => station.kind === 'pickup').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
               </select></label>
-              <label>Teslimat istasyonu<select value={dropoff} onChange={event => setDropoff(event.target.value)}>
+              <label>Teslimat istasyonu<select value={mobileArm ? 'v2-b' : dropoff} onChange={event => setDropoff(event.target.value)}>
                 {state?.stations.filter(station => station.kind === 'dropoff').map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
               </select></label>
               <label>Öncelik <output>{priority}</output><input type="range" min="0" max="100" value={priority}
@@ -333,7 +341,7 @@ function App() {
           </div>}
           {inspector === 'robot' && <div className="telemetry-card">
             <div className="section-title"><h3>Robot telemetrisi</h3><button className="icon-button" aria-label="Robotu sahnede izle"
-              disabled={view !== '3d' || robot.x === null} onClick={() => setCamera('follow')}><Icon name="focus" /></button></div>
+              disabled={mobileArm || view !== '3d' || robot.x === null} onClick={() => setCamera('follow')}><Icon name="focus" /></button></div>
             <dl className="telemetry">
               <div><dt>Konum X / Y</dt><dd>{robot.x === null || robot.y === null ? '—' : `${fmt(robot.x)} / ${fmt(robot.y)} m`}</dd></div>
               <div><dt>Yön</dt><dd>{robot.yaw === null ? '—' : `${fmt(robot.yaw)} rad`}</dd></div>

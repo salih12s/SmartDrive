@@ -12,8 +12,8 @@ var gatewayKey = builder.Configuration["Mission:GatewayKey"]
     ?? throw new InvalidOperationException("Mission__GatewayKey is required");
 if (operatorKey.Length < 24 || gatewayKey.Length < 24 || operatorKey == gatewayKey)
     throw new InvalidOperationException("Distinct operator/gateway keys of at least 24 chars are required");
-if (builder.Configuration["Mission:Backend"] is not ("gazebo" or "isaac"))
-    throw new InvalidOperationException("Mission__Backend must be gazebo or isaac; STM32 dispatch is disabled");
+if (builder.Configuration["Mission:Backend"] is not ("gazebo" or "isaac" or "gazebo-v2"))
+    throw new InvalidOperationException("Mission__Backend must be gazebo, gazebo-v2 or isaac; STM32 dispatch is disabled");
 
 builder.Services.AddDbContextFactory<MissionDb>(o => o.UseNpgsql(connection));
 builder.Services.AddSignalR();
@@ -28,7 +28,14 @@ var app = builder.Build();
 await using (var db = await app.Services.GetRequiredService<IDbContextFactory<MissionDb>>().CreateDbContextAsync()) {
     await db.Database.MigrateAsync();
     if (!await db.Robots.AnyAsync()) db.Robots.Add(new RobotRuntime());
-    if (!await db.Stations.AnyAsync()) {
+    var mobileArm = builder.Configuration["Mission:Backend"] == "gazebo-v2";
+    if (await db.Stations.AnyAsync() && mobileArm != await db.Stations.AnyAsync(x => x.Id == "v2-a"))
+        throw new InvalidOperationException("V2 requires an independent station database");
+    if (mobileArm && !await db.Stations.AnyAsync()) {
+        db.Stations.AddRange(
+            new Station { Id = "v2-a", Name = "A · Kavrama", Kind = "pickup", X = 0 },
+            new Station { Id = "v2-b", Name = "B · Bırakma", Kind = "dropoff", X = 1.6 });
+    } else if (!await db.Stations.AnyAsync()) {
         var isaac = builder.Configuration["Mission:Backend"] == "isaac";
         var westX = isaac ? -1.5 : -2.65;
         var eastX = isaac ? 1.5 : 3.15;

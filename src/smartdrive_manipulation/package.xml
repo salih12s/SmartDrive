@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>smartdrive_manipulation</name>
+  <version>0.1.0</version>
+  <description>SmartDrive V2 single-arm manipulation bench for Gazebo Harmonic.</description>
+  <maintainer email="salih@todo.todo">salih</maintainer>
+  <license>UNLICENSED</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>moveit_core</depend>
+  <depend>ompl</depend>
+  <build_depend>pybind11-dev</build_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>gz_tools_vendor</exec_depend>
+  <exec_depend>gz_transport_vendor</exec_depend>
+  <exec_depend>gz_msgs_vendor</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>sdformat_vendor</exec_depend>
+  <exec_depend>smartdrive_description</exec_depend>
+  <exec_depend>smartdrive_navigation</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_msgs</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

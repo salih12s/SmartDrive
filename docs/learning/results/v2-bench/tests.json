@@ -1,0 +1,71 @@
+{
+  "delivery_tests": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "cases": [
+      "test_marker_pose[-0.06]",
+      "test_marker_pose[0.0]",
+      "test_marker_pose[0.06]",
+      "test_bad_marker",
+      "test_delivery[refuse_wrong_station]",
+      "test_delivery[deliver]"
+    ]
+  },
+  "docking_tests": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "cases": [
+      "test_continuous_dwell",
+      "test_invalid_station_state",
+      "test_station_transform",
+      "test_velocity_requires_fresh_command",
+      "test_mobile_bench[dock_and_transfer]",
+      "test_mobile_bench[wrong_station]"
+    ]
+  },
+  "pick_place_tests": {
+    "tests": 9,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "cases": [
+      "test_arm_limits",
+      "test_gazebo[transfer]",
+      "test_gazebo[misaligned]",
+      "test_rgbd_bench[recovered_80mm]",
+      "test_rgbd_bench[diagonal]",
+      "test_rgbd_bench[empty_table]",
+      "test_rgbd_bench[out_of_reach]",
+      "test_unreliable_observations_hold",
+      "test_camera_joins_exact_timestamps"
+    ]
+  },
+  "planning_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "cases": [
+      "test_detour",
+      "test_blocked_before_dispatch",
+      "test_contact_counter_positive_control"
+    ]
+  },
+  "gateway-tests": {
+    "tests": 5,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "cases": [
+      "test_cancel_is_scoped_to_mission",
+      "test_delivery_needs_pickup_and_matching_mission",
+      "test_api_loss_stops_worker",
+      "test_zero_exit_without_evidence_is_failure",
+      "test_expired_worker_is_stopped"
+    ]
+  }
+}

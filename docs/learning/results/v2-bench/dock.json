@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "checks": {
+    "lifted_during_transfer": true,
+    "placed_at_target": true,
+    "released": true,
+    "retracted": true,
+    "settled": true,
+    "clear_measured_path": true,
+    "no_barrier_contact": true,
+    "nav2_arrived": true,
+    "stowed_in_transit": true,
+    "stopped_before_unfold": true,
+    "wheels_stopped": true,
+    "held_position": true,
+    "clear_pedestal": true,
+    "stowed_after_work": true
+  },
+  "minimum_transfer_lift_mm": 114.193,
+  "placement_error_mm": 0.185,
+  "palm_retreat_mm": 118.0,
+  "settling_drift_mm": 0.0,
+  "duration_s": 29.42,
+  "vision": {
+    "status": "executed",
+    "center_m": [
+      0.6003820667422837,
+      0.17982522283399707,
+      0.7039999375343322
+    ],
+    "top_depth_m": 0.7220000624656677,
+    "top_box_px": [
+      337,
+      108,
+      31,
+      32
+    ],
+    "error_mm": 0.42
+  },
+  "scenario": "dock",
+  "docking": {
+    "goal_x_m": 0.0,
+    "planner": "Nav2 NavFn",
+    "controller": "Nav2 Regulated Pure Pursuit",
+    "path_points": 138,
+    "nav2_succeeded": true,
+    "wheel_odom": [
+      -0.0075706708400033575,
+      -1.8822134443686145e-09,
+      2.0098461561026157e-07
+    ],
+    "stale_stop_samples": 0,
+    "arrival_m": [
+      -0.0161043236174,
+      -1.9620937573e-08,
+      1.42824736394e-07
+    ],
+    "arrival_error_mm": 16.104,
+    "status": "docked",
+    "verified_tick": 8980,
+    "dwell_ms": 500,
+    "station_pose": [
+      -0.00170462262161,
+      -1.75814698727e-08,
+      1.47265598292e-07
+    ],
+    "position_error_mm": 1.705,
+    "yaw_error_deg": 1e-05,
+    "last_station_tick": 9480,
+    "travel_mm": 1398.295,
+    "max_drift_mm": 0.0,
+    "arm_start_s": 9.5,
+    "pedestal_contact_ticks": 0
+  },
+  "planning": {
+    "planner": "OMPL RRTConnect",
+    "collision": "MoveIt 2 / FCL",
+    "margin_mm": 12.0,
+    "legs": {
+      "align": {
+        "direct_collision": "barrier/gripper_link",
+        "waypoints": 4,
+        "steps": 3480
+      },
+      "transfer": {
+        "direct_collision": "barrier/gripper_link",
+        "waypoints": 4,
+        "steps": 4620
+      }
+    },
+    "status": "executed",
+    "checked_samples": 19940,
+    "measured_samples": 997,
+    "measured_collisions": 0,
+    "barrier_contact_ticks": 0
+  }
+}

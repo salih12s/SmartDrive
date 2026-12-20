@@ -235,7 +235,7 @@ public sealed class MissionCoordinator(
 
     public async Task<RobotRuntime> Register(RegisterGatewayRequest request)
     {
-        if (request.Backend != AllowedBackend || request.Backend is not ("gazebo" or "isaac"))
+        if (request.Backend != AllowedBackend || request.Backend is not ("gazebo" or "isaac" or "gazebo-v2"))
             throw new DomainError(403, "Mission gateway is limited to the configured simulation backend");
         if (string.IsNullOrWhiteSpace(request.SessionId) || request.SessionId.Length > 128)
             throw new DomainError(400, "Invalid session ID");
@@ -318,7 +318,24 @@ public sealed class MissionCoordinator(
             if (mission is null) return; // duplicate or stale result
             mission.ActiveCommandId = null;
             mission.UpdatedAt = DateTime.UtcNow;
-            if (request.Status == "SUCCEEDED" && mission.State == MissionStates.ToPickup) {
+            if (AllowedBackend == "gazebo-v2") {
+                if (request.Status == "LOADED" && mission.State == MissionStates.ToPickup) {
+                    Event(db, mission.Id, "load_verified", "A · Kavrama ve taşıma pozisyonu doğrulandı");
+                    var station = await db.Stations.SingleAsync(x => x.Id == mission.DropoffStationId);
+                    EnqueueNavigate(db, mission, station, "dropoff");
+                } else if (request.Status == "DELIVERED" && mission.State == MissionStates.ToDropoff) {
+                    mission.State = MissionStates.Completed;
+                    mission.CompletedAt = mission.UpdatedAt;
+                    robot.Status = RobotStates.Idle;
+                    Event(db, mission.Id, "delivery_verified", "B · Bırakma ve kolun toplanması doğrulandı");
+                    await db.SaveChangesAsync();
+                    await StartNext(db, robot);
+                } else {
+                    FailActive(db, mission, $"V2 {request.Status}: {request.Error ?? "unexpected phase"}");
+                    robot.Armed = false;
+                    robot.Status = RobotStates.Fault;
+                }
+            } else if (request.Status == "SUCCEEDED" && mission.State == MissionStates.ToPickup) {
                 mission.State = MissionStates.WaitingLoad;
                 robot.Status = RobotStates.Waiting;
                 Event(db, mission.Id, "pickup_arrived", "Waiting for operator load confirmation");

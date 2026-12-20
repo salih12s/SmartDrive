@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "arm_motion_samples": 0,
+  "base_samples": 373,
+  "scenario": "dock-short",
+  "docking": {
+    "goal_x_m": -0.12,
+    "planner": "Nav2 NavFn",
+    "controller": "Nav2 Regulated Pure Pursuit",
+    "path_points": 126,
+    "nav2_succeeded": true,
+    "wheel_odom": [
+      -0.1271380585200032,
+      -1.8191583797573736e-09,
+      2.0452307717545033e-07
+    ],
+    "stale_stop_samples": 0,
+    "arrival_m": [
+      -0.135658566132,
+      -1.6114832002e-08,
+      1.46047666995e-07
+    ],
+    "arrival_error_mm": 135.659,
+    "status": "held",
+    "reason": "outside_capture_zone"
+  }
+}

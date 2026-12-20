@@ -1,0 +1,58 @@
+{
+  "backend": "gazebo-v2",
+  "cancelled": true,
+  "deliveries": [
+    {
+      "duration_s": 39.34,
+      "error_mm": 0.386,
+      "loaded_mm": 1599.794,
+      "marker_errors_mm": [
+        0.386,
+        0.515
+      ],
+      "events": [
+        "queued",
+        "assigned",
+        "navigation_started",
+        "load_verified",
+        "navigation_started",
+        "delivery_verified"
+      ]
+    },
+    {
+      "duration_s": 39.24,
+      "error_mm": 0.45,
+      "loaded_mm": 1600.115,
+      "marker_errors_mm": [
+        0.772,
+        0.643
+      ],
+      "events": [
+        "queued",
+        "assigned",
+        "navigation_started",
+        "load_verified",
+        "navigation_started",
+        "delivery_verified"
+      ]
+    },
+    {
+      "duration_s": 39.34,
+      "error_mm": 0.471,
+      "loaded_mm": 1599.75,
+      "marker_errors_mm": [
+        0.386,
+        0.643
+      ],
+      "events": [
+        "queued",
+        "assigned",
+        "navigation_started",
+        "load_verified",
+        "navigation_started",
+        "delivery_verified"
+      ]
+    }
+  ],
+  "passed": true
+}

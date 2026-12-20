@@ -1,6 +1,18 @@
-# SmartDrive V1 · RevF1 AMR Digital Twin
+# SmartDrive · RevF1 AMR and mobile manipulation
 
-SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. A single robot Mission Control application assigns transport jobs, waits for operator load/unload confirmation and records results in PostgreSQL. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
+SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
+
+## V2 · Autonomous pick, drive and place
+
+Run `tools/v2/run.sh --delivery` to approach station A, read the floor marker, locate an 80 g cube by RGB-D, grasp it, drive 1.6 m with it and release it at station B. Both Nav2 legs and arm motions run in one Gazebo world. MoveIt 2 checks the arm paths. The gripper holds the free cube by friction. Run `--wrong-tag` to check that a mismatched ArUco marker keeps the arm folded (expected exit code 2).
+
+![RevF1 lowering the workpiece at station B](docs/learning/figures/v2-bench/delivery.png)
+
+After building V2, start `tools/run_acceptance.sh gazebo-v2 services` and `tools/run_acceptance.sh gazebo-v2 gateway` in separate terminals. Open [Mission Control](http://127.0.0.1:3006) with the operator key from `build/acceptance/profiles/gazebo-v2/.env`. Enable dispatch and create a job. This profile uses automatic grasp and release checks and a separate PostgreSQL volume. Each job starts a fresh simulation in a straight aisle with two known stations.
+
+[Setup, 3D replay and experiments in Turkish](docs/learning/v2-manipulation.md) · [V2 test report](docs/learning/results/v2-bench/report.md) · [Mission Control live view](docs/learning/figures/v2-bench/mission-control.png)
+
+## V1 · Factory navigation and operator-assisted transport
 
 ![RevF1 factory showcase rendered in Isaac Sim 6.2](docs/learning/figures/v1-release/closure/factory.png)
 
@@ -103,6 +115,7 @@ src/smartdrive_description/ URDF/Xacro and RevF1 meshes
 src/smartdrive_control/     Gazebo and STM32 ros2_control backends
 src/smartdrive_navigation/  SLAM, AMCL, Nav2, maps and factory launch
 src/smartdrive_simulation/  Gazebo worlds, sensor bridges and EKF
+src/smartdrive_manipulation/ V2 Gazebo approach, docking checks, RGB-D and arm planning
 assets/isaac, tools/isaac/  USD factory and isolated Isaac backend
 mission-control/            API, database migration, web panel and ROS gateway
 docs/learning/              Turkish guides, figures and raw test records
