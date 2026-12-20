@@ -2,6 +2,54 @@
 
 RevF1, A istasyonunda turuncu küpü kavrıyor, kolunu taşıma pozisyonuna alıyor ve 1,6 m ilerleyerek B istasyonunda bırakıyor. 48 mm kenarlı, 80 g kütleli küp görev boyunca aynı Gazebo dünyasında kalıyor. Tutucu parçayı sürtünme ve temas kuvvetleriyle taşıyor. Görev sırasında yazılım küpün konumunu değiştirmiyor veya onu tutucuya sabitlemiyor.
 
+## Deney 6 · Kesintisiz fabrika turu
+
+V2.5 senaryosu [V1 fabrikasını](../../src/smartdrive_navigation/worlds/smartdrive_factory.sdf), V2 kolunu ve üç çalışma masasını tek Gazebo dünyasında birleştirir. [Kurulumdan](#kurulum-ve-ilk-deneyi-çalıştırma) sonra depo kökünde çalıştır.
+
+```bash
+tools/v2/run.sh --factory
+```
+
+![RevF1 raf koridorunda](figures/v2-bench/factory.png)
+
+| Durak | Robot ne yapar? | Doğrulama |
+| --- | --- | --- |
+| D → A | Haritada bulunmayan taşıma arabası geçerken bekler. | Araba hareket ederken duruş, ardından yolun tamamlanması |
+| A | İşaret 7 ile hizalanır. Tepe kamerasıyla ölçtüğü küpü kavrar. | 500 ms kesintisiz duruş ve taşıma pozisyonu |
+| A → B | Yükle döner, rafların arasından geçer ve işaret 12'de yükü bırakır. | Yükseklik, şasi eğimi, temaslar ve bırakma hatası |
+| B → C | B'deki kamera aynı serbest küpü yeniden ölçer. Robot küpü kavrayıp işaret 23'e taşır. | İkinci ölçümün önceki teslimatla tutarlılığı ve bırakma hatası |
+| C → D | Kolu toplar ve başlangıç noktasına döner. | İşaret 30 ve park denetimi |
+
+![Robot B istasyonunda önceki teslimatın küpünü yeniden kavrarken](figures/v2-bench/factory-regrip.png)
+
+[Konum kestirimi](../../src/smartdrive_manipulation/scripts/factory_nav.py) tekerlek açılarını ve IMU'nun düşey eksen açısal hızını V1 EKF yapılandırmasıyla birleştirir. AMCL, lidar taramalarını duvar, raf, kasa, palet ve masa desteklerinden çıkarılan haritayla eşleştirir. Nav2'nin iki maliyet haritası da canlı taramaları kullanır. Yerel denetleyici dönüşte robotun kapladığı alanı denetler. İleri hareket için ayrıca lidar ölçümlerine dayanan bir mesafe sınırı vardır. [Taşıma arabası](../../src/smartdrive_manipulation/worlds/crossing.sdf) ilk kalkışta sabit bir hatta 0,62 m/s ile 3 m gider.
+
+[Yanaşma denetimi](../../src/smartdrive_manipulation/scripts/factory_ops.py) geniş açılı zemin kamerasında doğru işareti arar. İlk ölçüm 17 cm veya 0,17 rad sınırının dışındaysa tur durur. Robot gerekirse geri çıkar, açı ve mesafeyi düzeltir, sonra tekrar ölçer. Son duruşta **4 mm ve 0,015 rad** sınırları geçerlidir. Doğrulanan işaret AMCL için yeni bir konum referansı sağlar. Gazebo'nun gerçek şasi ve küp pozları fizik denetimi ve kayıt için kullanılır.
+
+Küpün pozunu teslimatlar arasında sıfırlayan veya küpü çenelere bağlayan bir işlem yoktur. MoveIt/FCL planlanan ve ölçülen kol hareketlerini sınar. Gazebo yük taşınırken küp merkezinin tutucu merkezinden 6 mm'den fazla uzaklaşmasını veya şasi eğiminin 0,01 radyanı aşmasını hata sayar. Her teslimatta son 500 ms boyunca küp merkezi hedefin en fazla 10 mm uzağında kalmalıdır.
+
+Çıktılar `build/v2/factory/` altında tutulur. `result.json` görev sayısını, ölçümleri ve hata nedenini, `trace.csv` ise 50 Hz fizik kaydını içerir. `A/` ve `B/` altındaki kamera kareleri ayrı zaman damgaları taşır. `nav2.log` sunucu kayıtlarını içerir. Web bağımlılıkları kuruluysa `replay.html` dosyasında genel görünüm, yakın takip ve üstten görünüm arasında geçiş yapabilirsin. Hareket başladıktan sonra kesilen bir koşuyu incelemek için `node tools/v2/replay.mjs build/v2/factory` kullan.
+
+### İki yerel koşunun sonuçları
+
+| Ölçüm | Komut satırı | Pytest |
+| --- | ---: | ---: |
+| Simülasyonda geçen süre | 179,16 s | 179,18 s |
+| Tamamlanan teslimat | 2/2 | 2/2 |
+| Araba geçerken hareketsiz bekleme | 1,82 s | 1,70 s |
+| A → B yüklü yol | 6,001 m | 5,916 m |
+| B → C yüklü yol | 4,134 m | 4,140 m |
+| B'de bırakma hatası | 1,251 mm | 0,445 mm |
+| B'de ikinci kameranın ölçümü ile fizik kaydı arasındaki fark | 0,547 mm | 0,375 mm |
+| C'de bırakma hatası | 1,201 mm | 1,278 mm |
+| D'de işarete göre konum hatası | 0,764 mm | 1,230 mm |
+
+Her iki koşuda da izlenen engellerle temas sayacı sıfır kaldı. Bekleme süresi, araba hareket ederken `brake` durumunda hızın 3 mm/s veya altında olduğu örneklerden hesaplandı. Yüklü yol, ölçülen şasi hızının 20 ms aralıklarla toplanmasıyla elde edildi. Bırakma hatası son yarım saniyenin en büyük üç boyutlu sapmasıdır. Bu iki koşu uzun süreli güvenilirlik ölçümü sağlamaz.
+
+### Deney sınırları
+
+V2.5 için pasif tekerleklerin dönüş sönümü 0,05'ten 0,002 N·m·s/rad değerine indirildi. Bu değer simülasyon varsayımıdır ve donanımda ölçülmedi. V1 ve V2'nin varsayılanları korunur. Kol hareketi sırasında şasi kilitlidir. Bir sonraki sürüşten önce konum verisi yenilenir. İki işin sırası sabittir. D park noktasıdır. Şarj, batarya tüketimi ve Mission Control üzerinden bu dünyaya yeni iş ekleme kapsam dışındadır.
+
 ## Deney 5 · A → B teslimatı
 
 [Kurulum gereksinimlerini](#kurulum-ve-ilk-deneyi-çalıştırma) sağladıktan sonra depo kökünde çalıştır.
@@ -173,7 +221,7 @@ Proje kökünde Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic ve mevcut [V1 gelişt
 
 Engel deneyleri için `ros-jazzy-moveit-core`, `ros-jazzy-ompl`, `pybind11-dev` ve Python geliştirme dosyaları gerekir. MoveIt Core veya OMPL eksikse [kurulum betiği](../../tools/v2/local_moveit.sh) eksik Jazzy paketlerini yapılandırılmış APT depolarından indirip `build/v2/moveit/overlay` altına açar. Sistem paketlerini değiştirmez. İlk indirme için güncel APT dizini ve ağ erişimi gerekir. ROS dışındaki geliştirme bağımlılıklarının sistemde kurulu olması gerekir. İlk iki deney MoveIt kurulmadan da çalışır.
 
-Mobil deneyler için ayrıca V1 çalışma alanındaki `smartdrive_navigation` paketi, `ros-jazzy-nav2-controller`, `ros-jazzy-nav2-planner`, `ros-jazzy-nav2-navfn-planner`, `ros-jazzy-nav2-regulated-pure-pursuit-controller` ve `python3-yaml` paketleri gerekir. Deney 5 için OpenCV kurulumunda `cv2.aruco` modülü bulunmalıdır. Betik, yalnızca yerel makinede ayrı bir ROS ad alanıyla planlayıcı ve denetleyiciyi başlatıp işlem sonunda kapatır. V1'in fabrika navigasyonunu başlatmak gerekmez.
+Mobil deneyler için ayrıca V1 çalışma alanındaki `smartdrive_navigation` paketi, `ros-jazzy-nav2-controller`, `ros-jazzy-nav2-planner`, `ros-jazzy-nav2-navfn-planner`, `ros-jazzy-nav2-regulated-pure-pursuit-controller` ve `python3-yaml` paketleri gerekir. Deney 6 ayrıca `ros-jazzy-nav2-amcl`, `ros-jazzy-robot-localization` ve `ros-jazzy-tf2-ros-py` paketlerini kullanır. Deney 5 ve 6 için OpenCV kurulumunda `cv2.aruco` modülü bulunmalıdır. Betik, yalnızca yerel makinede ayrı bir ROS ad alanıyla planlayıcı ve denetleyiciyi başlatıp işlem sonunda kapatır. V1'in fabrika navigasyonunu başlatmak gerekmez.
 
 ```bash
 tools/v2/run.sh
@@ -226,7 +274,7 @@ ros2 run smartdrive_manipulation pick_place --miss
 
 ## Otomatik testler
 
-`tools/v2/run.sh --delivery` ile derledikten sonra aşağıdaki komutlar 24 pytest senaryosunu ve ayrıca beş gateway kontrolünü çalıştırır. Dokuz test kavrama ve kamerayı, üç test engel planlamasını kapsar. [Altı mobil test](../../src/smartdrive_manipulation/test/test_docking.py) duruş süresini, hatalı geri bildirimi, koordinat dönüşümünü, gecikmiş komutları ve iki Nav2 koşusunu sınar. [Altı teslimat testi](../../src/smartdrive_manipulation/test/test_delivery.py) farklı açılardaki işaretleri, geçersiz görüntüyü, yanlış istasyonu ve yüklü sürüşü kapsar.
+`tools/v2/run.sh --delivery` ile derledikten sonra aşağıdaki komutlar 28 pytest senaryosunu ve ayrıca beş gateway kontrolünü çalıştırır. Dokuz test kavrama ve kamerayı, üç test engel planlamasını kapsar. [Altı mobil test](../../src/smartdrive_manipulation/test/test_docking.py) duruş süresini, hatalı geri bildirimi, koordinat dönüşümünü, gecikmiş komutları ve iki Nav2 koşusunu sınar. [Altı teslimat testi](../../src/smartdrive_manipulation/test/test_delivery.py) farklı açılardaki işaretleri, geçersiz görüntüyü, yanlış istasyonu ve yüklü sürüşü kapsar. [Dört fabrika testi](../../src/smartdrive_manipulation/test/test_factory.py) harita geometrisini, lidar koridorunu, eski veriyle sürüş kilidini ve kesintisiz turu sınar.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -244,7 +292,7 @@ Canlı testi boş kuyruk, çevrimiçi gateway ve devre dışı gönderimle başl
 ## Tasarım sınırları ve sıradaki deney
 
 - [V2 Xacro](../../src/smartdrive_manipulation/urdf/smartdrive_v2.urdf.xacro) mevcut RevF1 modelini içerir. 360 ve 320 mm kol segmentleri, kütleler, ataletler ve eklem sınırları prototip varsayımlarıdır. Bu verilerle motor veya taşıma kapasitesi seçilmemeli.
-- [Hareket planı](../../src/smartdrive_manipulation/scripts/pick_place.py) yukarıdan kavramaya özel analitik ters kinematik ve yumuşak geçişler kullanır. Kameralı deneyde 48 mm kenarlı turuncu küp, sabit aydınlatma, kalibre edilmiş tepe kamerası ve hareketsiz masa varsayılır. Algı bir kez yapılır. Hareketli nesne takibi ve genel nesne tanıma henüz yoktur.
+- [Hareket planı](../../src/smartdrive_manipulation/scripts/pick_place.py) yukarıdan kavramaya özel analitik ters kinematik ve yumuşak geçişler kullanır. Kameralı deneyde 48 mm kenarlı turuncu küp, sabit aydınlatma, kalibre edilmiş tepe kamerası ve hareketsiz masa varsayılır. Her kavramadan önce bir ölçüm yapılır. Hareketli nesne takibi ve genel nesne tanıma henüz yoktur.
 - [Gazebo deneyi](../../src/smartdrive_manipulation/src/bench_physics.cpp) kol için ideal hız kontrolü, her parmak için 6 N ile sınırlandırılmış kuvvet kontrolü kullanır. Sonuçlar gerçek donanım hassasiyetini, yük altında dengeyi veya güvenliği göstermez. Otomatik değerlendirme koşu bittikten sonra yapılır.
-- Engel deneyi doğrudan MoveIt Core ve OMPL kullanır. Arama, sabit istasyondaki belirli bir çalışma hacmiyle ve yukarıdan kavramayla sınırlıdır. Kamera yalnızca küpü bulur. Bilinmeyen ve hareketli engelleri algılama, hareket sırasında yeniden planlama ve fiziksel robot üzerinde doğrulama henüz yapılmadı.
-- Sonraki adım, yanal ve açısal sapmaları kapalı çevrimde düzeltmek ve yüklü virajlarda tutuş ile dengeyi ayrı ayrı ölçmektir.
+- Engel deneyi doğrudan MoveIt Core ve OMPL kullanır. Arama, sabit istasyondaki belirli bir çalışma hacmiyle ve yukarıdan kavramayla sınırlıdır. Kamera yalnızca küpü bulur. Kolun hareket alanında bilinmeyen engelleri algılama, kol hareketi sırasında yeniden planlama ve fiziksel robot üzerinde doğrulama henüz yapılmadı.
+- Sonraki adım, Mission Control kuyruğundan aynı fabrika oturumuna iş alıp uzun süreli koşularda hata ve toparlanma oranlarını ölçmektir.

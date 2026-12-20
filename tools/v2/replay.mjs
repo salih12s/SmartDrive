@@ -23,6 +23,18 @@ const data = {
   base: readFileSync(join(web, 'public/models/revf1.glb')).toString('base64'),
 }
 if (result.planning?.status === 'executed') data.paths = JSON.parse(read(join(out, 'paths.json')))
+if (result.scenario === 'factory') {
+  if (!result.stations.length) throw new Error('No motion to replay. Inspect result.json and nav2.log.')
+  data.captures = {}
+  for (const stop of result.stations.filter(s => s.vision)) {
+    const folder = join(out, stop.station)
+    const frame = {stamp: JSON.parse(read(join(folder, 'camera.json'))).stamp_ns / 1e9}
+    for (const channel of ['rgb', 'depth']) {
+      frame[channel] = 'data:image/png;base64,' + readFileSync(join(folder, channel + '.png')).toString('base64')
+    }
+    data.captures[stop.station] = frame
+  }
+}
 if (result.scenario === 'delivery') {
   if (!result.passed) throw new Error('Inspect result.json before replaying a rejected delivery')
   data.approach = ['approach.json', 'approach_b.json'].flatMap(path => JSON.parse(read(join(out, path))))

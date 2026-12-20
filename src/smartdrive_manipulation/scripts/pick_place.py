@@ -101,10 +101,17 @@ def trajectory(arm, source, target, vision=False):
         start = end
 
 
-def prepare(output, offset, vision, empty, barrier=None, mobile=False):
+def prepare(output, offset, vision, empty, barrier=None, mobile=False, factory=False):
     share = get_package_share_path(PACKAGE)
-    xml = xacro.process_file(str(share / 'urdf/smartdrive_v2.urdf.xacro')).toxml()
+    xml = xacro.process_file(str(share / 'urdf/smartdrive_v2.urdf.xacro'),
+                             mappings={'sensors': 'true' if factory else 'false'}).toxml()
     model = ET.fromstring(xml)
+    if factory:
+        # Factory simulation uses low-drag passive swivels. At a 12 mm trail
+        # the stock damping can stall a swivel during an in-place turn.
+        for side in ('front', 'rear'):
+            model.find(f"joint[@name='{side}_caster_swivel_joint']/dynamics").set('damping', '.002')
+        xml = ET.tostring(model, encoding='unicode')
     if barrier:
         # The V1 caster forks have box visuals only. Include those boxes in
         # both the planning and physics models without changing the V1 URDF.
@@ -287,6 +294,7 @@ def main():
                       help='Use RGB-D and MoveIt to avoid a station barrier.')
     mode.add_argument('--blocked', dest='barrier', action='store_const', const='blocked',
                       help='Verify that a full-width barrier prevents execution.')
+    mode.add_argument('--factory', action='store_true', help='Continuous A to B to C factory shift.')
     mode.add_argument('--delivery', action='store_true', help='Autonomous two-station transport.')
     mode.add_argument('--wrong-tag', action='store_true', help='Reject an unexpected floor marker.')
     parser.add_argument('--dispatch', action='store_true', help='Wait for Mission Control after pickup.')
@@ -300,6 +308,11 @@ def main():
     args = parser.parse_args()
     if args.dispatch and not args.delivery:
         parser.error('--dispatch requires --delivery')
+    if args.factory:
+        from factory_ops import run
+        if args.empty or args.offset_mm:
+            parser.error('Factory uses a fixed workpiece')
+        return run(args, prepare, write_plan, JOINTS, MotionRejected)
     if args.delivery or args.wrong_tag:
         from delivery import run
         if args.empty or args.offset_mm:

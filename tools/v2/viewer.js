@@ -7,7 +7,8 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 
 const ui = id => document.getElementById(id)
-const delivery = RUN.result.scenario === 'delivery'
+const factory = RUN.result.scenario === 'factory'
+const delivery = factory || RUN.result.scenario === 'delivery'
 const dock = delivery ? RUN.result.stations[0] : RUN.result.docking
 const phases = {
   drive: 'Sürüş', dock: 'Yanaşma', brake: 'Duruş', scan: 'Tarama', unfold: 'Kol açılıyor',
@@ -26,7 +27,7 @@ const robot = xml(RUN.urdf)
 const bench = xml(RUN.table)
 const scene = new T.Scene()
 scene.background = new T.Color(0x101b28)
-scene.fog = new T.FogExp2(0x101b28, 0.145)
+scene.fog = new T.FogExp2(0x101b28, factory ? .021 : .145)
 const camera = new T.PerspectiveCamera(32, 1, .01, 28)
 camera.up.set(0, 0, 1)
 const renderer = new T.WebGLRenderer({antialias: true})
@@ -36,9 +37,16 @@ renderer.shadowMap.type = T.PCFShadowMap
 document.body.appendChild(renderer.domElement)
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.minDistance = .25
-controls.maxDistance = delivery ? 7 : 5
+controls.maxDistance = factory ? 23 : delivery ? 7 : 5
 controls.maxPolarAngle = 1.55
-const views = delivery ? [
+const labels = new T.Group()
+scene.add(labels)
+const fixtures = []
+const views = factory ? [
+  ['Genel plan', [4.5, -10.8, 12.8], [0, 0, .3]],
+  ['Yakın plan', [1.93, -.58, 1.63], [.04, .25, .52]],
+  ['Üstten', [0, -.001, 15.9], [0, 0, .3]],
+] : delivery ? [
   ['Genel plan', [3.65, -3.55, 2.87], [.26, .15, .52]],
   ['Yakın plan', [1.38, -.42, 1.56], [0, .27, .7]],
   ['Üstten', [.12, .149, 4.78], [.12, .15, .45]],
@@ -48,13 +56,20 @@ const views = delivery ? [
     RUN.paths ? [.48, -.04, .79] : [.51, 0, .79]],
   ['Üstten', [.53, -.001, 2.12], [.53, 0, .79]],
 ]
-let view = 0, dirty = true, tracking = 0
+let view = 0, dirty = true, tracking = 0, trackingY = 0
 controls.addEventListener('change', () => { dirty = true })
 function resetView() {
   dirty = true
   camera.aspect = innerWidth / innerHeight
   camera.fov = Math.max(32, 2 * Math.atan((delivery && view !== 1 ? .49 : dock && !view ? .34 : .26) / camera.aspect) * 180 / Math.PI)
-  tracking = 0
+  tracking = trackingY = 0
+  labels.visible = view !== 1
+  for (const obj of fixtures) {
+    obj.material.transparent = view === 1
+    obj.material.depthWrite = view !== 1
+    obj.material.opacity = view === 1 ? .08 : 1
+    obj.children[0].visible = view !== 1
+  }
   camera.updateProjectionMatrix()
   renderer.setSize(innerWidth, innerHeight)
   camera.position.set(...views[view][1])
@@ -131,14 +146,38 @@ function mount(parent) {
 }
 mount('base_link')
 const table = {}
+let cart
 for (const visual of bench.querySelectorAll('model[name="station"] visual')) {
   const name = visual.getAttribute('name')
   const size = numbers(visual.querySelector('size').textContent)
-  const color = {source:0x4587fd, target:0x18ceb1, pedestal:0x364558, tabletop:0x788998, barrier:0xd84255}[name.replace(/_b$/, '')]
+  const color = {source:0x4587fd, target:0x18ceb1, pedestal:0x364558, tabletop:0x788998, barrier:0xd84255}[name.replace(/_[bc]$/, '')]
   const obj = table[name] = mesh(scene, new T.BoxGeometry(...size), color)
   obj.position.fromArray(numbers(visual.querySelector('pose').textContent))
   if (name.startsWith('barrier')) {
     obj.add(new T.LineSegments(new T.EdgesGeometry(obj.geometry), new T.LineBasicMaterial({color:0xff9b97})))
+  }
+}
+if (factory) {
+  document.title = 'SmartDrive V2.5 · Fabrika turu'
+  document.querySelector('header b').textContent = 'SMARTDRIVE V2.5'
+  for (const model of bench.querySelectorAll('model')) {
+    const shape = model.querySelector('link[name="body"] collision size')
+    if (!shape) continue
+    const name = model.getAttribute('name')
+    const [dx,dy,dz] = numbers(shape.textContent)
+    const [x,y,z] = numbers(model.querySelector('pose').textContent)
+    const wall = name.endsWith('_wall')
+    const body = mesh(scene, new T.BoxGeometry(dx, dy, dz),
+      wall ? 0x465363 : name.startsWith('rack') ? 0x426785 : 0xa17a4f)
+    body.position.set(x,y,z)
+    if (!wall && name !== 'crossing') fixtures.push(body)
+    if (name === 'crossing') {
+      cart = {body, y}
+      body.material.color.setHex(0xffc344)
+    }
+    if (wall) Object.assign(body.material, {transparent:true, opacity:.26, depthWrite:false})
+    body.add(new T.LineSegments(new T.EdgesGeometry(body.geometry),
+      new T.LineBasicMaterial({color:wall ? 0x46576b : 0x97b6ca})))
   }
 }
 const size = numbers(bench.querySelector('model[name="workpiece"] visual size').textContent)
@@ -146,10 +185,14 @@ const block = mesh(scene, new T.BoxGeometry(...size), 0xff8c21)
 const restZ = table.source.position.z + size[2]/2
 const duration = rows.at(-1).time
 const fmt = n => n.toFixed(1).replace('.', ',')
+let activeFrame
 if (RUN.result.vision) {
   document.querySelector('section small').textContent = RUN.paths ? 'GAZEBO   /   TEST 03' : 'GAZEBO   /   TEST 02'
   document.querySelector('h1').textContent = RUN.paths ? 'Engelden kaçınma' : 'Kameralı kavrama'
-  const vision = RUN.result.vision
+  showFrame(RUN.result.vision, RUN)
+}
+function showFrame(vision, frame) {
+  activeFrame = frame
   ui('capture').hidden = false
   ui('point').textContent = vision.center_m.map((n,i) => 'XYZ'[i] + ' ' + fmt(n*1000)).join('  ') + ' mm'
   ui('image').onload = () => {
@@ -159,10 +202,12 @@ if (RUN.result.vision) {
       width:100*width/w+'%', height:100*height/h+'%'})
   }
   let depth = false
-  ui('image').src = RUN.rgb
+  ui('channel').textContent = 'İlk kare · RGB'
+  ui('sensor').textContent = 'Derinlik'
+  ui('image').src = frame.rgb
   ui('sensor').onclick = () => {
     depth = !depth
-    ui('image').src = depth ? RUN.depth : RUN.rgb
+    ui('image').src = depth ? frame.depth : frame.rgb
     ui('channel').textContent = depth ? 'İlk kare · Derinlik' : 'İlk kare · RGB'
     ui('sensor').textContent = depth ? 'RGB' : 'Derinlik'
   }
@@ -194,7 +239,31 @@ if (dock) {
   ui('capture').hidden = true
   routes.drive = new T.Group()
   scene.add(routes.drive)
-  line(routes.drive, RUN.approach.map(([x,y]) => [x,y,.004]), {color:0x42ffdd, linewidth:4})
+  if (factory) {
+    for (const stop of RUN.result.stations) {
+      for (const path of stop.paths) line(routes.drive, path.map(([x,y]) => [x,y,.005]),
+        {color:stop.action === 'place' ? 0x42ffdd : 0x86acff, linewidth:3})
+      if (!stop.paths.length) continue
+      const [x,y] = stop.goal
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 128
+      const ctx = canvas.getContext('2d')
+      ctx.fillStyle = '#172535'
+      ctx.beginPath()
+      ctx.arc(64, 64, 60, 0, 2*Math.PI)
+      ctx.fill()
+      ctx.strokeStyle = ctx.fillStyle = '#75f2da'
+      ctx.lineWidth = 5
+      ctx.stroke()
+      ctx.font = 'bold 72px sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(stop.station, 64, 89)
+      const label = new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas)}))
+      label.scale.setScalar(.44)
+      label.position.set(x-.44,y+.54,1.08)
+      labels.add(label)
+    }
+  } else line(routes.drive, RUN.approach.map(([x,y]) => [x,y,.004]), {color:0x42ffdd, linewidth:4})
   if (delivery) {
     document.querySelector('section small').textContent = 'GAZEBO   /   TEST 05'
     document.querySelector('h1').textContent = 'A → B teslimatı'
@@ -202,10 +271,18 @@ if (dock) {
     ui('leg').textContent = 'Nav2 rotası'
     ui('rejected').hidden = true
   }
+  if (factory) {
+    document.querySelector('section small').textContent = 'GAZEBO   /   VARDİYA 01'
+    document.querySelector('h1').textContent = 'A → B → C'
+    document.querySelector('section p').textContent = RUN.result.passed
+      ? '2 teslimat  ·  D’ye dönüş' : RUN.result.completed_jobs + ' teslimat  ·  Tur durdu'
+  }
   // Station alignment marks surround the nominal RevF1 footprint.
-  for (const offset of delivery ? RUN.result.stations.map(s => s.goal_x_m) : [0]) {
+  const docks = factory ? RUN.result.stations.filter(s => s.paths.length).map(s => s.goal)
+    : delivery ? RUN.result.stations.map(s => [s.goal_x_m,0]) : [[0,0]]
+  for (const [offset,dy] of docks) {
     for (const x of [-1,1]) for (const y of [-1,1]) {
-      line(routes.drive, [[offset+.24*x,.30*y,.004],[offset+.35*x,.30*y,.004],[offset+.35*x,.19*y,.004]],
+      line(routes.drive, [[offset+.24*x,dy+.30*y,.004],[offset+.35*x,dy+.30*y,.004],[offset+.35*x,dy+.19*y,.004]],
         {color:0xbbd6ec, linewidth:3})
     }
   }
@@ -243,7 +320,10 @@ function render(now) {
   if (!playing && !dirty) return
   if (elapsed >= duration && playing) setPlaying(false)
   const r = rows[Math.max(0, Math.round(elapsed / duration * rows.length) - 1)]
-  const station = delivery && r.time*1000 >= dock.first_arm_tick+dock.planning.checked_samples
+  if (cart) cart.body.position.y = cart.y + r.cart_travel
+  const station = factory ? RUN.result.stations.find(s => !s.end_tick || s.end_tick >= r.time*1000)
+      ?? RUN.result.stations.at(-1)
+    : delivery && r.time*1000 >= dock.first_arm_tick+dock.planning.checked_samples
     ? RUN.result.stations[1] : dock
   const driving = delivery ? ['drive', 'brake', 'dock', 'scan'].includes(r.phase) : dock && (dock.status === 'held' || r.time < dock.arm_start_s)
   if (dock) {
@@ -252,6 +332,9 @@ function render(now) {
     if (delivery && view === 1) {
       camera.position.x += r.base_x - tracking
       controls.target.x += r.base_x - tracking
+      camera.position.y += r.base_y - trackingY
+      controls.target.y += r.base_y - trackingY
+      trackingY = r.base_y
       tracking = r.base_x
       controls.update()
     } else if (!delivery && !view) {
@@ -261,13 +344,13 @@ function render(now) {
       camera.position.add(new T.Vector3(-.24, -.38, .18).multiplyScalar(shift))
       controls.update()
     }
-    ui('capture').hidden = !(r.time >= RUN.captureTime)
+    if (!factory) ui('capture').hidden = !(r.time >= RUN.captureTime)
     routes.drive.visible = showRoutes && driving
     const held = dock.status === 'held' && r.time >= duration - .18
     ui('station').classList.toggle('hold', held)
     ui('lock').textContent = held ? 'Kol açılmadı' : r.time * 1000 >= dock.verified_tick
       ? 'Duruş doğrulandı' : 'Açılma izni yok'
-    if (delivery) {
+    if (delivery && !factory) {
       ui('lock').textContent = r.time*1000 >= station.verified_tick
         ? 'ArUco ' + station.marker + ' doğrulandı'
         : station === dock ? 'A istasyonuna doğru' : 'B istasyonuna doğru'
@@ -275,6 +358,22 @@ function render(now) {
       ui('key').hidden = !showRoutes || (!driving && view === 1)
       ui('leg').textContent = station === dock ? 'A · Yükleme' : 'B · Teslimat'
       routes.drive.visible = showRoutes && (driving || view !== 1)
+    }
+    if (factory) {
+      const action = {pick:'Yükleme', place:'Teslimat', park:'Park'}[station.action]
+      ui('leg').textContent = station.station + ' · ' + action
+      routes.drive.visible = showRoutes && (driving || view !== 1)
+      ui('key').hidden = !routes.drive.visible
+      ui('lock').textContent = r.time*1000 >= station.verified_tick
+        ? 'ArUco ' + station.marker + ' doğrulandı' : station.station + ' istasyonuna doğru'
+      if ((r.cart_travel > .1 && r.cart_travel < 3 && r.phase === 'brake') ||
+          RUN.result.lidar_stops.some(s => r.time*1000 >= s.start_ms && r.time*1000 <= s.end_ms)) {
+        ui('lock').textContent = 'Lidar · Yol kapalı'
+        ui('station').classList.add('hold')
+      }
+      const frame = station.vision && RUN.captures[station.station]
+      if (frame && r.time >= frame.stamp && activeFrame !== frame) showFrame(station.vision, frame)
+      ui('capture').hidden = !frame || r.time < frame.stamp
     }
     ui('metric1').textContent = driving ? 'Şasi hızı' : 'Tabladan yükseklik'
     ui('metric2').textContent = driving ? 'Kol konumu' : 'Çene açıklığı'
@@ -301,8 +400,16 @@ function render(now) {
   }
   ui('height').textContent = driving ? fmt(100*r.speed) + ' cm/s' : fmt(1000*Math.max(0, r.part_z-restZ)) + ' mm'
   ui('gap').textContent = driving ? (r.stowed ? 'Toplu' : 'Açık') : fmt(1000*(r.left_finger+r.right_finger)) + ' mm'
-  ui('distance').textContent = fmt(1000*(driving ? Math.hypot(r.base_x - station.goal_x_m, r.base_y) : near(r, table.target.position))) + ' mm'
-  ui('phase').textContent = phases[r.phase]
+  let target = table.target?.position
+  if (factory) {
+    const next = RUN.result.stations[RUN.result.stations.indexOf(station)+1]
+    const destination = station.action === 'pick' && next ? next : station
+    target = {x:destination.goal[0]+.16, y:destination.goal[1]+.54}
+  }
+  const distance = driving ? Math.hypot(r.base_x - (factory ? station.goal[0] : station.goal_x_m),
+    r.base_y - (factory ? station.goal[1] : 0)) : near(r, target)
+  ui('distance').textContent = fmt(1000*distance) + ' mm'
+  ui('phase').textContent = factory && r.phase === 'extend' ? station.station + ' istasyonu' : phases[r.phase]
   ui('seek').value = elapsed / duration
   ui('clock').textContent = fmt(elapsed) + ' / ' + fmt(duration) + ' s'
   renderer.render(scene, camera)

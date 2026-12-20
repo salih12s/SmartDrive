@@ -58,6 +58,8 @@ int main(int argc, char **argv) try {
 
   std::vector<sim::Joint> joints;
   sim::Link part, palm, base;
+  sim::Joint lane;
+  bool crossing = false, moving = false;
   std::vector<sim::Joint> wheels;
   std::array<double, 2> drive{};
   const Positions initial = plan.front().q;
@@ -93,7 +95,24 @@ int main(int argc, char **argv) try {
         throw std::runtime_error("incomplete mobile station");
       pedestals.push_back(pedestal);
       ecm.CreateComponent(pedestal, sim::components::ContactSensorData());
-      for (const auto &name : {"pedestal_b", "barrier_b"}) {
+      // The factory fixture keeps the same free robot and workpiece for each job.
+      for (const auto &name : {"east_wall", "west_wall", "north_wall", "south_wall",
+                               "rack_a", "rack_b", "pallet", "crate", "crossing"}) {
+        sim::Model obstacle(world.ModelByName(ecm, name));
+        if (!obstacle.Valid(ecm)) continue;
+        if (std::string(name) == "crossing") {
+          crossing = true;
+          lane = sim::Joint(obstacle.JointByName(ecm, "lane"));
+          if (!lane.Valid(ecm)) throw std::runtime_error("missing cart lane");
+          lane.EnablePositionCheck(ecm);
+        }
+        sim::Link body(obstacle.LinkByName(ecm, "body"));
+        const auto shape = body.CollisionByName(ecm, "collision");
+        if (shape == sim::kNullEntity) throw std::runtime_error("missing factory collision");
+        pedestals.push_back(shape);
+        ecm.CreateComponent(shape, sim::components::ContactSensorData());
+      }
+      for (const auto &name : {"pedestal_b", "barrier_b", "pedestal_c", "barrier_c"}) {
         const auto extra = table.CollisionByName(ecm, name);
         if (extra == sim::kNullEntity) continue;
         (name[0] == 'p' ? pedestals : barriers).push_back(extra);
@@ -107,6 +126,7 @@ int main(int argc, char **argv) try {
       }
       trace << ",base_x,base_y,base_z,roll,pitch,yaw,speed,yaw_rate,left_rad,right_rad,"
                "left_cmd,right_cmd,pedestal_contact_ticks,stowed";
+      if (crossing) trace << ",cart_travel";
     }
     trace << '\n';
     if (block.Valid(ecm)) part = sim::Link(block.LinkByName(ecm, "block"));
@@ -121,6 +141,11 @@ int main(int argc, char **argv) try {
     }
   });
   fixture.OnPreUpdate([&](const auto &info, auto &ecm) {
+    if (crossing) {
+      // The cart starts with the first departure and moves independently.
+      moving |= drive[0] + drive[1] > 0;
+      lane.SetVelocity(ecm, {moving && lane.Position(ecm)->at(0) < 3. ? .62 : 0.});
+    }
     for (size_t i = 0; i < wheels.size(); ++i)
       wheels[i].SetVelocity(ecm, {drive[i]});
     const auto step = observing ? 0 : info.iterations - scanSteps - 1;
@@ -206,6 +231,7 @@ int main(int argc, char **argv) try {
             << ',' << pedestalTicks << ',' << stowed;
       feedback = state.str();
       trace << ',' << feedback;
+      if (crossing) trace << ',' << lane.Position(ecm)->at(0);
     }
     trace << '\n';
     if (mobile) trace.flush();
@@ -217,7 +243,7 @@ int main(int argc, char **argv) try {
     std::string command;
     while (std::getline(std::cin, command)) {
       if (command == "HOLD") return 0;
-      if (command == "ARM" || command == "PICK") {
+      if (command == "ARM" || command == "PICK" || command == "PLACE") {
         if (!stowed || drive[0] != 0 || drive[1] != 0)
           throw std::runtime_error("arm requested before drive stopped");
         dockedBase = lastBase;
@@ -226,9 +252,11 @@ int main(int argc, char **argv) try {
           break;
         }
         // Keep one continuous world and one free workpiece across both stops.
+        const bool pickup = command == "PICK";
+        const auto expectedStart = plan.front().q;
         size_t count;
-        if (carrying || !(std::cin >> count) || !count || count > 60000 || count % 20)
-          throw std::runtime_error("invalid pickup length");
+        if (carrying == pickup || !(std::cin >> count) || !count || count > 60000 || count % 20)
+          throw std::runtime_error("invalid station trajectory length");
         plan.clear();
         for (size_t i = 0; i < count; ++i) {
           auto &sample = plan.emplace_back();
@@ -238,16 +266,19 @@ int main(int argc, char **argv) try {
           }
         }
         std::getline(std::cin, command);
-        if (plan.front().q != initial) throw std::runtime_error("invalid pickup start");
+        if (plan.front().q != expectedStart || (!pickup && plan.back().q != initial))
+          throw std::runtime_error("invalid station trajectory endpoints");
+        carrying = false;
         observing = false;
-        if (!fixture.Server()->Run(true, plan.size(), false)) throw std::runtime_error("pickup failed");
+        if (!fixture.Server()->Run(true, plan.size(), false)) throw std::runtime_error("station trajectory failed");
         const auto held = plan.back();
         plan.assign(1, held);
-        carrying = observing = true;
+        carrying = pickup;
+        observing = true;
         // Validate grip and stow under zero drive before authorizing transit.
-        plan.front().phase = "loaded";
+        plan.front().phase = pickup ? "loaded" : "parked";
         if (!fixture.Server()->Run(true, 20, false)) throw std::runtime_error("grip check failed");
-        std::cout << "LOADED " << scanSteps << std::endl;
+        std::cout << (pickup ? "LOADED " : "PLACED ") << scanSteps << std::endl;
         continue;
       }
       std::istringstream request(command);

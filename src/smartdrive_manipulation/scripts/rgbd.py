@@ -19,7 +19,8 @@ class NoTarget(ValueError):
 class Camera:
     """Join Gazebo messages by simulation timestamp, never by arrival order."""
 
-    def __init__(self, earliest_ns=400_000_000):
+    def __init__(self, earliest_ns=400_000_000, topic='/v2/rgbd'):
+        self.topic = topic
         self.earliest_ns = max(400_000_000, earliest_ns)
         self.pending = OrderedDict()
         self.lock = Lock()
@@ -28,7 +29,7 @@ class Camera:
         self.topics = ('image', 'depth_image', 'camera_info')
         for key in self.topics:
             message = CameraInfo if key == 'camera_info' else Image
-            self.node.subscribe(message, '/v2/rgbd/' + key,
+            self.node.subscribe(message, self.topic + '/' + key,
                                 lambda msg, k=key: self.receive(k, msg))
 
     def receive(self, key, message):
@@ -59,7 +60,7 @@ class Camera:
                     advance()
         finally:
             for key in self.topics:
-                self.node.unsubscribe('/v2/rgbd/' + key)
+                self.node.unsubscribe(self.topic + '/' + key)
         ns, frame = self.frame
         info = frame['camera_info']
         h, w = info.height, info.width

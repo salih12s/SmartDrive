@@ -15,6 +15,7 @@ target_link_libraries(bench_physics PRIVATE gz-sim8::gz-sim8)
 install(TARGETS bench_physics DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/pick_place.py DESTINATION lib/${PROJECT_NAME} RENAME pick_place)
 install(FILES scripts/rgbd.py scripts/obstacle.py scripts/docking.py scripts/station_nav.py scripts/delivery.py scripts/fiducial.py
+        scripts/factory_nav.py scripts/factory_ops.py
         DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config urdf worlds DESTINATION share/${PROJECT_NAME})
 
@@ -41,6 +42,7 @@ if(BUILD_TESTING)
     ament_add_pytest_test(planning_tests test/test_planning.py TIMEOUT 220)
     ament_add_pytest_test(docking_tests test/test_docking.py TIMEOUT 320)
     ament_add_pytest_test(delivery_tests test/test_delivery.py TIMEOUT 500)
+    ament_add_pytest_test(factory_tests test/test_factory.py TIMEOUT 590)
   endif()
 endif()
 

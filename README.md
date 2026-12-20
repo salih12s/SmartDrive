@@ -2,6 +2,12 @@
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
+## V2.5 · Continuous factory simulation
+
+Run `tools/v2/run.sh --factory` for two deliveries in one Gazebo world. RevF1 leaves D, waits for a moving cart, carries the same 80 g cube from A through the rack aisle to B, measures it again at B, delivers it to C and parks at D. The experiment uses simulated lidar and IMU, wheel odometry, EKF, AMCL, Nav2, floor markers and two RGB-D views. The route is a local scenario. Mission Control still runs the V2 two-station profile.
+
+[Factory setup, assumptions and checks](docs/learning/v2-manipulation.md#deney-6--kesintisiz-fabrika-turu) · [Factory replay screenshot](docs/learning/figures/v2-bench/factory.png)
+
 ## V2 · Autonomous pick, drive and place
 
 Run `tools/v2/run.sh --delivery` to approach station A, read the floor marker, locate an 80 g cube by RGB-D, grasp it, drive 1.6 m with it and release it at station B. Both Nav2 legs and arm motions run in one Gazebo world. MoveIt 2 checks the arm paths. The gripper holds the free cube by friction. Run `--wrong-tag` to check that a mismatched ArUco marker keeps the arm folded (expected exit code 2).

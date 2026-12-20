@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<sdf version="1.11">
+  <!-- A moving cart on a prescribed path, absent from the static map. -->
+  <model name="crossing">
+    <pose>-.82 -3.15 .41 0 0 0</pose>
+    <link name="body">
+      <inertial><mass>36</mass><inertia><ixx>2.3</ixx><iyy>2.3</iyy><izz>.82</izz></inertia></inertial>
+      <collision name="collision">
+        <geometry><box><size>.36 .38 .8</size></box></geometry>
+      </collision>
+      <visual name="cart">
+        <geometry><box><size>.36 .38 .8</size></box></geometry>
+        <material><ambient>.95 .66 .08 1</ambient><diffuse>.95 .66 .08 1</diffuse></material>
+      </visual>
+    </link>
+    <joint name="lane" type="prismatic">
+      <parent>world</parent><child>body</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-.01</lower><upper>3.05</upper><effort>1000000</effort></limit></axis>
+    </joint>
+  </model>
+</sdf>

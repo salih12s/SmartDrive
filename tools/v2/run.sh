@@ -8,10 +8,11 @@ case "$*" in
     --obstacle) out=build/v2/obstacle ;;
     --blocked) out=build/v2/blocked ;;
     --delivery) out=build/v2/delivery ;;
+    --factory) out=build/v2/factory ;;
     --wrong-tag) out=build/v2/wrong-tag ;;
     --dock) out=build/v2/dock ;;
     --dock-short) out=build/v2/dock-short ;;
-    *) echo "Usage: tools/v2/run.sh [--vision|--obstacle|--blocked|--dock|--dock-short|--delivery|--wrong-tag]" >&2; exit 2 ;;
+    *) echo "Usage: tools/v2/run.sh [--vision|--obstacle|--blocked|--dock|--dock-short|--delivery|--factory|--wrong-tag]" >&2; exit 2 ;;
 esac
 source /opt/ros/jazzy/setup.bash
 configure=()
