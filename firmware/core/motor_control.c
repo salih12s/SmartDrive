@@ -121,18 +121,20 @@ float motor_step(Motor *motor, uint16_t count, bool encoder_ok, float dt_s)
     ++motor->command_age_ticks;
     const float direction = motor->target_rpm < 0.0f ? -1.0f : 1.0f;
     const float directional_rpm = direction * motor->measured_rpm;
-    if (fabsf(motor->target_rpm) >= 12.0f) {
+    const bool low_speed = fabsf(motor->target_rpm) < 12.0f;
+    /* At crawling speed allow longer startup and count even one encoder edge
+       as movement. A frozen encoder must not let the PI saturate indefinitely. */
+    const bool stationary = low_speed ? motor->measured_rpm == 0.0f :
+                                       fabsf(motor->measured_rpm) < 2.0f;
+    motor->stall_ticks = motor->target_rpm != 0.0f && fabsf(motor->pwm) >= 0.5f && stationary ?
+        (uint16_t)(motor->stall_ticks + 1U) : 0U;
+    if (motor->stall_ticks >= (low_speed ? 150U : 70U)) {
+        trip(motor, FAULT_STALL);
+        return 0.0f;
+    }
+    if (!low_speed) {
         if (motor->movement_ticks < UINT16_MAX) {
             ++motor->movement_ticks;
-        }
-        /* A stalled motor and a disconnected encoder are observationally
-           equivalent here; both require a latched stop. */
-        motor->stall_ticks = fabsf(motor->pwm) >= 0.5f &&
-            fabsf(motor->measured_rpm) < 2.0f ?
-            (uint16_t)(motor->stall_ticks + 1U) : 0U;
-        if (motor->stall_ticks >= 70U) {
-            trip(motor, FAULT_STALL);
-            return 0.0f;
         }
         motor->wrong_direction_ticks = motor->movement_ticks >= 80U &&
             directional_rpm < -6.0f ?
@@ -143,7 +145,6 @@ float motor_step(Motor *motor, uint16_t count, bool encoder_ok, float dt_s)
         }
     } else {
         motor->movement_ticks = 0;
-        motor->stall_ticks = 0;
         motor->wrong_direction_ticks = 0;
     }
     if (motor->target_rpm == 0.0f || directional_rpm < -motor->config.reversal_rpm ||

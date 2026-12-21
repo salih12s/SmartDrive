@@ -1,6 +1,8 @@
 #ifndef SMARTDRIVE_CONTROL_STM32_SYSTEM_HPP
 #define SMARTDRIVE_CONTROL_STM32_SYSTEM_HPP
 
+#include "smartdrive_control/stm32_system_safety.hpp"
+
 #include <hardware_interface/system_interface.hpp>
 #include <diagnostic_msgs/msg/diagnostic_array.hpp>
 #include <rclcpp/rclcpp.hpp>
@@ -60,8 +62,7 @@ private:
   std::thread io_thread_;
   std::atomic<bool> running_{false};
   std::atomic<RobotState> state_{RobotState::INITIALIZING};
-  std::atomic<bool> enable_request_{false};
-  std::atomic<bool> disable_request_{false};
+  Stm32CommandGuard command_guard_;
   std::atomic<bool> reset_request_{false};
   std::atomic<bool> zero_required_{true};
   std::atomic<bool> host_fault_{false};

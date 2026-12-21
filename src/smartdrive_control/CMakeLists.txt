@@ -23,6 +23,14 @@ ament_target_dependencies(smartdrive_stm32_system
 target_link_libraries(smartdrive_stm32_system Threads::Threads)
 pluginlib_export_plugin_description_file(hardware_interface stm32_hardware.xml)
 
+if(BUILD_TESTING)
+  enable_testing()
+  add_executable(test_stm32_system test/test_stm32_system.cpp)
+  target_compile_features(test_stm32_system PRIVATE cxx_std_17)
+  target_include_directories(test_stm32_system PRIVATE include)
+  add_test(NAME stm32_command_guard COMMAND test_stm32_system)
+endif()
+
 install(TARGETS smartdrive_stm32_system
   LIBRARY DESTINATION lib)
 

@@ -129,22 +129,23 @@ hardware_interface::CallbackReturn Stm32System::on_configure(const rclcpp_lifecy
     "/smartdrive/hardware/enable",
     [this](const std::shared_ptr<Trigger::Request>, std::shared_ptr<Trigger::Response> reply) {
       const auto state = state_.load();
-      reply->success = (state == RobotState::STANDBY || state == RobotState::STOPPED) &&
+      reply->success = running_.load() &&
+        (state == RobotState::STANDBY || state == RobotState::STOPPED) &&
         !host_fault_.load() && firmware_faults_.load() == 0;
-      reply->message = reply->success ? "enable queued; send a fresh goal after zero command" :
-        "link, firmware fault, or state prevents enable";
       if (reply->success) {
         target_pair_.store(0);
         zero_required_.store(true);
-        enable_request_.store(true);
+        reply->success = command_guard_.request_enable();
       }
+      reply->message = reply->success ? "enable queued; send a fresh goal after zero command" :
+        "link, fault, pending request, or state prevents enable";
     });
   disable_service_ = node->create_service<Trigger>(
     "/smartdrive/hardware/disable",
     [this](const std::shared_ptr<Trigger::Request>, std::shared_ptr<Trigger::Response> reply) {
       target_pair_.store(0);
       zero_required_.store(true);
-      disable_request_.store(true);
+      command_guard_.request_disable();
       reply->success = true;
       reply->message = "disable queued; firmware watchdog remains a backup";
     });
@@ -167,6 +168,7 @@ hardware_interface::CallbackReturn Stm32System::on_configure(const rclcpp_lifecy
 
 hardware_interface::CallbackReturn Stm32System::on_activate(const rclcpp_lifecycle::State &)
 {
+  command_guard_.clear();
   target_pair_.store(0);
   zero_required_.store(true);
   state_.store(RobotState::INITIALIZING);
@@ -178,7 +180,7 @@ hardware_interface::CallbackReturn Stm32System::on_activate(const rclcpp_lifecyc
 hardware_interface::CallbackReturn Stm32System::on_deactivate(const rclcpp_lifecycle::State &)
 {
   target_pair_.store(0);
-  disable_request_.store(true);
+  command_guard_.request_disable();
   std::this_thread::sleep_for(120ms);
   running_.store(false);
   if (io_thread_.joinable()) {
@@ -202,13 +204,14 @@ void Stm32System::host_fault()
 {
   host_fault_.store(true);
   target_pair_.store(0);
-  disable_request_.store(true);
+  command_guard_.request_disable();
   state_.store(RobotState::FAULT);
 }
 
 hardware_interface::return_type Stm32System::write(
   const rclcpp::Time &, const rclcpp::Duration & period)
 {
+  const auto now = std::chrono::steady_clock::now();
   if (period.seconds() > 0.05) {
     timing_errors_.fetch_add(1);
     if (++consecutive_late_cycles_ >= 3) {
@@ -230,10 +233,11 @@ hardware_interface::return_type Stm32System::write(
   if (zero_required_.load() || host_fault_.load() ||
       (state != RobotState::ENABLED && state != RobotState::MOVING)) {
     target_pair_.store(0);
-    return hardware_interface::return_type::OK;
+  } else {
+    target_pair_.store(static_cast<uint16_t>(rpm.left_rpm10) |
+      (static_cast<uint32_t>(static_cast<uint16_t>(rpm.right_rpm10)) << 16));
   }
-  target_pair_.store(static_cast<uint16_t>(rpm.left_rpm10) |
-    (static_cast<uint32_t>(static_cast<uint16_t>(rpm.right_rpm10)) << 16));
+  command_guard_.record_write(now);
   return hardware_interface::return_type::OK;
 }
 
@@ -288,7 +292,7 @@ void Stm32System::drop_connection()
   linked_ = awaiting_ = false;
   tx_size_ = tx_offset_ = 0;
   target_pair_.store(0);
-  enable_request_.store(false);
+  command_guard_.clear();
   zero_required_.store(true);
   for (auto & velocity : received_velocity_) {
     velocity.store(0.0);
@@ -435,17 +439,24 @@ void Stm32System::io_loop()
       continue;
     }
     if (!awaiting_ && now >= next_send_at_) {
+      using Action = Stm32CommandGuard::Action;
+      const auto state = state_.load();
+      const bool armed = state == RobotState::ENABLED || state == RobotState::MOVING;
+      const auto action = linked_ ? command_guard_.next(now, armed) : Action::HEARTBEAT;
       if (!linked_) {
         queue_packet(SD_HELLO);
-      } else if (disable_request_.exchange(false)) {
+      } else if (action == Action::TIMEOUT) {
+        timing_errors_.fetch_add(1);
+        host_fault();
+        continue;  // Send the queued disable immediately, without an intervening RPM.
+      } else if (action == Action::DISABLE) {
         target_pair_.store(0);
         queue_packet(SD_DISABLE);
       } else if (reset_request_.exchange(false)) {
         queue_packet(SD_RESET);
-      } else if (enable_request_.exchange(false)) {
+      } else if (action == Action::ENABLE && !host_fault_.load() && firmware_faults_.load() == 0) {
         queue_packet(SD_ENABLE);
-      } else if (state_.load() == RobotState::ENABLED ||
-                 state_.load() == RobotState::MOVING) {
+      } else if (action == Action::RPM && !host_fault_.load()) {
         const uint32_t pair = target_pair_.load();
         queue_packet(SD_RPM, as_signed(static_cast<uint16_t>(pair)),
           as_signed(static_cast<uint16_t>(pair >> 16)));

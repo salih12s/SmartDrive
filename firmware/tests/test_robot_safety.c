@@ -197,7 +197,7 @@ static bool test_stall_direction_and_false_triggers(void)
     robot_init(&robot, config);
     prime(&robot);
     CHECK(robot_enable(&robot));
-    /* Low speed/zero counts must not be treated as a jam. */
+    /* Allow a short startup with zero counts at low speed. */
     for (unsigned tick = 0; tick < 120U; ++tick) {
         if (tick % 10U == 0U) CHECK(robot_target(&robot, 5.0f, 0.0f));
         robot_step(&robot, zero);
@@ -224,9 +224,36 @@ static bool test_stall_direction_and_false_triggers(void)
     return true;
 }
 
+static bool test_low_speed_stall(void)
+{
+    RobotSafety robot;
+    robot_init(&robot, config);
+    prime(&robot);
+    CHECK(robot_enable(&robot));
+    uint16_t counts[ROBOT_CHANNELS] = {0U, 0U};
+    /* The left wheel moves normally while the right encoder stays frozen. */
+    for (unsigned tick = 0; tick < 200U && robot.faults == 0U; ++tick) {
+        if (tick % 5U == 0U) CHECK(robot_target(&robot, 10.0f, -10.0f));
+        counts[0] = (uint16_t)(counts[0] + 3U);
+        robot_step(&robot, counts);
+    }
+    CHECK(robot.faults == ROBOT_FAULT_RIGHT && outputs_off(&robot));
+    CHECK(robot.motors[1].faults.flags == FAULT_STALL && !robot_enable(&robot));
+    CHECK(robot_reset(&robot) && robot_enable(&robot));
+    /* Intermittent encoder edges interrupt the low-speed stall interval. */
+    for (unsigned tick = 0; tick < 350U; ++tick) {
+        if (tick % 5U == 0U) CHECK(robot_target(&robot, 5.0f, 0.0f));
+        if (tick % 100U == 0U) ++counts[0];
+        robot_step(&robot, counts);
+        CHECK(robot.faults == 0U);
+    }
+    return true;
+}
+
 int main(void)
 {
     return test_either_encoder_fault() && test_timeout_and_timing() &&
            test_atomic_target_and_disable() && test_uart_and_timer_math() &&
-           test_synthetic_feedback() && test_stall_direction_and_false_triggers() ? 0 : 1;
+           test_synthetic_feedback() && test_stall_direction_and_false_triggers() &&
+           test_low_speed_stall() ? 0 : 1;
 }
