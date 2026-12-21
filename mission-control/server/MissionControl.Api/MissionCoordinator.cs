@@ -106,10 +106,15 @@ public sealed class MissionCoordinator(
     {
         await using var db = await factory.CreateDbContextAsync();
         var robot = await Robot(db);
-        var missions = await db.Missions.OrderByDescending(x => x.CreatedAt).Take(100).ToListAsync();
-        var pendingMissions = await db.Missions.AnyAsync(x =>
-            x.State != MissionStates.Completed && x.State != MissionStates.Cancelled &&
-            x.State != MissionStates.Failed);
+        // Only history is bounded. Older pending jobs still need operator controls.
+        var pending = db.Missions.Where(x => x.State == MissionStates.Queued ||
+            MissionStates.Active.Contains(x.State));
+        var history = db.Missions.Where(x => x.State == MissionStates.Completed ||
+            x.State == MissionStates.Cancelled || x.State == MissionStates.Failed)
+            .OrderByDescending(x => x.CreatedAt).ThenByDescending(x => x.Id).Take(100);
+        var missions = await pending.Concat(history)
+            .OrderByDescending(x => x.CreatedAt).ThenByDescending(x => x.Id).ToListAsync();
+        var pendingMissions = missions.Any(x => !MissionStates.IsTerminal(x.State));
         var stations = await db.Stations.OrderBy(x => x.Id).ToListAsync();
         var events = await db.Events.OrderByDescending(x => x.Id).Take(100).ToListAsync();
         return new { robot, missions, pendingMissions, stations, events,

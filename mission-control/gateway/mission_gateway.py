@@ -5,7 +5,6 @@ import os
 import queue
 import threading
 import time
-import urllib.error
 import urllib.request
 import uuid
 
@@ -220,8 +219,11 @@ class MissionGateway(Node):
             self.goal_handle = handle
             handle.get_result_async().add_done_callback(
                 lambda done, cid=command_id: self.finished(cid, done))
-            if self.halt_requested.is_set():
+            # A cancel-all request can reach Nav2 before it registers this goal.
+            # Repeat cancellation against its handle even for an operator cancel.
+            if self.cancel_sent or self.halt_requested.is_set():
                 handle.cancel_goal_async()
+                self.cancel_sent = True
         except Exception as exc:
             if self.active_command == command_id:
                 self.active_command = None
@@ -314,10 +316,11 @@ class MissionGateway(Node):
                 if command:
                     self.inbound.put(command)
                 time.sleep(0.5)
-            except (OSError, urllib.error.HTTPError, TimeoutError, RuntimeError) as exc:
-                self.get_logger().error(f"Mission API unavailable: {exc}")
+            except (OSError, ValueError, RuntimeError) as exc:
+                # Strict JSON encoding rejects non-finite ROS samples before HTTP.
                 self.connected = False
                 self.halt_requested.set()
+                self.get_logger().error(f"Mission API exchange failed: {exc}")
                 time.sleep(1.0)
 
     def run(self):
@@ -331,7 +334,8 @@ class MissionGateway(Node):
                     self.halt_requested.set()
                 if self.halt_requested.is_set():
                     self.cancel_active()
-                    self.halt_done.set()
+                    if self.active_command is None:
+                        self.halt_done.set()
                 try: command = self.inbound.get_nowait()
                 except queue.Empty: continue
                 if not self.halt_requested.is_set():

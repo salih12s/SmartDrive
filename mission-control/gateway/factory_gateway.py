@@ -81,6 +81,7 @@ class FactoryGateway:
         self.out = Path('build/v3') / self.session
         self.out.mkdir(parents=True)
         self.active = None
+        self.loaded_mission = None
         self.worker = None
 
     def post(self, method, **data):
@@ -88,12 +89,19 @@ class FactoryGateway:
 
     def dispatch(self, cmd):
         if cmd['kind'] == 'cancel':
-            if self.active and self.active['missionId'] == cmd['missionId']:
+            if self.loaded_mission == cmd['missionId'] or (
+                self.active and self.active['missionId'] == cmd['missionId']
+            ):
                 raise SystemExit('Cancelled. Factory stopped.')
             return
         station = next((name for name, xy in DOCKS.items() if xy == (cmd['x'], cmd['y'])), None)
         if self.active or cmd['kind'] != 'navigate' or station not in ('A', 'B', 'C') or cmd['yaw']:
             raise RuntimeError('Invalid factory command')
+        if self.loaded_mission is not None:
+            if cmd['phase'] != 'dropoff' or cmd['missionId'] != self.loaded_mission:
+                raise RuntimeError('Expected delivery of the loaded workpiece')
+        elif cmd['phase'] != 'pickup':
+            raise RuntimeError('Expected a pickup before delivery')
         self.active, self.deadline = cmd, time.monotonic() + 420
         write(
             self.out / 'command.json',
@@ -139,6 +147,8 @@ class FactoryGateway:
                     self.post(
                         'result', commandId=self.active['id'], status=data['status'], error=data.get('error')
                     )
+                    # The worker holds the cube between pickup and the next claim.
+                    self.loaded_mission = self.active['missionId'] if data['status'] == 'LOADED' else None
                     self.active = None
                     if data['status'] == 'FAILED':
                         return
