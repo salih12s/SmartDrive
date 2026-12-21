@@ -21,7 +21,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def audit(frames, jobs):
+def audit(frames, jobs, *, cells=CELLS, bays=BAYS, docks=DOCKS):
     held = {}
     deliveries = set()
     pickups = set()
@@ -30,11 +30,11 @@ def audit(frames, jobs):
     for tick, (before, after) in enumerate(zip(frames, frames[1:]), 1):
         for i, (a, b) in enumerate(zip(before, after)):
             pos = tuple(b[:2])
-            require(pos in CELLS and (pos not in BAYS or pos == BAYS[i]), 'invalid cell')
+            require(pos in cells and (pos not in bays or pos == bays[i]), 'invalid cell')
             length = math.dist(a[:2], b[:2])
             require(length <= 1 and 0 < b[4] <= 48, 'invalid motion or battery')
             if b[4] > a[4]:
-                require(pos == BAYS[i] and not a[3] and not length, 'invalid charging')
+                require(pos == bays[i] and not a[3] and not length, 'invalid charging')
             dist += length * PITCH
             loaded += length * PITCH * a[3]
             if b[3]:
@@ -43,7 +43,7 @@ def audit(frames, jobs):
                 require(job['robot'] == f'AMR-0{i + 1}' and job['sample'] == 'normal', 'misassigned load')
                 if not a[3]:
                     require(
-                        pos == DOCKS[job['source']]
+                        pos == docks[job['source']]
                         and not length
                         and b[2] not in pickups
                         and job['vision']['confidence'] >= 0.95,
@@ -56,7 +56,7 @@ def audit(frames, jobs):
                 uid = held.pop(i)
                 job = jobs[uid - 1]
                 require(
-                    pos == DOCKS[job['target']] and not length and job['finished'] == tick, 'wrong delivery'
+                    pos == docks[job['target']] and not length and job['finished'] == tick, 'wrong delivery'
                 )
                 deliveries.add(uid)
             for c, d in zip(before[:i], after[:i]):
@@ -70,7 +70,7 @@ def audit(frames, jobs):
         not held and pickups == deliveries == {j['id'] for j in jobs if j['sample'] == 'normal'},
         'missing delivery',
     )
-    require(all(tuple(r[:2]) == BAYS[i] and not r[2] for i, r in enumerate(frames[-1])), 'not parked')
+    require(all(tuple(r[:2]) == bays[i] and not r[2] for i, r in enumerate(frames[-1])), 'not parked')
     return dict(distance_m=dist, loaded_m=loaded, closest_m=closest, completed=len(deliveries))
 
 

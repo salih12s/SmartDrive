@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": {
+    "lifted_during_transfer": true,
+    "placed_at_target": true,
+    "released": true,
+    "retracted": true,
+    "settled": true
+  },
+  "minimum_transfer_lift_mm": 119.997,
+  "placement_error_mm": 0.253,
+  "palm_retreat_mm": 118.0,
+  "settling_drift_mm": 0.0,
+  "duration_s": 11.2,
+  "vision": {
+    "status": "executed",
+    "center_m": [
+      0.6003820667422837,
+      0.17982522283399707,
+      0.7039999375343322
+    ],
+    "top_depth_m": 0.7220000624656677,
+    "top_box_px": [
+      337,
+      108,
+      31,
+      32
+    ],
+    "error_mm": 0.42
+  },
+  "scenario": "vision"
+}

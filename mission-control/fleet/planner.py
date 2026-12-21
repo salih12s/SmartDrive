@@ -27,14 +27,14 @@ def distance(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def route(home, source, target, reservations, closed, *, eco=False):
+def route(home, source, target, reservations, closed, *, eco=False, aisles=AISLES):
     """Reserve both services and the return path before leaving home.
 
     A state includes time, so a blocked approach can wait at an earlier cell.
     Each service takes two stationary ticks. Other charge bays are never transit cells.
     """
     goals = (source, source, source, target, target, target, home)
-    cells = (AISLES - set(closed)) | {home, source, target}
+    cells = (aisles - set(closed)) | {home, source, target}
     start = (0, home, 0)
     frontier = [(0, start)]
     # A move costs roughly three idle ticks in the battery model. At a fixed

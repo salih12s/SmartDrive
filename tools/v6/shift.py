@@ -8,12 +8,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'mission-control/fleet'), str(ROOT / 'tools/v4')]
 import engine
 import production
+import hall_layout
 from planner import DIAMETER, PITCH, SECONDS
 from validate import audit, frame, require
 
 
-def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None):
-    s = production.initial(eco=eco, predictive=predictive, wear=wear)
+def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None, hall=False):
+    s = production.initial(eco=eco, predictive=predictive, wear=wear, hall=hall)
+    traffic = hall_layout.traffic if hall else production.traffic
     plant = s['plant']
     lines = plant['lines']
     production.command(s, dict(action='automatic', enabled=True))
@@ -30,8 +32,8 @@ def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None):
         production.step(s)
         trace.append(frame(s))
         # Independent sweep of the endpoints and midpoint of each pair of grid moves.
-        for name, a in production.traffic(t):
-            b = dict(production.traffic(t + 1))[name]
+        for name, a in traffic(t):
+            b = dict(traffic(t + 1))[name]
             for p, q in zip(trace[-2], trace[-1]):
                 for k in (0, 0.5, 1):
                     dx, dy = [(a[i] - p[i]) * (1 - k) + (b[i] - q[i]) * k for i in (0, 1)]
@@ -67,7 +69,15 @@ def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None):
         advance()
     else:
         raise RuntimeError('Failed to drain the order queue')
-    fleet = audit(trace, s['jobs'])
+    if hall:
+        bays, docks = hall_layout.BAYS, hall_layout.DOCKS
+        cells = hall_layout.AISLES | set(bays) | set(docks.values())
+        fleet = audit(trace, s['jobs'], cells=cells, bays=bays, docks=docks)
+        fleet['by_robot'] = [r['delivered'] for r in s['robots']]
+        fleet['minimum_envelope_distance_m'] = s['traffic_gap']
+        require(all(fleet['by_robot']), 'unused robot')
+    else:
+        fleet = audit(trace, s['jobs'])
     metrics = engine.metrics(s)
     requested = sum(o['qty'] for o in plant['orders'])
     require(
@@ -104,4 +114,9 @@ def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None):
 
 
 if __name__ == '__main__':
-    print(json.dumps(run(), indent=2))
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--hall', action='store_true')
+    hall = parser.parse_args().hall
+    print(json.dumps(run(hall=hall, eco=hall, predictive=hall, wear=hall), indent=2))

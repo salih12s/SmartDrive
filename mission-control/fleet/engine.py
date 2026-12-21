@@ -6,7 +6,8 @@ import sys
 
 import numpy as np
 
-from planner import BAYS, DOCKS, DIAMETER, PITCH, SECONDS, reserve, route, separation
+import hall_layout
+from planner import AISLES, BAYS, DOCKS, DIAMETER, PITCH, SECONDS, reserve, route, separation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src/smartdrive_manipulation/scripts'))
 from shift_control import Battery
@@ -37,7 +38,8 @@ def observe(job):
     )
 
 
-def initial():
+def initial(*, hall=False):
+    bays = hall_layout.BAYS if hall else BAYS
     robots = [
         dict(
             name=f'AMR-0{i + 1}',
@@ -56,9 +58,12 @@ def initial():
             charges=0,
             used=0.0,
         )
-        for i, (p, soc) in enumerate(zip(BAYS, (0.70, 0.90, 0.47)))
+        for i, (p, soc) in enumerate(zip(bays, (0.70, 0.90, 0.47, 0.84, 0.61, 0.79)))
     ]
-    return dict(tick=0, robots=robots, jobs=[], closed=[], running=False, events=[], closest=None)
+    state = dict(tick=0, robots=robots, jobs=[], closed=[], running=False, events=[], closest=None)
+    if hall:
+        state['hall'] = True
+    return state
 
 
 def event(s, kind, robot=None, job=None):
@@ -126,6 +131,7 @@ def route_wh(path):
 
 
 def assign(s, optimized, table, stopped, eco):
+    docks = hall_layout.DOCKS if s.get('hall') else DOCKS
     available = []
     for r in s['robots']:
         if r['path']:
@@ -152,11 +158,12 @@ def assign(s, optimized, table, stopped, eco):
             for r in available:
                 path = route(
                     tuple(r['home']),
-                    DOCKS[job['source']],
-                    DOCKS[job['target']],
+                    docks[job['source']],
+                    docks[job['target']],
                     table,
                     [tuple(p) for p in s['closed']],
                     eco=eco,
+                    aisles=hall_layout.AISLES if s.get('hall') else AISLES,
                 )
                 if path:
                     if eco:
@@ -215,6 +222,8 @@ def step(s, optimized=True, *, traffic=None, stopped=(), eco=False):
             continue
         job = s['jobs'][r['job'] - 1]
         x, y, action = r['path'].pop(0)
+        if s.get('hall') and action == 'move':
+            r['heading'] = [x - r['pos'][0], y - r['pos'][1]]
         r['busy'] += 1
         r['waiting'] += int(action == 'wait')
         travel = PITCH if action == 'move' else 0.0
@@ -240,7 +249,10 @@ def step(s, optimized=True, *, traffic=None, stopped=(), eco=False):
             r.update(loaded=True, mode='delivery')
             event(s, 'loaded', r, job)
         elif action == 'deliver' and job['state'] == 'loaded':
-            if not r['loaded'] or tuple(r['pos']) != DOCKS[job['target']]:
+            if (
+                not r['loaded']
+                or tuple(r['pos']) != (hall_layout.DOCKS if s.get('hall') else DOCKS)[job['target']]
+            ):
                 raise RuntimeError('Custody mismatch')
             job.update(state='completed', finished=s['tick'])
             r.update(loaded=False, mode='return', delivered=r['delivered'] + 1)

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartDrive · Fabrika 08</title>
+    <link rel="stylesheet" href="/hall.css" />
+    <link rel="icon" href="/icon.svg" />
+    <script defer src="/hall.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 40 32" width="36" aria-hidden="true">
+          <path fill="currentColor" d="M10 2h28l-5 8H15l-2 3h18L21 30H0l5-8h12l2-3H0Z" /></svg
+        >SmartDrive</strong
+      >
+      <span class="sub">FABRİKA &nbsp; / &nbsp; V8.0</span>
+      <div id="status">Bağlanıyor</div>
+      <time id="clock">--:--:--</time>
+      <button class="primary" id="run" disabled>Başlat</button>
+    </header>
+    <main>
+      <section id="scene" aria-label="Üç boyutlu fabrika">
+        <div id="viewport"></div>
+        <div class="tools">
+          <select aria-label="Kamera" id="camera">
+            <option value="view">01　Genel bakış</option>
+            <option value="store">02　Hammadde deposu</option>
+            <option value="belt">03　Üretim hatları</option>
+            <option value="follow">04　Robot takibi</option>
+            <option value="driver">05　Robot kamerası</option>
+          </select>
+          <button id="home" title="Genel bakışa dön" aria-label="Genel bakışa dön">⌂</button>
+          <button id="labels" aria-pressed="true">Etiketler</button>
+        </div>
+        <div id="tags"></div>
+        <div id="loading">RevF1 modeli yükleniyor…</div>
+        <div class="hint" id="hint">Sürükle ve döndür　 /　Tekerlek ile yaklaş　 /　Görev için hat seç</div>
+        <div class="legend">SİMÜLASYON &nbsp; · &nbsp; 3D</div>
+      </section>
+      <aside>
+        <div class="metrics">
+          <div><small>Aktif robot</small><b id="active">–</b></div>
+          <div><small>Bekleyen ürün</small><b id="pending">–</b></div>
+          <div><small>Sevkiyat</small><b id="shipped">–</b></div>
+        </div>
+        <section>
+          <h2>Üretim görevleri</h2>
+          <div id="lines"></div>
+          <div class="row"><span id="stock"></span><button id="fault">Arıza ver</button></div>
+          <form id="order">
+            <label>Adet<input id="qty" type="number" min="1" max="24" value="1" required /></label>
+            <label
+              >Öncelik<select id="priority">
+                <option value="0">Normal</option>
+                <option value="1">Yüksek</option>
+                <option value="2">Acil</option>
+              </select></label
+            >
+            <button type="submit" class="primary">+ Görev ver</button>
+          </form>
+          <div id="receipt"></div>
+          <div role="status" id="notice"></div>
+          <div class="row checks">
+            <label><input type="checkbox" id="automatic" /> Otomatik sipariş</label>
+            <label><input type="checkbox" id="logistics" /> Otomatik depo</label>
+          </div>
+          <div class="row" id="manual" hidden>
+            <button id="supply">Stok yenile</button><button id="ship">Sevk et</button>
+          </div>
+        </section>
+        <section>
+          <h2>Robot filosu <small>RevF1 &nbsp; / &nbsp; 06</small></h2>
+          <div id="fleet"></div>
+        </section>
+        <section>
+          <h2>Son olaylar</h2>
+          <div id="events"></div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

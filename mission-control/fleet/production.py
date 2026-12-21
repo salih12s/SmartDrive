@@ -2,6 +2,7 @@
 
 from collections import Counter
 import engine
+import hall_layout
 import insights
 from planner import HORIZON, SECONDS
 
@@ -64,8 +65,8 @@ def order(s, line, qty, priority=0, defect=False):
     log(s, f'#{item["id"]} · {line} hattına {qty} adet sipariş')
 
 
-def initial(*, eco=True, predictive=True, wear=True):
-    s = engine.initial()
+def initial(*, eco=True, predictive=True, wear=True, hall=False):
+    s = engine.initial(hall=hall)
     s['plant'] = dict(
         lines={
             name: dict(
@@ -88,10 +89,10 @@ def initial(*, eco=True, predictive=True, wear=True):
         },
         orders=[],
         events=[],
-        automatic=False,
+        automatic=hall,
         logistics=True,
         generated=0,
-        next_order=None,
+        next_order=6 if hall else None,
     )
     for name in RECIPES:
         order(s, name, 2)
@@ -224,9 +225,16 @@ def step(s):
     tick = s['tick']
     if plant['automatic'] and tick >= plant['next_order']:
         n = plant['generated']
-        order(s, tuple(RECIPES)[n % 3], 1 + (n // 3) % 2, int(n % 5 == 4))
+        target = tuple(RECIPES)[n % 3]
+        qty = 1 + (n // 3) % 2
+        # Bound generated work per line so a fault cannot flood the manual queue.
+        if (
+            not s.get('hall')
+            or sum(o['qty'] - o['done'] for o in plant['orders'] if o['line'] == target) + qty <= 5
+        ):
+            order(s, target, qty, int(n % 5 == 4))
         plant['generated'] += 1
-        plant['next_order'] = tick + (20 if shift(tick) == 'day' else 32)
+        plant['next_order'] = tick + (10 if s.get('hall') else (20 if shift(tick) == 'day' else 32))
     analysis = plant['analysis']
     for name, line in plant['lines'].items():
         m = analysis['machines'][name]
@@ -250,7 +258,12 @@ def step(s):
     allocate(s)
     active = {r['job'] for r in s['robots'] if r['job']}
     stopped = {k for k, v in plant['lines'].items() if v['fault'] or analysis['machines'][k]['stop']}
-    engine.step(s, traffic=reservations(tick), stopped=stopped, eco=plant['eco'])
+    engine.step(
+        s,
+        traffic=(hall_layout.reservations if s.get('hall') else reservations)(tick),
+        stopped=stopped,
+        eco=plant['eco'],
+    )
     if (s['tick'] - analysis['start']) % insights.WINDOW == 0:
         insights.close_window(s, shift(s['tick'] - insights.WINDOW) == 'night', shift(s['tick']) == 'night')
     if shift(tick) != shift(s['tick']):
@@ -328,7 +341,7 @@ def view(s):
         tick=s['tick'],
         running=s['running'],
         robots=s['robots'],
-        traffic=dict(traffic(s['tick'])),
+        traffic=dict((hall_layout.traffic if s.get('hall') else traffic)(s['tick'])),
         clock=START + s['tick'] * SECONDS,
         shift=shift(s['tick']),
         raw_limit=RAW_LIMIT,

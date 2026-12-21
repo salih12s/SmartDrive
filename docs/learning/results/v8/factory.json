@@ -1,0 +1,133 @@
+{
+  "scenario": "factory",
+  "passed": true,
+  "checks": {
+    "delivery_AB": true,
+    "delivery_BC": true,
+    "crossing_stop": true,
+    "no_contact": true,
+    "returned": true,
+    "live_sensors": true
+  },
+  "stations": [
+    {
+      "station": "A",
+      "action": "pick",
+      "goal": [
+        0.05,
+        -1.65
+      ],
+      "marker": 7,
+      "verified_tick": 23240,
+      "position_error_mm": 3.356,
+      "vision": {
+        "center_m": [
+          0.21354792623095964,
+          -1.0945742394141387,
+          0.703999997138977
+        ],
+        "top_box_px": [
+          410,
+          221,
+          31,
+          31
+        ],
+        "top_depth_m": 0.722000002861023,
+        "confidence": 0.999751,
+        "model": "rgbd-mlp-v1"
+      },
+      "first_arm_tick": 23860,
+      "end_tick": 33760
+    },
+    {
+      "station": "B",
+      "action": "place",
+      "goal": [
+        1.78,
+        2.4
+      ],
+      "marker": 12,
+      "verified_tick": 79240,
+      "position_error_mm": 2.728,
+      "first_arm_tick": 79380,
+      "end_tick": 88920,
+      "placement_error_mm": 0.872,
+      "loaded_travel_m": 5.957,
+      "loaded_turn_rad": 9.214,
+      "minimum_loaded_lift_mm": 111.377
+    },
+    {
+      "station": "B",
+      "action": "pick",
+      "goal": [
+        1.78,
+        2.4
+      ],
+      "marker": 12,
+      "verified_tick": 89840,
+      "position_error_mm": 2.728,
+      "vision": {
+        "center_m": [
+          1.940447663804933,
+          2.9399235766692557,
+          0.7039992222785949
+        ],
+        "top_box_px": [
+          408,
+          231,
+          31,
+          31
+        ],
+        "top_depth_m": 0.722000777721405,
+        "confidence": 0.999751,
+        "model": "rgbd-mlp-v1"
+      },
+      "first_arm_tick": 90480,
+      "end_tick": 100020
+    },
+    {
+      "station": "C",
+      "action": "place",
+      "goal": [
+        -1.25,
+        1.67
+      ],
+      "marker": 23,
+      "verified_tick": 133440,
+      "position_error_mm": 2.34,
+      "first_arm_tick": 133580,
+      "end_tick": 143120,
+      "placement_error_mm": 1.926,
+      "loaded_travel_m": 4.109,
+      "loaded_turn_rad": 10.558,
+      "minimum_loaded_lift_mm": 111.379
+    },
+    {
+      "station": "D",
+      "action": "park",
+      "goal": [
+        -1.85,
+        -1.65
+      ],
+      "marker": 30,
+      "verified_tick": 179640,
+      "position_error_mm": 0.783
+    }
+  ],
+  "completed_jobs": 2,
+  "samples": {
+    "lidar": 1416,
+    "imu": 5782,
+    "ekf": 7053,
+    "amcl": 908
+  },
+  "lidar_stops": [
+    {
+      "start_ms": 105760,
+      "range_m": 0.48982040137664784,
+      "end_ms": 105940
+    }
+  ],
+  "duration_s": 179.76,
+  "stale_stop_samples": 0
+}

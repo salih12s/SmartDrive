@@ -12,6 +12,8 @@ import time
 
 import engine
 import insights
+import hall
+import hall_scene
 import production
 from planner import AISLES, DOCKS, SECONDS
 
@@ -37,10 +39,10 @@ def snapshot(root, source):
 
 
 class Control:
-    def __init__(self, path, *, plant=False):
-        self.sim = production if plant else engine
-        self.record = 2 if plant else 1
-        self.lock = threading.Lock()
+    def __init__(self, path, *, plant=False, studio=False):
+        self.sim = hall if studio else production if plant else engine
+        self.record = 3 if studio else 2 if plant else 1
+        self.lock = threading.RLock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute('CREATE TABLE IF NOT EXISTS factory (id INTEGER PRIMARY KEY, data TEXT NOT NULL)')
         row = self.db.execute('SELECT data FROM factory WHERE id=?', (self.record,)).fetchone()
@@ -93,9 +95,9 @@ class Control:
 
     def view(self):
         with self.lock:
-            if self.sim is production:
+            if self.sim in (production, hall):
                 return json.dumps(
-                    dict(**production.view(self.state), error=self.error), allow_nan=False
+                    dict(**self.sim.view(self.state), error=self.error), allow_nan=False
                 ).encode()
             return json.dumps(
                 dict(
@@ -136,6 +138,16 @@ class Control:
         return buf.getvalue().encode()
 
 
+HALL_FILES = {
+    '/': (WEB / 'hall.html', 'text/html'),
+    '/hall': (WEB / 'hall.html', 'text/html'),
+    '/icon.svg': (WEB / 'icon.svg', 'image/svg+xml'),
+    '/hall.css': (WEB / 'hall.css', 'text/css'),
+    '/hall.js': (WEB.parents[2] / 'build/v8/hall.js', 'text/javascript'),
+    '/revf1.glb': (WEB.parents[1] / 'web/public/models/revf1.glb', 'model/gltf-binary'),
+}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -153,6 +165,15 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
+        if getattr(self.server, 'studio', False):
+            if self.path == '/api/hall':
+                return self.reply(self.server.control.view())
+            if self.path == '/api/layout':
+                return self.reply(self.server.layout)
+            if self.path not in HALL_FILES:
+                return self.send_error(404)
+            path, mime = HALL_FILES[self.path]
+            return self.reply(path.read_bytes(), mime)
         if self.path == '/api/production':
             return self.reply(self.server.plant.view())
         if self.path == '/api/state':
@@ -188,7 +209,10 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((WEB / name).read_bytes(), mime)
 
     def do_POST(self):
-        if self.path not in ('/api/command', '/api/production'):
+        allowed = (
+            ('/api/hall',) if getattr(self.server, 'studio', False) else ('/api/command', '/api/production')
+        )
+        if self.path not in allowed:
             return self.send_error(404)
         if (
             self.headers.get('Host')
@@ -205,30 +229,38 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(body, dict):
                 raise ValueError('Geçersiz istek')
             control = self.server.plant if self.path == '/api/production' else self.server.control
-            control.update(body)
-            self.reply(control.view())
+            # A command receipt must reflect its own order, even with multiple tabs.
+            with control.lock:
+                control.update(body)
+                receipt = control.view()
+            self.reply(receipt)
         except ValueError as exc:
             self.reply(json.dumps(dict(error=str(exc))).encode(), code=400)
 
 
-def serve(path, port, interval, twin=Path('build/v5')):
+def serve(path, port, interval, twin=Path('build/v5'), *, studio=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.twin = twin
-    server.control = Control(path)
-    server.plant = Control(path, plant=True)
+    server.studio = studio
+    server.control = Control(path, studio=studio)
+    controls = [server.control]
+    if studio:
+        server.layout = json.dumps(dict(**hall_scene.layout(), interval=interval)).encode()
+    else:
+        server.plant = Control(path, plant=True)
+        controls.append(server.plant)
     stop = threading.Event()
 
     def worker(control):
         while not stop.wait(interval):
             control.update()
 
-    threads = [
-        threading.Thread(target=worker, args=(c,), daemon=True) for c in (server.control, server.plant)
-    ]
+    threads = [threading.Thread(target=worker, args=(c,), daemon=True) for c in controls]
     for thread in threads:
         thread.start()
-    print(f'Mission Control V6.5 · http://127.0.0.1:{server.server_port}/production', flush=True)
+    page = 'hall' if studio else 'production'
+    print(f'Mission Control · http://127.0.0.1:{server.server_port}/{page}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -238,8 +270,8 @@ def serve(path, port, interval, twin=Path('build/v5')):
         for thread in threads:
             thread.join()
         server.server_close()
-        server.control.db.close()
-        server.plant.db.close()
+        for control in controls:
+            control.db.close()
 
 
 if __name__ == '__main__':
@@ -248,7 +280,8 @@ if __name__ == '__main__':
     p.add_argument('--port', type=int, default=3009)
     p.add_argument('--interval', type=float, default=0.65, help='Wall seconds per 4 s simulation tick')
     p.add_argument('--twin-dir', type=Path, default=Path('build/v5'))
+    p.add_argument('--hall', action='store_true')
     args = p.parse_args()
     if not 0.02 <= args.interval <= 10:
         p.error('interval must be 0.02–10')
-    serve(args.db, args.port, args.interval, args.twin_dir)
+    serve(args.db, args.port, args.interval, args.twin_dir, studio=args.hall)
