@@ -29,7 +29,7 @@ function focus() {
   $('hint').textContent =
     mode === 'view'
       ? 'Sürükle ve döndür　 /　Tekerlek ile yaklaş　 /　Görev için hat seç'
-      : ['follow', 'driver'].includes(mode)
+      : ['follow', 'driver', 'detail'].includes(mode)
         ? robot + '  ·  ' + labels[state.robots.find((r) => r.name === robot).mode]
         : state.lines[line].source + ' → ' + line + '   /   Hat kamerası';
 }
@@ -172,6 +172,7 @@ async function main() {
     $('labels').setAttribute('aria-pressed', tags);
     focus();
   };
+  if (location.hash === '#ssdrive') $('camera').value = 'detail';
   accept(initial);
   $('loading').hidden = true;
   async function poll() {

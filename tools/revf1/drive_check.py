@@ -1,4 +1,4 @@
-"""Real Gazebo RevF1 basic-motion, odometry and four-contact check."""
+"""Real Gazebo RevF1/RevF2 basic-motion, odometry and four-contact check."""
 import json
 import math
 import sys
@@ -26,11 +26,15 @@ def delta(a, b):
 
 
 class Check(Node):
-    def __init__(self):
-        super().__init__('revf1_drive_check', parameter_overrides=[Parameter(
+    def __init__(self, variant):
+        super().__init__(f'{variant}_drive_check', parameter_overrides=[Parameter(
             'use_sim_time', Parameter.Type.BOOL, True)])
         self.truth = self.ekf = self.joints = None
-        self.contact_count = {side: 0 for side in ('left', 'right', 'front', 'rear')}
+        self.wheel_odom = None
+        self.create_subscription(Odometry, '/odometry/wheel', self.on_wheel, 10)
+        wheels = (('front_left', 'front_right', 'rear_left', 'rear_right')
+                  if variant == 'revf2' else ('left', 'right', 'front', 'rear'))
+        self.contact_count = dict.fromkeys(wheels, 0)
         self.contact_messages = {side: 0 for side in self.contact_count}
         self.contact_pairs = {side: [] for side in self.contact_count}
         self.samples = []
@@ -38,7 +42,7 @@ class Check(Node):
         self.create_subscription(Odometry, '/odometry/filtered', self.on_ekf, 20)
         self.create_subscription(JointState, '/joint_states', self.on_joints, 20)
         for side in self.contact_count:
-            self.create_subscription(Contacts, f'/revf1/{side}_contact',
+            self.create_subscription(Contacts, f'/{variant}/{side}_contact',
                                      lambda msg, side=side: self.on_contact(msg, side), 10)
         self.pub = self.create_publisher(TwistStamped, '/cmd_vel', 10)
 
@@ -46,6 +50,7 @@ class Check(Node):
         self.truth = msg
         self.samples.append([self.sim_time(), *pose(msg)])
 
+    def on_wheel(self, msg): self.wheel_odom = msg
     def on_ekf(self, msg): self.ekf = msg
     def on_joints(self, msg): self.joints = msg
     def on_contact(self, msg, side):
@@ -69,30 +74,51 @@ class Check(Node):
         raise TimeoutError('Gazebo data not available')
 
     def command(self, v, w, duration):
-        start = self.sim_time()
-        while self.sim_time()-start < duration:
-            msg = TwistStamped()
+        # Publish at 50 Hz of simulated time. Contact callbacks can otherwise
+        # flood the controller with thousands of copies of a stale command.
+        msg = TwistStamped()
+        msg.twist.linear.x = float(v)
+        msg.twist.angular.z = float(w)
+        end = self.sim_time() + duration
+        while self.sim_time() < end:
             msg.header.stamp = self.get_clock().now().to_msg()
-            msg.twist.linear.x = float(v); msg.twist.angular.z = float(w)
             self.pub.publish(msg)
-            rclpy.spin_once(self, timeout_sec=.02)
-        for _ in range(20):
-            msg = TwistStamped(); msg.header.stamp = self.get_clock().now().to_msg()
-            self.pub.publish(msg); rclpy.spin_once(self, timeout_sec=.02)
+            next_sample = min(end, self.sim_time() + .02)
+            self.wait(lambda: self.sim_time() >= next_sample, seconds=10)
+        stop = TwistStamped()
+        stop.header.stamp = self.get_clock().now().to_msg()
+        self.pub.publish(stop)
 
 
 def main():
     output = Path(sys.argv[1]); output.mkdir(parents=True, exist_ok=True)
-    rclpy.init(); node = Check(); report = {'checks': {}}
+    variant = sys.argv[2] if len(sys.argv) > 2 else 'revf1'
+    rclpy.init()
+    node = Check(variant)
+    report = {'variant': variant, 'checks': {}}
     try:
-        node.wait(lambda: node.truth and node.ekf and node.joints and node.sim_time() > 0.5)
+        node.wait(lambda: node.truth and node.ekf and node.joints and node.wheel_odom
+                    and node.pub.get_subscription_count() and node.sim_time() > 0.5)
         node.command(0, 0, 1.0)
+        if variant == 'revf2':
+            # Rack A starts at x=0.740 m. Back into the open aisle before
+            # starting the 0.5 m forward run with the 0.483 m front overhang.
+            node.command(-.25, 0, 3.0)
+            node.command(0, 0, 1.0)
         initial = pose(node.truth)
         node.command(.25, 0, 2.0)
+        if variant == 'revf2':
+            forward_joints = dict(zip(node.joints.name, node.joints.velocity))
+            node.command(0, 0, .8)
         forward = pose(node.truth)
         node.command(-.25, 0, 2.0)
+        if variant == 'revf2':
+            node.command(0, 0, .8)
         reverse = pose(node.truth)
         node.command(0, .7, 2.0)
+        if variant == 'revf2':
+            turn_joints = dict(zip(node.joints.name, node.joints.velocity))
+            node.command(0, 0, .8)
         turned = pose(node.truth)
         node.command(0, 0, 1.0)
         final = pose(node.truth); estimate = pose(node.ekf)
@@ -114,6 +140,16 @@ def main():
             'ekf': metrics['ekf_final_error_m'] < .20 and metrics['ekf_final_yaw_error_rad'] < .20,
             'four_ground_contacts': all(v > 0 for v in node.contact_count.values()),
         }
+        if variant == 'revf2':
+            metrics.update(poses=dict(initial=initial, forward=forward, reverse=reverse,
+                                      turned=turned, final=final, estimate=estimate),
+                           forward_rad_s=forward_joints, turn_rad_s=turn_joints)
+            checks['forward'] = .45 < forward[0] - initial[0] < .55
+            checks['reverse'] = metrics['return_error_m'] < .05
+            checks['four_driven_wheels'] = all(
+                forward_joints[f'{side}_wheel_joint'] > 0 and
+                turn_joints[f'{side}_wheel_joint'] * (-1 if 'left' in side else 1) > 0
+                for side in node.contact_count)
         report.update(metrics=metrics, checks={k: 'PASS' if v else 'FAIL' for k,v in checks.items()},
                       passed=all(checks.values()))
     except Exception as exc:

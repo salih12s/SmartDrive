@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import json
+import math
+import struct
 import sys
 
 import pytest
@@ -12,8 +14,37 @@ import engine
 import hall
 import hall_layout as layout
 import hall_scene
-import planner
 from server import Control
+
+
+def test_revf2_model_clearance_and_reservations():
+    description = ROOT / 'src/smartdrive_description'
+    spec = json.loads((description / 'config/revf2.json').read_text())
+    with (ROOT / 'mission-control/web/public/models/revf2.glb').open('rb') as model:
+        magic, version, _, length, kind = struct.unpack('<4sIII4s', model.read(20))
+        assert (magic, version, kind) == (b'glTF', 2, b'JSON')
+        gltf = json.loads(model.read(length))
+    base, *wheels = gltf['nodes']
+    assert base['translation'] == [0, spec['radius_mm'] / 1000, 0]
+    assert len(wheels) == 4
+    assert {wheel['name']: wheel['translation'] for wheel in wheels} == {
+        f'{axle}_{side}_wheel_link': [x, 0, z]
+        for axle, x in [('front', .270), ('rear', -.270)]
+        for side, z in [('left', -.335), ('right', .335)]
+    }
+    # The WSL OBJ files are Z up in link frames. glTF uses Y up and -Z left.
+    def points(group):
+        for mesh in (description / 'meshes/revf2').glob(f'{group}_*.obj'):
+            for line in mesh.read_text().splitlines():
+                if line.startswith('v '):
+                    yield tuple(map(float, line.split()[1:]))
+
+    wheel = list(points('wheel'))
+    assert min(z for _, _, z in wheel) + base['translation'][1] == pytest.approx(0)
+    assert max(y for _, y, _ in wheel) + spec['track_mm'] / 2000 < .368
+    body = list(points('body'))
+    assert min(z for _, _, z in body) + base['translation'][1] == pytest.approx(.039)
+    assert 2 * max(math.hypot(x, y) for x, y, _ in body) < layout.DIAMETER
 
 
 def test_routes_use_hall_docks_even_without_production():
@@ -40,6 +71,7 @@ def test_hall_traffic_stock_and_shipping():
             assert len({r['job'] for r in s['robots'] if r['job']}) == 6
         for r in s['robots']:
             key = r['name']
+            assert after[key][0] == 'revf2'
             assert (after[key][1], after[key][3]) == layout.world(r['pos'])
             if r['loaded']:
                 seen.add(key)
@@ -52,13 +84,13 @@ def test_hall_traffic_stock_and_shipping():
                     ]
                     if name.startswith('fork'):
                         dz = max(0, abs(dz) - 0.65)
-                    assert dx**2 + dz**2 >= planner.DIAMETER**2
+                    assert dx**2 + dz**2 >= layout.DIAMETER**2
         for name, line in s['plant']['lines'].items():
             assert sum(k.startswith('raw' + name) for k in after) == line['stock']
             assert sum(k.startswith('out' + name) for k in after) == line['rack']
             assert all(f'job{j}' in after for j in line['belt'] if j)
     assert len(seen) == 6
-    assert s['closest'] >= planner.DIAMETER
+    assert s['closest'] >= layout.DIAMETER
     for line in s['plant']['lines'].values():
         assert line['supplied'] > 8 and line['shipped'] > 0
 

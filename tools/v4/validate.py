@@ -21,7 +21,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def audit(frames, jobs, *, cells=CELLS, bays=BAYS, docks=DOCKS):
+def audit(frames, jobs, *, cells=CELLS, bays=BAYS, docks=DOCKS, diameter=DIAMETER):
     held = {}
     deliveries = set()
     pickups = set()
@@ -65,7 +65,7 @@ def audit(frames, jobs, *, cells=CELLS, bays=BAYS, docks=DOCKS):
                 for t in (0.0, 0.5, 1.0):
                     gap = math.hypot(*[(a[j] - c[j]) * (1 - t) + (b[j] - d[j]) * t for j in (0, 1)]) * PITCH
                     closest = min(closest, gap)
-                    require(gap >= DIAMETER, 'traffic conflict')
+                    require(gap >= diameter, 'traffic conflict')
     require(
         not held and pickups == deliveries == {j['id'] for j in jobs if j['sample'] == 'normal'},
         'missing delivery',

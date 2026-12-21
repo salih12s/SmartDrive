@@ -79,7 +79,8 @@ def factory(context, share):
         )
 
     mapping = option('mode') == 'mapping'
-    revf1 = option('robot_variant') == 'revf1'
+    variant = option('robot_variant')
+    revf1 = variant == 'revf1'
     scan = option('scan_topic')
     if hardware:
         if not revf1:
@@ -143,7 +144,7 @@ def factory(context, share):
             raise ValueError('Navigation requires map:=/absolute/path/to/factory.yaml.')
         footprint_path = (Path(option('footprint_file')).expanduser()
                           if option('footprint_file') else
-                          share / 'config' / ('revf1_footprint.yaml' if revf1 else 'footprint.yaml'))
+                          share / 'config' / (f'{variant}_footprint.yaml' if variant != 'legacy' else 'footprint.yaml'))
         footprint = footprint_parameters(footprint_path)
         initial = {axis: float(option(f'initial_{axis}')) for axis in ('x', 'y', 'yaw')}
         if not all(map(math.isfinite, initial.values())):
@@ -212,7 +213,7 @@ def factory(context, share):
         actions.append(Node(
             package='rviz2', executable='rviz2', name='rviz2', output='screen',
             arguments=['-d', str(share / 'rviz' /
-                                 ('revf1_factory.rviz' if revf1 else 'factory.rviz'))],
+                                 ('revf1_factory.rviz' if variant != 'legacy' else 'factory.rviz'))],
             parameters=[{'use_sim_time': sim_time}],
         ))
     return [identity, *actions]
@@ -228,7 +229,7 @@ def generate_launch_description():
         DeclareLaunchArgument('mode', default_value='mapping', choices=['mapping', 'navigation']),
         DeclareLaunchArgument('map', default_value=str(share / 'maps' / 'factory.yaml')),
         DeclareLaunchArgument('footprint_file', default_value=''),
-        DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1', 'revf2']),
         DeclareLaunchArgument('backend', default_value='gazebo', choices=['gazebo', 'stm32', 'isaac']),
         DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('left_encoder_sign', default_value='1', choices=['1', '-1']),

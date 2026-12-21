@@ -36,15 +36,15 @@ def parts():
             yield f"{side}_support_wheel_{material}", (float(caster.get("wheel_x")), 0, -0.055)
 
 
-def triangles(name, offset):
+def triangles(name, offset, revision):
     points = []
-    for line in (DESCRIPTION / f"meshes/revf1/{name}.obj").read_text().splitlines():
+    for line in (DESCRIPTION / f"meshes/{revision}/{name}.obj").read_text().splitlines():
         fields = line.split()
         if not fields:
             continue
         if fields[0] == "v":
             x, y, z = (float(v) + shift for v, shift in zip(fields[1:4], offset, strict=True))
-            points.append((round(x, 6), round(z + 0.08, 6), round(-y, 6)))
+            points.append((round(x, 6), round(z + (0.08 if revision == "revf1" else 0), 6), round(-y, 6)))
         elif fields[0] == "f":
             indices = [int(token.split("/")[0]) for token in fields[1:]]
             if len(indices) != 3 or any(index <= 0 for index in indices):
@@ -52,7 +52,37 @@ def triangles(name, offset):
             yield tuple(points[index - 1] for index in indices)
 
 
-def glb():
+def revf2_parts(document):
+    spec = json.loads((DESCRIPTION / "config/revf2.json").read_text())
+    x, y = spec["wheelbase_mm"] / 2000, spec["track_mm"] / 2000
+    h = spec["radius_mm"] / 1000
+    document["asset"]["generator"] = "SSDrive RevF2 CAD"
+    document["nodes"] = [{"name": "base_link", "mesh": 0, "translation": [0, h, 0],
+                           "children": [1, 2, 3, 4]}]
+    document["meshes"].append({"primitives": []})
+    for axle, dx in (("front", x), ("rear", -x)):
+        for side, dz in (("left", -y), ("right", y)):
+            document["nodes"].append({
+                "name": f"{axle}_{side}_wheel_link", "mesh": 1, "translation": [dx, 0, dz],
+                "rotation": [0, 1, 0, 0] if dz > 0 else [0, 0, 0, 1],
+            })
+
+    def linear(c):
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    materials = {}
+    for key, rgb in spec["palette"].items():
+        color = [linear(int(rgb[i:i+2], 16) / 255) for i in (0, 2, 4)]
+        metal, rough = {"rubber": (0, .84), "glass": (.15, .13), "lens": (.35, .1),
+                        "lamp": (0, .24),
+                        "oxide": (.42, .44)}.get(key, (.69, .32))
+        materials[key] = color, metal, rough
+    groups = {(index, key): [(f"{part}_{key}", (0, 0, 0))]
+              for index, part in enumerate(("body", "wheel")) for key in spec[part]}
+    return groups, materials
+
+
+def glb(revision="revf1"):
     buffers = bytearray()
     document = {
         "asset": {"version": "2.0", "generator": "SmartDrive RevF1 OBJ export"},
@@ -75,14 +105,19 @@ def glb():
         })
         return len(document["accessors"]) - 1
 
-    groups = defaultdict(list)
-    for name, offset in parts():
-        groups[name.rsplit("_", 1)[1]].append((name, offset))
-    for material, meshes in groups.items():
+    if revision == "revf2":
+        groups, materials = revf2_parts(document)
+    else:
+        materials = MATERIALS
+        groups = defaultdict(list)
+        for name, offset in parts():
+            groups[0, name.rsplit("_", 1)[1]].append((name, offset))
+    material_ids = {}
+    for (mesh_id, material), meshes in groups.items():
         vertices = {}
         indices = []
         for name, offset in meshes:
-            for a, b, c in triangles(name, offset):
+            for a, b, c in triangles(name, offset, revision):
                 u = tuple(y - x for x, y in zip(a, b))
                 v = tuple(y - x for x, y in zip(a, c))
                 normal = (u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0])
@@ -102,14 +137,19 @@ def glb():
         component = 5123 if len(vertices) <= 65535 else 5125
         index = accessor(struct.pack(f"<{len(indices)}{'H' if component == 5123 else 'I'}", *indices),
                          len(indices), "SCALAR", component, 34963)
-        color, metal, rough = MATERIALS[material]
-        document["meshes"][0]["primitives"].append({
+        document["meshes"][mesh_id]["primitives"].append({
             "attributes": {"POSITION": position_index, "NORMAL": normal_index},
-            "indices": index, "material": len(document["materials"]),
+            "indices": index, "material": material_ids.get(material, len(material_ids)),
         })
+        if material in material_ids:
+            continue
+        material_ids[material] = len(material_ids)
+        color, metal, rough = materials[material]
         document["materials"].append({"name": material, "pbrMetallicRoughness": {
             "baseColorFactor": [*color, 1], "metallicFactor": metal, "roughnessFactor": rough
         }})
+        if material == "lamp":
+            document["materials"][-1]["emissiveFactor"] = color
         print(f"{material}: {len(indices) // 3:,} triangles, {len(vertices):,} indexed vertices")
 
     document["buffers"] = [{"byteLength": len(buffers)}]
@@ -154,6 +194,7 @@ def main():
     args = parser.parse_args()
     files = {
         WEB / "public/models/revf1.glb": glb(),
+        WEB / "public/models/revf2.glb": glb("revf2"),
         WEB / "src/factory-layout.json": (json.dumps(layout(), indent=2) + "\n").encode(),
     }
     for path, data in files.items():

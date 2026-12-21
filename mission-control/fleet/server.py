@@ -144,7 +144,7 @@ HALL_FILES = {
     '/icon.svg': (WEB / 'icon.svg', 'image/svg+xml'),
     '/hall.css': (WEB / 'hall.css', 'text/css'),
     '/hall.js': (WEB.parents[2] / 'build/v8/hall.js', 'text/javascript'),
-    '/revf1.glb': (WEB.parents[1] / 'web/public/models/revf1.glb', 'model/gltf-binary'),
+    '/revf2.glb': (WEB.parents[1] / 'web/public/models/revf2.glb', 'model/gltf-binary'),
 }
 
 

@@ -38,7 +38,7 @@ def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None, h
                 for k in (0, 0.5, 1):
                     dx, dy = [(a[i] - p[i]) * (1 - k) + (b[i] - q[i]) * k for i in (0, 1)]
                     traffic_gap = min(traffic_gap, PITCH * (dx * dx + dy * dy) ** 0.5)
-        require(traffic_gap >= DIAMETER, 'traffic separation')
+        require(traffic_gap >= (hall_layout.DIAMETER if hall else DIAMETER), 'traffic separation')
 
     for t in range(duration):
         if t in failures:
@@ -72,7 +72,7 @@ def run(*, eco=False, predictive=False, wear=False, collect=None, cutoff=None, h
     if hall:
         bays, docks = hall_layout.BAYS, hall_layout.DOCKS
         cells = hall_layout.AISLES | set(bays) | set(docks.values())
-        fleet = audit(trace, s['jobs'], cells=cells, bays=bays, docks=docks)
+        fleet = audit(trace, s['jobs'], cells=cells, bays=bays, docks=docks, diameter=hall_layout.DIAMETER)
         fleet['by_robot'] = [r['delivered'] for r in s['robots']]
         fleet['minimum_envelope_distance_m'] = s['traffic_gap']
         require(all(fleet['by_robot']), 'unused robot')

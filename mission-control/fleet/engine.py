@@ -164,6 +164,7 @@ def assign(s, optimized, table, stopped, eco):
                     [tuple(p) for p in s['closed']],
                     eco=eco,
                     aisles=hall_layout.AISLES if s.get('hall') else AISLES,
+                    diameter=hall_layout.DIAMETER if s.get('hall') else DIAMETER,
                 )
                 if path:
                     if eco:
@@ -190,6 +191,7 @@ def step(s, optimized=True, *, traffic=None, stopped=(), eco=False):
     if not s['running']:
         return
     traffic = traffic or {}
+    diameter = hall_layout.DIAMETER if s.get('hall') else DIAMETER
     assign(s, optimized, {t: list(paths) for t, paths in traffic.items()}, stopped, eco)
     robots = s['robots']
     for i, r in enumerate(robots):
@@ -197,14 +199,14 @@ def step(s, optimized=True, *, traffic=None, stopped=(), eco=False):
         b = tuple(r['path'][0][:2]) if r['path'] else a
         for c, d in traffic.get(0, ()):
             gap = separation(a, b, c, d)
-            if gap < DIAMETER:
+            if gap < diameter:
                 raise RuntimeError('Traffic conflict')
             s['traffic_gap'] = min(s.get('traffic_gap', gap), gap)
         for other in robots[:i]:
             c = tuple(other['pos'])
             d = tuple(other['path'][0][:2]) if other['path'] else c
             gap = separation(a, b, c, d)
-            if gap < DIAMETER:
+            if gap < diameter:
                 raise RuntimeError('Conflicting reservations')
             s['closest'] = min(s['closest'] or gap, gap)
     s['tick'] += 1

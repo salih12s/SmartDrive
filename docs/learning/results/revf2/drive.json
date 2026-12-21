@@ -1,0 +1,102 @@
+{
+  "variant": "revf2",
+  "checks": {
+    "forward": "PASS",
+    "reverse": "PASS",
+    "turn_in_place": "PASS",
+    "ekf": "PASS",
+    "four_ground_contacts": "PASS",
+    "four_driven_wheels": "PASS"
+  },
+  "metrics": {
+    "forward_m": 0.5002199995598455,
+    "return_error_m": 0.00025000000028374547,
+    "turn_rad": 1.3320493648787526,
+    "turn_translation_m": 0.005179681668942856,
+    "ekf_final_error_m": 0.006185992299453895,
+    "ekf_final_yaw_error_rad": 0.004680853924514672,
+    "contact_messages_by_wheel": {
+      "front_left": 10662,
+      "front_right": 10662,
+      "rear_left": 10662,
+      "rear_right": 10662
+    },
+    "contact_topic_messages": {
+      "front_left": 10662,
+      "front_right": 10662,
+      "rear_left": 10662,
+      "rear_right": 10662
+    },
+    "contact_pairs": {
+      "front_left": [
+        [
+          "smartdrive::front_left_wheel_link::front_left_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "front_right": [
+        [
+          "smartdrive::front_right_wheel_link::front_right_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "rear_left": [
+        [
+          "smartdrive::rear_left_wheel_link::rear_left_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ],
+      "rear_right": [
+        [
+          "smartdrive::rear_right_wheel_link::rear_right_wheel_link_collision",
+          "ground_plane::ground_link::ground_collision"
+        ]
+      ]
+    },
+    "poses": {
+      "initial": [
+        -0.7502199995792977,
+        -5.426809251548602e-16,
+        -2.832620131760441e-16
+      ],
+      "forward": [
+        -0.2500000000194523,
+        -6.448421803804545e-16,
+        6.818908629128643e-18
+      ],
+      "reverse": [
+        -0.749969999579014,
+        -5.686326823742057e-16,
+        -3.831636718598252e-16
+      ],
+      "turned": [
+        -0.7526175613485898,
+        0.004451911821662484,
+        1.3320493648787517
+      ],
+      "final": [
+        -0.7526175613485898,
+        0.004451911821662484,
+        1.3320493648787517
+      ],
+      "estimate": [
+        -0.7475199838810235,
+        0.0009474568439144692,
+        1.327368510954237
+      ]
+    },
+    "forward_rad_s": {
+      "front_left_wheel_joint": 3.124999999967494,
+      "front_right_wheel_joint": 3.124999999967494,
+      "rear_left_wheel_joint": 3.1249999999674953,
+      "rear_right_wheel_joint": 3.124999999967496
+    },
+    "turn_rad_s": {
+      "front_left_wheel_joint": -2.9312499994291614,
+      "front_right_wheel_joint": 2.9312499994246433,
+      "rear_left_wheel_joint": -2.9312499991358356,
+      "rear_right_wheel_joint": 2.9312499991312313
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ssdrive_revf2">
+  <xacro:arg name="sensors" default="false"/>
+  <xacro:arg name="gyro_stddev" default="0.01"/>
+  <xacro:arg name="gyro_bias" default="0.0"/>
+  <xacro:property name="root" value="$(find smartdrive_description)"/>
+  <xacro:property name="spec" value="${xacro.load_yaml(root + '/config/revf2.json')}"/>
+  <xacro:property name="r" value="${spec.radius_mm / 1000.0}"/>
+  <xacro:property name="w" value="${spec.width_mm / 1000.0}"/>
+  <xacro:property name="dx" value="${spec.wheelbase_mm / 2000.0}"/>
+  <xacro:property name="dy" value="${spec.track_mm / 2000.0}"/>
+
+  <xacro:macro name="surfaces" params="part colors yaw:=0">
+    <xacro:if value="${len(colors) > 0}">
+      <xacro:property name="key" value="${colors[0]}"/>
+      <visual>
+        <origin rpy="0 0 ${yaw}"/>
+        <geometry><mesh filename="file://${root}/meshes/revf2/${part}_${key}.obj"/></geometry>
+        <material name="${key}">
+          <color rgba="${int(spec.palette[key][0:2],16)/255.0} ${int(spec.palette[key][2:4],16)/255.0} ${int(spec.palette[key][4:6],16)/255.0} 1"/>
+        </material>
+      </visual>
+      <xacro:surfaces part="${part}" colors="${colors[1:]}" yaw="${yaw}"/>
+    </xacro:if>
+  </xacro:macro>
+  <!-- X forward, Y left. Estimated fixed mass, inertia of a uniform box.
+       Envelope model only. No production motor or load rating assumed. -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.025 0 0.070"/>
+      <mass value="48"/>
+      <inertia ixx="2.719296" iyy="3.864384" izz="5.86368" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <xacro:surfaces part="body" colors="${spec.body}"/>
+    <collision name="housing">
+      <origin xyz="0 0 0.2005"/>
+      <geometry><box size="0.936 0.768 0.141"/></geometry>
+    </collision>
+    <collision name="underframe">
+      <origin xyz="0 0 0.0305"/>
+      <geometry><box size="0.918 0.612 0.143"/></geometry>
+    </collision>
+    <collision name="left_skirt">
+      <origin xyz="0 0.370 0.0305"/>
+      <geometry><box size="0.730 0.012 0.143"/></geometry>
+    </collision>
+    <collision name="right_skirt">
+      <origin xyz="0 -0.370 0.0305"/>
+      <geometry><box size="0.730 0.012 0.143"/></geometry>
+    </collision>
+    <collision name="bumpers">
+      <origin xyz="0 0 0.116"/>
+      <geometry><box size="0.966 0.795 0.028"/></geometry>
+    </collision>
+  </link>
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/><child link="base_footprint"/>
+    <origin xyz="0 0 ${-r}"/>
+  </joint>
+
+  <xacro:macro name="wheel" params="name x y">
+    <xacro:property name="mass" value="1.2"/>
+    <xacro:property name="ix" value="${mass*(3*r*r + w*w)/12}"/>
+    <link name="${name}_wheel_link">
+      <inertial>
+        <mass value="${mass}"/>
+        <inertia ixx="${ix}" iyy="${mass*r*r/2}" izz="${ix}" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+      <xacro:surfaces part="wheel" colors="${spec.wheel}" yaw="${0 if y > 0 else pi}"/>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${r}" length="${w}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${name}_wheel_link"/>
+      <origin xyz="${x} ${y} 0"/><axis xyz="0 1 0"/>
+      <dynamics damping="0.04" friction="0.001"/>
+    </joint>
+    <gazebo reference="${name}_wheel_link">
+      <!-- Skid steering. Local cylinder Z is the lateral direction. -->
+      <fdir1>0 0 1</fdir1><mu1>0.28</mu1><mu2>1.2</mu2>
+      <sensor name="${name}_ground_contact" type="contact">
+        <always_on>true</always_on><update_rate>20</update_rate>
+        <contact>
+          <collision>${name}_wheel_link_collision</collision>
+          <topic>/smartdrive/sim/${name}_ground_contact</topic>
+        </contact>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:wheel name="front_left" x="${dx}" y="${dy}"/>
+  <xacro:wheel name="front_right" x="${dx}" y="${-dy}"/>
+  <xacro:wheel name="rear_left" x="${-dx}" y="${dy}"/>
+  <xacro:wheel name="rear_right" x="${-dx}" y="${-dy}"/>
+  <!-- Nominal lateral compliance for four fixed wheels, uncalibrated.
+       Each nominal wheel load is 52.8 kg * 9.81 m/s² / 4. -->
+  <xacro:macro name="tire_slip" params="name">
+    <wheel link_name="${name}_wheel_link">
+      <slip_compliance_lateral>3.0</slip_compliance_lateral>
+      <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+      <wheel_normal_force>129.492</wheel_normal_force>
+      <wheel_radius>${r}</wheel_radius>
+    </wheel>
+  </xacro:macro>
+  <gazebo>
+    <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+      <xacro:tire_slip name="front_left"/>
+      <xacro:tire_slip name="front_right"/>
+      <xacro:tire_slip name="rear_left"/>
+      <xacro:tire_slip name="rear_right"/>
+    </plugin>
+  </gazebo>
+  <xacro:property name="lidar_x" value="${spec.lidar_x_mm / 1000.0}"/>
+  <xacro:property name="camera_x" value="${spec.camera_x_mm / 1000.0}"/>
+  <xacro:include filename="components/revf_sensors.xacro"/>
+</robot>

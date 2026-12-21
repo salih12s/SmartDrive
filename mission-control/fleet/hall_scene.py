@@ -127,7 +127,7 @@ def layout():
         group = parts[key]
         add(color, 0, 0, 0, 0.155, 0.23, 0.155, 'Y')
     group = parts['tray']
-    add(STEEL, 0, 0.40, 0, 0.32, 0.07, 0.35)
+    add(STEEL, 0, 0.3926, 0, 0.32, 0.0848, 0.35)
     add(ALU, 0, 0.45, 0, 0.56, 0.03, 0.46)
     group = parts['carton']
     add('d89654', 0, 0.18, 0, 0.56, 0.36, 0.46)
@@ -174,10 +174,12 @@ def poses(s):
         x, z = world(r['pos'])
         dx, dy = r.get('heading', (1 if r['home'][0] == 0 else -1, 0))
         angle = atan2(-dy, dx)
-        out[r['name']] = ['revf1', x, 0.018, z, angle, 0]
+        cell = tuple(r['pos'])
+        floor = 0.012 if cell in BAYS else 0.018 if cell in DOCKS.values() else 0
+        out[r['name']] = ['revf2', x, floor, z, angle, 0]
         if r['loaded']:
-            out['tray' + r['name']] = ['tray', x, 0, z, angle, 0]
-            out[f'job{r["job"]}'] = ['carton', x, 0.465, z, angle, 0]
+            out['tray' + r['name']] = ['tray', x, floor, z, angle, 0]
+            out[f'job{r["job"]}'] = ['carton', x, floor + 0.465, z, angle, 0]
     for name, pos in traffic(t):
         x, z = world(pos)
         if name.startswith('fork'):

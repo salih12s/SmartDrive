@@ -9,7 +9,7 @@ $stage = Join-Path $env:TEMP ('smartdrive-hall-' + [guid]::NewGuid())
 New-Item -ItemType Directory $stage | Out-Null
 Push-Location $IsaacHome
 try {
-    Copy-Item (Join-Path $PSScriptRoot '..\..\assets\isaac\robot') $stage -Recurse
+    Copy-Item (Join-Path $PSScriptRoot '..\..\assets\isaac\ssdrive_revf2.usdc') $stage
     Copy-Item (Join-Path $PSScriptRoot 'isaac.py') $stage
     $env:SMARTDRIVE_HALL_MODE = $Mode
     $env:SMARTDRIVE_HALL_PORT = $Port

@@ -1,0 +1,9 @@
+drive:
+  ros__parameters:
+    left_wheel_names: [front_left_wheel_joint, rear_left_wheel_joint]
+    right_wheel_names: [front_right_wheel_joint, rear_right_wheel_joint]
+    # With 670 mm track and 80 mm radius these combined limits give 8.14 rad/s.
+    linear.x.max_velocity: 0.40
+    linear.x.min_velocity: -0.40
+    angular.z.max_velocity: 0.75
+    angular.z.min_velocity: -0.75

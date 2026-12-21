@@ -19,7 +19,8 @@ def simulation_nodes(context):
     fusion = option('sensor_fusion') == 'true'
     evaluation = option('evaluation') == 'true'
     validation_inputs = option('validation_inputs') == 'true'
-    revf1 = option('robot_variant') == 'revf1'
+    variant = option('robot_variant')
+    cad = variant != 'legacy'
     if (evaluation and not fusion) or (validation_inputs and not evaluation):
         raise ValueError('Evaluation requires sensor fusion, and validation inputs require evaluation.')
 
@@ -41,7 +42,7 @@ def simulation_nodes(context):
     config = os.path.join(simulation_share, 'config')
     world_name = 'smartdrive_world'
     xacro_file = os.path.join(control_share, 'urdf',
-                              'smartdrive_revf1_control.urdf.xacro' if revf1
+                              f'smartdrive_{variant}_control.urdf.xacro' if cad
                               else 'smartdrive_control.urdf.xacro')
 
     robot_description = ParameterValue(
@@ -107,7 +108,7 @@ def simulation_nodes(context):
             '-name', 'smartdrive',
             '-x', '0.0',
             '-y', '0.0',
-            '-z', '0.080' if revf1 else LaunchConfiguration('spawn_z'),
+            '-z', '0.080' if cad else LaunchConfiguration('spawn_z'),
         ],
     )
 
@@ -121,7 +122,7 @@ def simulation_nodes(context):
 
     geometry_file = os.path.join(
         get_package_share_directory('smartdrive_description'), 'config',
-        'revf1_wheel_geometry.yaml' if revf1 else 'wheel_geometry.yaml')
+        f'{variant}_wheel_geometry.yaml' if cad else 'wheel_geometry.yaml')
     states = spawner('joint_state_broadcaster')
     drive_parameters = [
         '--param-file', geometry_file,
@@ -131,9 +132,9 @@ def simulation_nodes(context):
     if fusion:
         drive_parameters.extend(['--param-file', os.path.join(config, 'fusion_drive.yaml')])
         wheel_topic = '/odometry/wheel'
-    if revf1:
+    if cad:
         drive_parameters.extend(['--param-file', os.path.join(control_share, 'config',
-                                                              'revf1_drive.yaml')])
+                                                              f'{variant}_drive.yaml')])
     drive = spawner('drive', [
         *drive_parameters, '--controller-ros-args', f'-r ~/cmd_vel:=/cmd_vel -r ~/odom:={wheel_topic}',
     ])
@@ -170,7 +171,7 @@ def simulation_nodes(context):
         if validation_inputs:
             ekf_parameters.append({'odom0': '/validation/wheel', 'imu0': '/validation/imu'})
         actions.extend([
-            bridge('sensor_bridge', 'revf1_sensor_bridge.yaml' if revf1 else 'sensor_bridge.yaml'),
+            bridge('sensor_bridge', f'{variant}_sensor_bridge.yaml' if cad else 'sensor_bridge.yaml'),
             Node(
                 package='robot_localization', executable='ekf_node', name='ekf_filter_node',
                 parameters=ekf_parameters, output='screen',
@@ -199,7 +200,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument('world_file', default_value='',
                               description='Optional absolute SDF path with world smartdrive_world.'),
-        DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('robot_variant', default_value='legacy', choices=['legacy', 'revf1', 'revf2']),
         DeclareLaunchArgument('gui_render_engine', default_value='ogre2',
                               choices=['ogre2', 'ogre'],
                               description='Gazebo GUI renderer; ogre can help on WSLg D3D12.'),

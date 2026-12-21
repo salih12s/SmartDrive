@@ -9,10 +9,11 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def display_nodes(context):
     description_share = get_package_share_directory('smartdrive_description')
-    revf1 = LaunchConfiguration('robot_variant').perform(context) == 'revf1'
+    variant = LaunchConfiguration('robot_variant').perform(context)
+    cad = variant != 'legacy'
     xacro_file = [description_share, 'urdf',
-                  'smartdrive_revf1.urdf.xacro' if revf1 else 'smartdrive.urdf.xacro']
-    rviz_file = [description_share, 'rviz', 'revf1.rviz' if revf1 else 'smartdrive.rviz']
+                  f'smartdrive_{variant}.urdf.xacro' if cad else 'smartdrive.urdf.xacro']
+    rviz_file = [description_share, 'rviz', 'revf1.rviz' if cad else 'smartdrive.rviz']
 
     robot_description = ParameterValue(
         Command([
@@ -58,8 +59,8 @@ def display_nodes(context):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('robot_variant', default_value='legacy',
-                              choices=['legacy', 'revf1']),
+        DeclareLaunchArgument('robot_variant', default_value='revf2',
+                              choices=['legacy', 'revf1', 'revf2']),
         DeclareLaunchArgument(
             'use_sim_time',
             default_value='false',

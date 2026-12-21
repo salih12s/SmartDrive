@@ -1,16 +1,24 @@
-# SmartDrive · RevF1 AMR and mobile manipulation
+# SSDrive · RevF2 four-wheel transport robot
+
+RevF2 has two front and two rear drive wheels, rounded red bodywork and a gold load deck. The **864 × 690 mm deck** is 50% longer and wider than the first RevF2 design. The 650 × 654 mm grip pad sits behind the lidar. The side panels cover the hubs, leaving the bottom 39 mm of the tires exposed. Load capacity and durability remain unverified.
+
+[FreeCAD](engineering/revf2/SSDrive_RevF2.FCStd) · [STEP](engineering/revf2/SSDrive_RevF2.step) · [Blender](engineering/revf2/SSDrive_RevF2.blend) · [GLB](mission-control/web/public/models/revf2.glb) · [Tasarım ve Gazebo testi](engineering/revf2/README.md)
+
+![SSDrive RevF2 with enclosed wheels and a rounded cargo deck](docs/learning/figures/revf2/SSDrive.png)
+
+## SmartDrive project and RevF1 compatibility
 
 SmartDrive is a reproducible **simulation prototype** of a differential drive autonomous mobile robot. A CAD derived RevF1 model runs in ROS 2 Jazzy and Gazebo Harmonic; a separate NVIDIA Isaac Sim backend reuses the EKF, SLAM, AMCL and Nav2 stack. Mission Control assigns transport jobs to one robot and records results in PostgreSQL. V1 uses operator confirmations for loading and unloading. V2 verifies those steps in simulation. STM32 firmware and a `ros2_control` hardware interface are included for laboratory integration. **Physical robot operation has not been validated.**
 
 ## V8.0 · Interactive 3D factory
 
-Install the web dependencies once with `(cd mission-control/web && npm ci)`. With Python 3, NumPy and OpenCV available, run `tools/v8/run.sh` and open the [factory console](http://127.0.0.1:3018/hall). Select a line in the scene, enter a quantity, choose **Görev ver** and press **Başlat**. Follow any of the six RevF1 robots or switch to its front camera. The simulation runs locally without a PLC.
+Install the web dependencies once with `(cd mission-control/web && npm ci)`. With Python 3, NumPy and OpenCV available, run `tools/v8/run.sh` and open the [factory console](http://127.0.0.1:3018/hall). Select a line in the scene, enter a quantity, choose **Görev ver** and press **Başlat**. Choose **SSDrive yakın plan** for a close-up of any of the six RevF2 robots, or switch to its front camera. The simulation runs locally without a PLC.
 
 The 24 × 16 m hall includes two forklifts, two pedestrians, three roller conveyors, raw stock and outbound racks. Run `tools/v8/run.sh live` in a second WSL terminal to mirror the console into Isaac Sim 6.2 on Windows. The separate `tools/v8/run.sh isaac` command generates an animated USD and two RTX views. Both displays use the same kinematic model. The V5 PhysX trials remain separate.
 
 [Turkish walkthrough](docs/learning/v8-factory.md) · [Eight-hour shift](docs/learning/results/v8/shift.json) · [Project review](docs/learning/results/v8/review.md)
 
-![Interactive dispatch, production lines and fleet cameras](docs/learning/figures/v8/console.png)
+![Interactive dispatch, production lines and fleet cameras](docs/learning/figures/revf2/console.png)
 
 ## V6.5 · Forecasting, energy and maintenance
 

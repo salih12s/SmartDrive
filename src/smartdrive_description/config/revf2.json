@@ -1,0 +1,23 @@
+{
+  "wheelbase_mm": 540,
+  "track_mm": 670,
+  "deck_mm": [864, 690],
+  "grip_mm": [650, 654],
+  "lidar_x_mm": 365,
+  "camera_x_mm": 489,
+  "radius_mm": 80,
+  "width_mm": 35,
+  "palette": {
+    "red": "AA0505",
+    "gold": "FBCA03",
+    "bronze": "B97D10",
+    "oxide": "4B0908",
+    "rubber": "101417",
+    "metal": "9AABB2",
+    "glass": "101920",
+    "lens": "274459",
+    "lamp": "FFD98A"
+  },
+  "body": ["red", "gold", "bronze", "oxide", "rubber", "metal", "glass", "lens", "lamp"],
+  "wheel": ["red", "gold", "oxide", "rubber", "metal"]
+}

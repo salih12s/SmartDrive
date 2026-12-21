@@ -2,6 +2,8 @@
 
 from planner import HORIZON, PITCH
 
+# The rounded RevF2 sweeps a 1.131 m circle. Keep the margin inside the 1.25 m grid.
+DIAMETER = 1.18
 BAYS = tuple((x, y) for y in (1, 3, 5) for x in (0, 10))
 DOCKS = {k: (x, y) for keys, y in [('ABC', 0), ('XYZ', 6)] for k, x in zip(keys, (1, 5, 9))}
 AISLES = {(x, y) for x in range(1, 10) for y in range(1, 6) if y % 2 or x in (1, 5, 9)}

@@ -48,7 +48,7 @@ try {
   await page.waitForFunction(() => document.getElementById('fleet').textContent.includes('Taşıyor'));
   await snap('console');
   await page.click('#AMR-03');
-  for (const mode of ['store', 'belt', 'follow', 'driver']) {
+  for (const mode of ['store', 'belt', 'follow', 'driver', 'detail']) {
     await page.selectOption('#camera', mode);
     await page.waitForTimeout(330);
     await snap(mode);
@@ -69,7 +69,7 @@ try {
   await page.waitForSelector('#AMR-01');
   assert.match(await page.textContent('#receipt'), /2\/2/);
   assert.deepEqual(errors, []);
-  console.log('3D dispatch, outage, 5 cameras, completed order, mobile and reload passed.');
+  console.log('3D dispatch, outage, 6 cameras, completed order, mobile and reload passed.');
 } finally {
   await browser.close();
 }

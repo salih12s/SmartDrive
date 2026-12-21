@@ -27,7 +27,7 @@ def distance(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def route(home, source, target, reservations, closed, *, eco=False, aisles=AISLES):
+def route(home, source, target, reservations, closed, *, eco=False, aisles=AISLES, diameter=DIAMETER):
     """Reserve both services and the return path before leaving home.
 
     A state includes time, so a blocked approach can wait at an earlier cell.
@@ -67,7 +67,7 @@ def route(home, source, target, reservations, closed, *, eco=False, aisles=AISLE
             count = moves[state] + int(q != p)
             if nxt in parent and (not eco or moves[nxt] <= count):
                 continue
-            if any(separation(p, q, a, b) < DIAMETER for a, b in reservations.get(t, ())):
+            if any(separation(p, q, a, b) < diameter for a, b in reservations.get(t, ())):
                 continue
             remaining = 0 if j == 7 else distance(q, goals[j])
             remaining += sum(distance(a, b) or 1 for a, b in zip(goals[j:], goals[j + 1 :]))

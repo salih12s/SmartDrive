@@ -92,11 +92,11 @@ export async function viewer(layout, select) {
   const templates = {};
   for (const [key, parts] of Object.entries(layout.parts))
     if (key !== 'floor') templates[key] = assembly(parts);
-  const cad = (await new GLTFLoader().loadAsync('/revf1.glb')).scene;
+  const cad = (await new GLTFLoader().loadAsync('/revf2.glb')).scene;
   cad.traverse((m) => {
     if (m.isMesh) m.castShadow = m.receiveShadow = true;
   });
-  templates.revf1 = cad;
+  templates.revf2 = cad;
   const objects = new Map(),
     tags = new Map(),
     pickables = [];
@@ -108,7 +108,7 @@ export async function viewer(layout, select) {
     dirty = true,
     started = 0,
     animating = false;
-  const ring = new T.Mesh(new T.RingGeometry(0.45, 0.5, 56), new T.MeshBasicMaterial({ color: 0x46ffe4 }));
+  const ring = new T.Mesh(new T.RingGeometry(0.583, 0.613, 56), new T.MeshBasicMaterial({ color: 0x46ffe4 }));
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
   const route = new T.Line(
@@ -191,7 +191,7 @@ export async function viewer(layout, select) {
   });
   function refresh() {
     const path = state.robots.find((r) => r.name === robot).route;
-    route.visible = path.length > 1 && mode !== 'driver';
+    route.visible = path.length > 1 && !['driver', 'detail'].includes(mode);
     route.geometry.dispose();
     route.geometry = new T.BufferGeometry().setFromPoints(path.map(([x, z]) => new V(x, 0.047, z)));
     route.computeLineDistances();
@@ -221,10 +221,13 @@ export async function viewer(layout, select) {
         scene.add(body);
         actor = { body, type };
         objects.set(id, actor);
-        if (type === 'revf1') {
+        if (type === 'revf2') {
+          const base = body.getObjectByName('base_link');
+          actor.wheels = base.children.filter((part) => part.name.endsWith('_wheel_link'));
+          actor.radius = base.position.y;
           tag(id, id.slice(-2), null, id);
           const box = new T.Mesh(
-            new T.BoxGeometry(0.75, 0.54, 0.68),
+            new T.BoxGeometry(0.98, 0.54, 0.80),
             new T.MeshBasicMaterial({ visible: false }),
           );
           box.userData.key = id;
@@ -257,19 +260,37 @@ export async function viewer(layout, select) {
       const alpha = Math.min(1, Math.max(0, (now - started) / (1000 * layout.interval)));
       for (const a of objects.values())
         if (a.from) {
+          const { x, z } = a.body.position;
+          const heading = a.body.rotation.y;
           a.body.position.lerpVectors(a.from, a.to, alpha);
           a.body.quaternion.slerpQuaternions(a.q, a.target, alpha);
+          if (a.wheels) {
+            // Y up, +X forward. The right CAD wheels face the opposite way.
+            const yaw = a.body.rotation.y;
+            const turn = Math.atan2(Math.sin(yaw - heading), Math.cos(yaw - heading));
+            const travel = (a.body.position.x - x) * Math.cos(yaw)
+              - (a.body.position.z - z) * Math.sin(yaw);
+            for (const wheel of a.wheels) {
+              const lateral = wheel.position.z;
+              wheel.rotateZ(Math.sign(lateral) * (travel + lateral * turn) / a.radius);
+            }
+          }
         }
       animating = alpha < 1;
     }
     const body = objects.get(robot).body;
     const p = body.position;
     ring.position.set(p.x, 0.05, p.z);
-    ring.visible = mode !== 'driver';
+    ring.visible = !['driver', 'detail'].includes(mode);
+    if (mode === 'detail') {
+      const offset = new V(1.14, 0.88, 1.55).multiplyScalar(Math.max(1, 1.22 / camera.aspect));
+      camera.position.copy(p).add(offset.applyQuaternion(body.quaternion));
+      camera.lookAt(p.x, p.y + 0.19, p.z);
+    }
     if (mode === 'follow' || mode === 'driver') {
       const driver = mode === 'driver';
       const forward = new V(1, 0, 0).applyQuaternion(body.quaternion);
-      camera.position.copy(p).addScaledVector(forward, driver ? 0.35 : -2.35);
+      camera.position.copy(p).addScaledVector(forward, driver ? 0.52 : -2.35);
       camera.position.y = driver ? 0.51 : 1.94;
       camera.lookAt(new V(p.x, driver ? 0.31 : 0.27, p.z).addScaledVector(forward, driver ? 3 : 0.69));
     }
@@ -282,7 +303,7 @@ export async function viewer(layout, select) {
       v.project(camera);
       el.hidden =
         !showLabels ||
-        mode === 'driver' ||
+        ['driver', 'detail'].includes(mode) ||
         (mode === 'follow' && key === robot) ||
         Math.abs(v.x) > 0.94 ||
         Math.abs(v.y) > 0.9 ||

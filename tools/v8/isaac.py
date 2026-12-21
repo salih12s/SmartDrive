@@ -54,11 +54,9 @@ def geometry(stage, root, parts):
 def actor(stage, parts, name, kind):
     path = ROOT + name.replace('-', '_') + '_' + kind
     node = G.Xform.Define(stage, path)
-    if kind == 'revf1':
+    if kind == 'revf2':
         robot = G.Xform.Define(stage, path + '/CAD')
-        robot.GetPrim().GetReferences().AddReference(str(HERE / 'robot/smartdrive_revf1.usda'))
-        robot.GetPrim().GetVariantSet('Physics').SetVariantSelection('none')
-        robot.AddTranslateOp().Set(Gf.Vec3d(0, 0, 0.08))
+        robot.GetPrim().GetReferences().AddReference(str(HERE / 'ssdrive_revf2.usdc'), '/SSDrive')
     else:
         geometry(stage, path, parts[kind])
     move = node.AddTranslateOp()
@@ -167,7 +165,7 @@ def mirror(stage, layout):
         app.update()
         if MODE == 'check' and changed >= 12:
             if sum(key.startswith('AMR-') for key in active) != 6:
-                raise RuntimeError('Missing live RevF1')
+                raise RuntimeError('Missing live SSDrive RevF2')
             (HERE / 'live.json').write_text(json.dumps(dict(frames=changed, robots=6, passed=True)))
             return
 
@@ -187,7 +185,7 @@ def main():
     samples = 0
     for i in range(1, 7):
         key = f'AMR-0{i}'
-        robot = stage.GetPrimAtPath(ROOT + key.replace('-', '_') + '_revf1')
+        robot = stage.GetPrimAtPath(ROOT + key.replace('-', '_') + '_revf2')
         if not any(p.IsA(G.Mesh) for p in Usd.PrimRange(robot, Usd.TraverseInstanceProxies())):
             raise RuntimeError(f'Missing CAD for {key}')
         for t, f in enumerate(data['frames']):

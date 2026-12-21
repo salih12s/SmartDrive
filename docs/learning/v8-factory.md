@@ -1,8 +1,10 @@
 # V8 · Üç boyutlu fabrika
 
-V8, PLC lisansı veya fiziksel robot gerektirmeyen bir üretim simülasyonu. V7 atlandı. Aynı salonu altı RevF1, iki forklift ve iki çalışan paylaşıyor. Üç hat hammadde alıp ürün sevk ediyor. Tarayıcıdan bir sipariş verdiğinde görev dağıtıcısı uygun robotu, yolu ve kalkış anını seçiyor.
+V8, PLC lisansı veya fiziksel robot gerektirmeyen bir üretim simülasyonu. V7 atlandı. Aynı salonu altı SSDrive RevF2, iki forklift ve iki çalışan paylaşıyor. Üç hat hammadde alıp ürün sevk ediyor. Tarayıcıdan bir sipariş verdiğinde görev dağıtıcısı uygun robotu, yolu ve kalkış anını seçiyor.
 
-![Altı robotun çalıştığı salon ve Y hattına verilen görev](figures/v8/console.png)
+![Altı robotun çalıştığı salon ve Y hattına verilen görev](figures/revf2/console.png)
+
+[SSDrive yakın plan](figures/revf2/factory.png) görünümünde ön ve arka teker kapaklarını ve yük tablasını inceleyebilirsin. [Ölçüler ve Gazebo testi](../../engineering/revf2/README.md) ayrı kaydedildi. V8 için planlayıcı, yeni gövdeyi hesaba katarak araç merkezleri arasında en az 1,18 m ayırır.
 
 ## İlk çalıştırma
 
@@ -25,7 +27,7 @@ WSL üzerinde Windows Node kullanıyorsan `npm ci` komutunu Windows tarafındaki
 
 1. Otomatik siparişi kapat. Sahnedeki **B · Depo** veya **Hat Y** etiketini seç. Adedi 2, önceliği **Acil** yap ve **Görev ver** düğmesine bas. Son görev satırında numara ve ilerleme görünür.
 2. **Arıza ver** ve **Başlat** ile çalıştır. Y hattı kırmızıya döner. X ve Z çalışmaya devam eder. Arıza öncesi yola çıkmış bir robot ayrılan tampon yerine ulaşabilir.
-3. **Onar** düğmesine bas. Filo listesinden Y hattına giden robotu seç. Kesikli çizgi kalan yolu gösterir. Kamera menüsünde genel bakış, giriş deposu, üretim hattı, robot takibi ve robotun ön kamerası var. Ev simgesi genel bakışı geri getirir.
+3. **Onar** düğmesine bas. Filo listesinden Y hattına giden robotu seç. Kesikli çizgi kalan yolu gösterir. Kamera menüsünde genel bakış, giriş deposu, üretim hattı, robot takibi, robotun ön kamerası ve **SSDrive yakın plan** var. Ev simgesi genel bakışı geri getirir.
 4. **Üretim hatları** görünümünde kutuyu giriş, işlem ve çıkış konumlarında izle. **2/2 tamamlandı** üretimin bittiğini gösterir. Sevkiyat sayacı ürün raftan çıkınca artar.
 5. **Otomatik depo** seçimini kaldır. Dolu rafı **Sevk et** ile boşalt. Hammadde azaldığında **Stok yenile** ile ekle. Otomatik depoyu açınca eksik stok ve sevkiyat işlemlerini yazılım devralır.
 6. Duraklat ve sayfayı yenile. Aynı görev, raflar ve robot konumları korunur. [Mobil görünüm](figures/v8/mobile.png) için dar ekranda kontrol paneli sahnenin altına geçer.
