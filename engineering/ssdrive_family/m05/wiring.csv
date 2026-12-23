@@ -1,0 +1,17 @@
+Hat,Kaynak,Hedef,Arayüz adayı,İzlenen bilgi,Açık kontrol
+P01,51.2 V paket ve BMS,Dağıtım grubu,DC güç,Gerilim ve sıcaklık,Gerçek hücre aralığı ve BMS akım eğrisi
+P02,Dağıtım grubu,4 tahrik sürücüsü,Ayrı korumalı güç kolları,Sürücü durumu ve akım,Sigorta ve kesit ile ters enerji davranışı
+P03,Dağıtım grubu,Kaldırma sürücüsü ve tutma freni,DC güç,Fren geri beslemesi,Yük askıdayken enerji kaybı
+P04,Dağıtım grubu,Yardımcı dönüştürücüler,DC güç,Besleme durumu,İzolasyon ve ısı
+P05,Yardımcı dönüştürücüler,IPC ve sensörler ve denetleyici,Regüle yardımcı raylar,Besleme geçerli,Kesin ray gerilimleri ve akımlar
+S01,Ön ve arka alan sensörleri,IPC,Ethernet,Mesafe ve zaman damgası,Yük altında kör bölgeler
+S02,İstasyon işareti okuyucusu,IPC,USB veya Ethernet,Bağıl konum ve kalite,Gerçek hizalama sapması
+S03,IPC,STM32,Haberleşme arayüzü,V ve yaw isteği ile zaman aşımı,Fiziksel katman ve paket denetimi
+S04,4 enkoder,Tahrik sürücüleri,Sürücüye özgü,Konum ve hız,Kanal sırası ve kutuplama
+S05,STM32,4 tahrik sürücüsü,Harici izole veri yolu arayüzü,Dört hız isteği ve hata durumu,Sürücü protokolü ve gecikme
+S06,Tabla konum sensörü ve son konumlar,İzole girişler,Analog ve sayısal,Strok ve sensör tutarlılığı,Seviye dönüşümü ve yedeklilik
+S07,Yük hücreleri ve taşıyıcı algısı,Ölçüm modülü,Ölçüm köprüsü ve dijital,Brüt gram ve taşıyıcı varlığı,Kalibrasyon ve arıza algılama
+S08,STM32,Kaldırma sürücüsü,İzole komut arayüzü,Hareket talebi ve durum,Fren sıralaması ve yük tutma
+E01,Acil durdurma ve koruyucu cihazlar,Bağımsız durdurma sistemi,İzlenen kanallar,Durdurma talebi,Risk analizi ve gerçek cihaz doğrulaması
+E02,Bağımsız durdurma sistemi,Tahrik ve kaldırma güvenlik arayüzleri,Üreticiye özgü,İnhibit ve fren durumu,Yük düşmesi ve yeniden başlatma analizi
+E03,Bağımsız durdurma sistemi,STM32,Yalnızca durum geri bildirimi,CHAIN_OK,Gerçek zincir teşhisi

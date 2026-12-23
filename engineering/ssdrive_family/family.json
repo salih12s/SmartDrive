@@ -1,0 +1,29 @@
+{
+  "S": {
+    "target_kg": 100,
+    "carrier_mm": [600, 400],
+    "application": "Küçük parçalar",
+    "mechanism": "Sabit tabla",
+    "chassis": "RevF2 temeli",
+    "carrier": "Tek kasa",
+    "example": {"qty": 1, "unit_kg": 35, "tare_kg": 5, "slots": 1}
+  },
+  "M": {
+    "target_kg": 500,
+    "carrier_mm": [800, 600],
+    "application": "Üretim hattı besleme",
+    "mechanism": "Kaldırılabilir tabla",
+    "chassis": "Yeni alçak şasi",
+    "carrier": "Ayaklı taşıyıcı",
+    "example": {"qty": 20, "unit_kg": 20, "tare_kg": 40, "slots": 20}
+  },
+  "L": {
+    "target_kg": 1200,
+    "carrier_mm": [1200, 800],
+    "application": "Ağır malzeme ve palet",
+    "mechanism": "Ağır yük platformu",
+    "chassis": "Yeni ağır yük şasisi",
+    "carrier": "Yükseltilmiş istasyonda Euro palet",
+    "example": {"qty": 8, "unit_kg": 135, "tare_kg": 25, "slots": 8}
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "BITO_43_19031": {
+    "sample_kg": 90,
+    "tare_and_dividers_max_kg": 10,
+    "min_side_and_top_mm": [
+      13.5,
+      17.0,
+      26
+    ],
+    "AKL_kg": 50,
+    "EN13117_kg": 100
+  },
+  "adapter_kg": 6.245,
+  "example_gross_kg": 37.19,
+  "candidate_series_max_kg": 50.0,
+  "target_gross_kg": 100,
+  "scan_vertical_gap_mm": 14.8,
+  "poses": [
+    {
+      "offset_mm": 0,
+      "yaw_deg": 0,
+      "min_pocket_mm": 4.0,
+      "scan_margin_deg": 2.726
+    },
+    {
+      "offset_mm": 2,
+      "yaw_deg": 0.2,
+      "min_pocket_mm": 0.688,
+      "scan_margin_deg": 2.338
+    },
+    {
+      "offset_mm": 3,
+      "yaw_deg": 0.2,
+      "min_pocket_mm": -0.654,
+      "scan_margin_deg": 2.156
+    }
+  ],
+  "empty": {
+    "mass_kg": 59.045,
+    "cg_mm": [
+      -37.76,
+      0.0,
+      166.06
+    ],
+    "accel_m_s2": [
+      0,
+      0
+    ],
+    "front_rear_N": [
+      249.02,
+      330.01
+    ],
+    "FL_FR_RL_RR_N": [
+      124.51,
+      124.51,
+      165.01,
+      165.01
+    ]
+  },
+  "sample": {
+    "mass_kg": 96.235,
+    "cg_mm": [
+      -86.93,
+      0.0,
+      282.05
+    ],
+    "accel_m_s2": [
+      0,
+      0
+    ],
+    "front_rear_N": [
+      319.94,
+      623.81
+    ],
+    "FL_FR_RL_RR_N": [
+      159.97,
+      159.97,
+      311.9,
+      311.9
+    ]
+  },
+  "offset_start": {
+    "mass_kg": 96.235,
+    "cg_mm": [
+      -116.03,
+      29.1,
+      282.05
+    ],
+    "accel_m_s2": [
+      1,
+      -0.5
+    ],
+    "front_rear_N": [
+      218.82,
+      724.92
+    ],
+    "FL_FR_RL_RR_N": [
+      140.03,
+      78.79,
+      393.08,
+      331.84
+    ]
+  },
+  "target_alternate_carrier": {
+    "mass_kg": 159.045,
+    "cg_mm": [
+      -117.76,
+      0.0,
+      354.78
+    ],
+    "accel_m_s2": [
+      0,
+      0
+    ],
+    "front_rear_N": [
+      439.71,
+      1119.99
+    ],
+    "FL_FR_RL_RR_N": [
+      219.85,
+      219.85,
+      560.0,
+      560.0
+    ]
+  },
+  "hub_plus_cap_excess_mm": 5
+}

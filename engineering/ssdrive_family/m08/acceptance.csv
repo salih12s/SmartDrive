@@ -1,0 +1,12 @@
+Kimlik,İnceleme,Gerekli kanıt,Sonuç,Ölçüm,Kayıt,Sorumlu,Tarih
+A01,Saha ve görev kapsamı,Taşıyıcı ölçüleri ve zemin ve trafik risk değerlendirmesi,Açık,,,,
+A02,Tasarım gözden geçirmesi,Üretici verileri ve malzeme ve tolerans ve bağlantı onayı,Açık,,,,
+A03,Şasi ve tabla,Sehim ve gerilme ve kaynak ve yorulma incelemesi,Açık,,,,
+A04,Teker ve yataklar,Yük dağılımı ve gerçek teker kuvvet kayıtları,Açık,,,,
+A05,Kaldırma ve askıda tutma,Burkulma ve fren ve güç kaybı doğrulaması,Açık,,,,
+A06,Elektrik,Koruma koordinasyonu ve BMS ve rejenerasyon ve ısıl kayıtlar,Açık,,,,
+A07,Kart ve sürücüler,Hata enjeksiyonu ve zaman aşımı ve enkoder sırası,Açık,,,,
+A08,Algılama ve bağımsız durdurma,Yetkin ekip tarafından koruyucu alan ve duruş ölçüm raporu,Açık,,,,
+A09,Yerleşim,İstasyon ölçümleri ve kasa tutulması ve yana sapma,Açık,,,,
+A10,Prototip,Seri numarası ve imalat kontrol kaydı ve tartım,Açık,,,,
+A11,Saha kabulü,Yetkili test planına göre imzalı işletim sınırları,Açık,,,,

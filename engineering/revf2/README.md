@@ -43,3 +43,11 @@ V8 tarayıcı ve Isaac Sim gösterimleri kinematiktir. Ayrı V1 Isaac Sim, STM32
 ## Model dosyalarını yenileme
 
 WSL, Windows FreeCAD 1.1 ve Blender 5.3 ile depo kökünde `engineering/revf2/regenerate.sh` çalıştırın. Betik RevF2 CAD, OBJ, GLB, Blender, USD ve stüdyo görselini yeniden yazar. RevF1 STEP dosyasını yalnızca okur. Web modeli için `python3 tools/revf1/prepare_dashboard.py --check` çalıştırabilirsiniz.
+
+## P01 · Ortak istasyon deneyi
+
+`cell.json` üç bağımsız çalışma alanındaki ortak ölçü kaydıdır. `cell.py` RevF2 tanımından iz ve yarıçapı okur. İki taraftaki teker açılarından S–A hareketini yeniden hesaplar. Gövde ölçüleri, görev kimliği, istasyon, 80 g yük, teker örnekleri veya son park konumu geçersizse devir yapılmaz. Fiziksel sürücüye komut göndermez.
+
+`cd ../SSVision && bash tools/run.sh line` komutu SSDrive kökünden ortak ROS 2 deneyi için çalıştırılabilir. Taşımada 7,60 m yüklü yol izlendi. SSArm tarafında parçanın kayması ve yerleştirme konumu simüle edildi. İki SSVision aynı parçayı sırayla inceledi. Parçanın C istasyonuna geçişi veri olarak temsil edildi. Arayüz yalnızca sanal deney içindir.
+
+SLAM üst menzili `revf_sensors.xacro` ile aynı 10 m sınırını kullanır. Değişiklik sonrası `python3 -m pytest -q tests/navigation` ile sınır ve taşıma testleri çalıştırılabilir. Xacro bileşenleri değiştiğinde eski `build/v2/install` kopyasını kullanmadan önce `tools/v2/run.sh` derlemesini güncelle.

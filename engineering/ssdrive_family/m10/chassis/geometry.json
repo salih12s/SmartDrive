@@ -1,0 +1,86 @@
+[
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 0,
+    "angle_deg": 0,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 0,
+    "angle_deg": -10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 0,
+    "angle_deg": 10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 55,
+    "angle_deg": 0,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 55,
+    "angle_deg": -10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 107,
+    "stroke_mm": 55,
+    "angle_deg": 10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 0,
+    "angle_deg": 0,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 0,
+    "angle_deg": -10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 0,
+    "angle_deg": 10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 55,
+    "angle_deg": 0,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 55,
+    "angle_deg": -10.89,
+    "parts": 117,
+    "interferences": 0
+  },
+  {
+    "diameter_mm": 138,
+    "stroke_mm": 55,
+    "angle_deg": 10.89,
+    "parts": 117,
+    "interferences": 0
+  }
+]

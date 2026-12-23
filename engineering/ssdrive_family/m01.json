@@ -1,0 +1,15 @@
+{
+  "chassis_mm": [900, 460, 190],
+  "wheelbase_mm": 540,
+  "track_mm": 380,
+  "wheel_diameter_mm": 140,
+  "wheel_width_mm": 44,
+  "platform_mm": [640, 400],
+  "lowered_top_mm": 225,
+  "stroke_mm": 55,
+  "rack_foot_mm": 40,
+  "rack_underside_mm": 250,
+  "rack_top_thickness_mm": 30,
+  "station_distance_mm": 6000,
+  "gross_cases_kg": [40, 250, 440, 500, 520]
+}

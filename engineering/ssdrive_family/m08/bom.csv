@@ -1,0 +1,52 @@
+Kod,Ad,Adet,Ölçü mm,Toplam kg,Durum
+Rail,Boyuna taşıyıcı,2,780 × 30 × 52,5.7,Ön yerleşim ve kütle tahmini
+Beam,Enine taşıyıcı,2,36 × 268 × 110,3.2,Ön yerleşim ve kütle tahmini
+Tray,Hücre tablası,2,158 × 268 × 4,1.16,Ön yerleşim ve kütle tahmini
+Cell,LF32 ölçü referansı,16,149.1 × 27.1 × 94.8,11.68,Ön yerleşim ve kütle tahmini
+Clamp,Yan tutucu,4,158 × 14 × 116,1.44,Ön yerleşim ve kütle tahmini
+Terminals,Terminal alanı,2,150 × 232 × 16,0,Ayrılmış boşluk
+Cheek,Kaldırma kirişi yan plakası,2,92 × 12 × 104,1.8,Ön yerleşim ve kütle tahmini
+Bearing,Yatak hacmi,4,Ø44 × 32,0.92,Ön yerleşim ve kütle tahmini
+LiftGear,Açısal aktarma hacmi,1,86 × 80 × 44,1.65,Ön yerleşim ve kütle tahmini
+Sill,Alt kaldırma kirişi,1,92 × 268 × 16,3.1,Ön yerleşim ve kütle tahmini
+Flange,Burç flanşı,4,Ø42 × 6,0.36,Ön yerleşim ve kütle tahmini
+Angle,Yan konsol,2,184 × 20 × 45,0.3,Ön yerleşim ve kütle tahmini
+Support,Kapak desteği,4,Ø14 × 28,0.16,Ön yerleşim ve kütle tahmini
+SideShelf,Yan raf,2,330 × 54 × 6,0.56,Ön yerleşim ve kütle tahmini
+Power,Güç kanalı,1,700 × 18 × 18,0,Ayrılmış boşluk
+Signal,Sinyal kanalı,1,700 × 18 × 18,0,Ayrılmış boşluk
+Branch,Yan geçiş,4,16 × 122 × 12,0,Ayrılmış boşluk
+Feed,Düşey kablo geçişi,8,Ø16 × 12 / Ø16 × 18,0,Ayrılmış boşluk
+MCU,STM32 kutusu,1,38 × 100 × 90,0.2,Ön yerleşim ve kütle tahmini
+IPC,ROS bilgisayar kutusu,1,38 × 100 × 90,0.42,Ön yerleşim ve kütle tahmini
+Driver,Tahrik sürücüsü,4,36 × 54 × 90,1.4,Ön yerleşim ve kütle tahmini
+BMS,Batarya yönetimi,1,44 × 78 × 80,0.38,Ön yerleşim ve kütle tahmini
+DCDC,Yardımcı besleme,1,44 × 78 × 80,0.5,Ön yerleşim ve kütle tahmini
+IO,Giriş çıkış modülü,1,44 × 78 × 80,0.45,Ön yerleşim ve kütle tahmini
+Marker,İstasyon algılayıcı,1,44 × 78 × 80,0.1,Ön yerleşim ve kütle tahmini
+Fuse,Dağıtım ve koruma,1,146 × 44 × 86,0.8,Ön yerleşim ve kütle tahmini
+LiftCtrl,Kaldırma sürücüsü,1,146 × 44 × 86,0.55,Ön yerleşim ve kütle tahmini
+Mount,Sensör tablası,2,58 × 250 × 6,0.32,Ön yerleşim ve kütle tahmini
+Scan,Navigasyon tarayıcısı,2,50 × 50 × 70,0.26,Ön yerleşim ve kütle tahmini
+Cover,Üst kapak,1,810 × 346 × 4,2.95,Ön yerleşim ve kütle tahmini
+Rim,Çevre tamponu,1,900 × 460 × 16,4.6,Ön yerleşim ve kütle tahmini
+Wheel,Teker,4,Ø140 × 44,8,Ön yerleşim ve kütle tahmini
+Gear,Redüktör,4,60 × 44 × 60,5.2,Ön yerleşim ve kütle tahmini
+Motor,Tahrik motoru,4,60 × 82 × 60,7.2,Ön yerleşim ve kütle tahmini
+Shaft,Mil,4,Ø22 × 38,0.56,Ön yerleşim ve kütle tahmini
+Truck,Motor tablası,4,66 × 126 × 10,1.32,Ön yerleşim ve kütle tahmini
+Pad,Elastomer hacmi,4,60 × 84 × 40,1.04,Ön yerleşim ve kütle tahmini
+Bridge,Üst bağlantı plakası,1,780 × 320 × 8,5.1,Ön yerleşim ve kütle tahmini
+LiftDrive,Kaldırma tahriki,1,60 × 80 × 60,2.1,Ön yerleşim ve kütle tahmini
+ScrewCase,Vidalı mil gövdesi,1,Ø68 × 96,1.65,Ön yerleşim ve kütle tahmini
+Ram,İtici,1,Ø34 × 108,0.78,Ön yerleşim ve kütle tahmini
+Bushing,Kılavuz burç,4,Ø28 × 78,0.72,Ön yerleşim ve kütle tahmini
+Rod,Kılavuz mil,4,Ø20 × 126,1.24,Ön yerleşim ve kütle tahmini
+Deck,Hareketli tabla,1,640 × 400 × 20,13.824,Ön yerleşim ve kütle tahmini
+Grip,Kaymaz kaplama,1,622 × 382 × 4,1.05,Ön yerleşim ve kütle tahmini
+STP,Bağımsız durdurma sistemi,1,,,Seçim ve yerleşim açık
+ZPOS,Strok ve sınır ölçümü,1,,,Seçim ve yerleşim açık
+LOAD,Yük ve varlık algısı,1,,,Seçim ve yerleşim açık
+WIRE,Kablo ve konektör seti,1,,,Seçim ve yerleşim açık
+FIX,Bağlantı ve muhafaza detayları,1,,,Seçim ve yerleşim açık
+HOLD,Yük tutma freni,1,,,Seçim ve yerleşim açık

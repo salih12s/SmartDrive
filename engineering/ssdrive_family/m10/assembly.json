@@ -1,0 +1,149 @@
+[
+  {
+    "angle_deg": 0,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 40.0,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 0,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 40.0,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 0,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 40.0,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 5,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 5,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 5,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -5,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -5,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -5,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 35.5244,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 9.09,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 9.09,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 9.09,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -9.09,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -9.09,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -9.09,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 30.4153,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 10.89,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 10.89,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  },
+  {
+    "angle_deg": 10.89,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -10.89,
+    "stroke_mm": 0,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -10.89,
+    "stroke_mm": 25,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  },
+  {
+    "angle_deg": -10.89,
+    "stroke_mm": 55,
+    "solids": 122,
+    "min_tire_leg_mm": 27.7609,
+    "interferences": 0
+  }
+]

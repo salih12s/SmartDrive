@@ -4,6 +4,8 @@ RevF2 has two front and two rear drive wheels, rounded red bodywork and a gold l
 
 [FreeCAD](engineering/revf2/SSDrive_RevF2.FCStd) · [STEP](engineering/revf2/SSDrive_RevF2.step) · [Blender](engineering/revf2/SSDrive_RevF2.blend) · [GLB](mission-control/web/public/models/revf2.glb) · [Tasarım ve Gazebo testi](engineering/revf2/README.md)
 
+The [SSDrive S, M and L design study](engineering/ssdrive_family/README.md) sets gross load targets of 100, 500 and 1,200 kg. S builds on RevF2. M and L have separate chassis concepts. The [offline comparison](engineering/ssdrive_family/index.html) includes the three CAD models. The [Rev C mechanical review](engineering/ssdrive_family/SSDrive_RevC.pdf) adds eleven dimensioned sheets for the three variants. The [interactive Rev B assembly](engineering/ssdrive_family/m04/viewer.html) shows the internal layout and lift travel. The [M pilot report](engineering/ssdrive_family/M03-M08.md) covers the simulation results, control software and preliminary drawings. Physical load ratings remain unverified.
+
 ![SSDrive RevF2 with enclosed wheels and a rounded cargo deck](docs/learning/figures/revf2/SSDrive.png)
 
 ## SmartDrive project and RevF1 compatibility

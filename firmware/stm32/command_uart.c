@@ -9,7 +9,7 @@ static bool read_rpm(const char **text, int16_t *result)
     if (negative || *cursor == '+') {
         ++cursor;
     }
-    if (*cursor < '0' || *cursor > '9') {
+    if (*cursor < '0' || *cursor > '9') {   
         return false;
     }
     int value = 0;

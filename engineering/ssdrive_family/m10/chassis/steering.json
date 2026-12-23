@@ -1,0 +1,149 @@
+{
+  "data_sheet": "https://www.harmonicdrive.net/_hd/content/documents/CSG-CSF_GearUnits.pdf",
+  "factor": 1.5,
+  "cases": {
+    "flat": {
+      "max_Nm": 1.891958227e-11,
+      "time_s": 14.988,
+      "pivot": "front",
+      "max_rms_Nm": 1.0111112233114467e-11,
+      "max_rad_s": 4.268866600000007e-14,
+      "peak_output_W": 7.269568435863608e-25
+    },
+    "flat_offset": {
+      "max_Nm": 8.655863127e-06,
+      "time_s": 5.179,
+      "pivot": "rear",
+      "max_rms_Nm": 5.7100460903715295e-06,
+      "max_rad_s": 3.950375824999999e-09,
+      "peak_output_W": 8.366791515104591e-15
+    },
+    "rise": {
+      "max_Nm": 3.004592301e-05,
+      "time_s": 0.002,
+      "pivot": "front",
+      "max_rms_Nm": 1.2831691885081756e-06,
+      "max_rad_s": 2.685935000000212e-10,
+      "peak_output_W": 8.07013962198707e-15
+    },
+    "rise_reduced": {
+      "max_Nm": 0.0001120183055,
+      "time_s": 19.693,
+      "pivot": "rear",
+      "max_rms_Nm": 7.110930004705166e-05,
+      "max_rad_s": 1.6231789999999966e-09,
+      "peak_output_W": 1.1415277655954028e-13
+    },
+    "rise_tight": {
+      "max_Nm": 8.370084988e-05,
+      "time_s": 19.693,
+      "pivot": "rear",
+      "max_rms_Nm": 5.3069849212670897e-05,
+      "max_rad_s": 1.2177750000000372e-09,
+      "peak_output_W": 6.401173430008746e-14
+    },
+    "fall_tight": {
+      "max_Nm": 8.810164948e-05,
+      "time_s": 19.688,
+      "pivot": "rear",
+      "max_rms_Nm": 5.328199871725803e-05,
+      "max_rad_s": 1.1890199999998458e-09,
+      "peak_output_W": 8.475675415779572e-14
+    },
+    "rise_offset": {
+      "max_Nm": 0.0002257097309,
+      "time_s": 19.693,
+      "pivot": "rear",
+      "max_rms_Nm": 0.00014331622830800927,
+      "max_rad_s": 3.2449684999998728e-09,
+      "peak_output_W": 6.581683056217458e-13
+    },
+    "fall_offset": {
+      "max_Nm": 0.0002334007489,
+      "time_s": 19.688,
+      "pivot": "rear",
+      "max_rms_Nm": 0.00014038619273955058,
+      "max_rad_s": 3.1736249999979506e-09,
+      "peak_output_W": 6.038117521900107e-13
+    },
+    "left": {
+      "max_Nm": 52.19391937,
+      "time_s": 4.095,
+      "pivot": "front",
+      "max_rms_Nm": 9.829393104323092,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.1771707385919057
+    },
+    "left_slow": {
+      "max_Nm": 53.2093028,
+      "time_s": 4.122,
+      "pivot": "front",
+      "max_rms_Nm": 8.830029291729284,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.1771707385919057
+    },
+    "left_soft": {
+      "max_Nm": 47.21967663,
+      "time_s": 4.082,
+      "pivot": "front",
+      "max_rms_Nm": 8.555023322555186,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.1771707366095665
+    },
+    "right_offset": {
+      "max_Nm": 57.03603914,
+      "time_s": 4.127,
+      "pivot": "front",
+      "max_rms_Nm": 14.435718422012965,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.1771707346272278
+    },
+    "left_rigid": {
+      "max_Nm": 60.95286519,
+      "time_s": 28.337,
+      "pivot": "front",
+      "max_rms_Nm": 53.36111315365389,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.8347824485830713
+    },
+    "right_slow": {
+      "max_Nm": 59.75173383,
+      "time_s": 4.146,
+      "pivot": "front",
+      "max_rms_Nm": 14.071160552074105,
+      "max_rad_s": 0.1982798149999937,
+      "peak_output_W": 3.1771707346272278
+    }
+  },
+  "peak_design_Nm": 91.42929778499999,
+  "rms_design_Nm": 80.04166973048083,
+  "input_rpm": 189.34327603557318,
+  "input_Nm_75pct": 1.2190573037999999,
+  "actuator_margin_Nm": -1.4292977849999886,
+  "candidates": [
+    {
+      "part": "CSG-25-100-2UH",
+      "outside_mm": 107,
+      "length_mm": 52,
+      "rated_Nm_at_2000rpm": 87,
+      "repeated_peak_Nm": 204,
+      "reserve_radial_side_mm": 4.0,
+      "reserve_axial_remaining_mm": 42,
+      "rated_minus_peak_Nm": -4.429297784999989,
+      "rated_minus_rms_Nm": 6.958330269519166,
+      "repeated_minus_peak_Nm": 112.57070221500001
+    },
+    {
+      "part": "CSG-32-100-2UH",
+      "outside_mm": 138,
+      "length_mm": 62,
+      "rated_Nm_at_2000rpm": 178,
+      "repeated_peak_Nm": 433,
+      "reserve_radial_side_mm": -11.5,
+      "reserve_axial_remaining_mm": 32,
+      "rated_minus_peak_Nm": 86.57070221500001,
+      "rated_minus_rms_Nm": 97.95833026951917,
+      "repeated_minus_peak_Nm": 341.570702215
+    }
+  ]
+}

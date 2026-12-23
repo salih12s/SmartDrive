@@ -1,0 +1,1492 @@
+{
+  "assumed_inertias_kgm2": [
+    176.86071439444441,
+    155.08082106111112
+  ],
+  "cg_m": 0.7873972222222221,
+  "cases": [
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        1170.1696032545897,
+        1412.1867995292353,
+        2104.772985445674,
+        2346.7901817203197
+      ],
+      "static_factored_N": 3520.1852725804792,
+      "dynamic_factored_N": 3600.5109143495974,
+      "min_N": 1143.740958804709,
+      "peak_compression_mm": 23.954019328091167,
+      "peak_tilt_deg": 0.7999724497795366,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        1170.1696032545897,
+        1412.1867995292353,
+        2104.772985445674,
+        2346.7901817203197
+      ],
+      "static_factored_N": 3520.1852725804792,
+      "dynamic_factored_N": 3653.978369716726,
+      "min_N": 1154.75571955401,
+      "peak_compression_mm": 24.170806826805897,
+      "peak_tilt_deg": 0.7830167696501953,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        1170.1696032545897,
+        1412.1867995292353,
+        2104.772985445674,
+        2346.7901817203197
+      ],
+      "static_factored_N": 3520.1852725804792,
+      "dynamic_factored_N": 3680.8365561187147,
+      "min_N": 1117.3123143548278,
+      "peak_compression_mm": 24.440136838979143,
+      "peak_tilt_deg": 0.8412008118343391,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        1170.1696032545897,
+        1412.1867995292353,
+        2104.772985445674,
+        2346.7901817203197
+      ],
+      "static_factored_N": 3520.1852725804792,
+      "dynamic_factored_N": 3787.7714668529725,
+      "min_N": 1139.3418358534302,
+      "peak_compression_mm": 24.873711836408596,
+      "peak_tilt_deg": 0.8047482737205524,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        855.337278758683,
+        1481.037494826175,
+        2035.9222901487346,
+        2661.622506216226
+      ],
+      "static_factored_N": 3992.433759324339,
+      "dynamic_factored_N": 4072.759401093457,
+      "min_N": 828.9086343088026,
+      "peak_compression_mm": 27.102342573050233,
+      "peak_tilt_deg": 1.319960879631332,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        855.337278758683,
+        1481.037494826175,
+        2035.9222901487346,
+        2661.622506216226
+      ],
+      "static_factored_N": 3992.433759324339,
+      "dynamic_factored_N": 4126.226856460586,
+      "min_N": 839.9233950581032,
+      "peak_compression_mm": 27.319130071764963,
+      "peak_tilt_deg": 1.295964464968337,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        855.337278758683,
+        1481.037494826175,
+        2035.9222901487346,
+        2661.622506216226
+      ],
+      "static_factored_N": 3992.433759324339,
+      "dynamic_factored_N": 4153.0850428625745,
+      "min_N": 802.4799898589214,
+      "peak_compression_mm": 27.588460083938205,
+      "peak_tilt_deg": 1.3742426779691732,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        855.337278758683,
+        1481.037494826175,
+        2035.9222901487346,
+        2661.622506216226
+      ],
+      "static_factored_N": 3992.433759324339,
+      "dynamic_factored_N": 4260.019953596832,
+      "min_N": 824.5095113575239,
+      "peak_compression_mm": 28.022035081367658,
+      "peak_tilt_deg": 1.3253955226826077,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        540.504954262777,
+        1549.8881901231143,
+        1967.071594851795,
+        2976.454830712132
+      ],
+      "static_factored_N": 4464.682246068198,
+      "dynamic_factored_N": 4545.007887837316,
+      "min_N": 514.0763098128962,
+      "peak_compression_mm": 30.250665818009296,
+      "peak_tilt_deg": 1.891050505599357,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        540.504954262777,
+        1549.8881901231143,
+        1967.071594851795,
+        2976.454830712132
+      ],
+      "static_factored_N": 4464.682246068198,
+      "dynamic_factored_N": 4598.475343204445,
+      "min_N": 525.091070562197,
+      "peak_compression_mm": 30.467453316724026,
+      "peak_tilt_deg": 1.8647670055074488,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        540.504954262777,
+        1549.8881901231143,
+        1967.071594851795,
+        2976.454830712132
+      ],
+      "static_factored_N": 4464.682246068198,
+      "dynamic_factored_N": 4625.333529606434,
+      "min_N": 487.64766536301534,
+      "peak_compression_mm": 30.736783328897275,
+      "peak_tilt_deg": 1.9495921547915338,
+      "time_of_peak_s": 0.296,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 100,
+      "diagonal_N_mm": 100,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 2545.5844122715707,
+      "initial_N": [
+        540.504954262777,
+        1549.8881901231143,
+        1967.071594851795,
+        2976.454830712132
+      ],
+      "static_factored_N": 4464.682246068198,
+      "dynamic_factored_N": 4732.268440340691,
+      "min_N": 509.67718686161766,
+      "peak_compression_mm": 31.170358326326724,
+      "peak_tilt_deg": 1.8966156324083565,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 12.258312499999999,
+      "crate_delta_mm": 0.367749375
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3564.989766523893,
+      "min_N": 1169.4315995399513,
+      "peak_compression_mm": 11.861494662632172,
+      "peak_tilt_deg": 0.38519674155411515,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3655.6232907429708,
+      "min_N": 1183.95516412677,
+      "peak_compression_mm": 12.085664235022481,
+      "peak_tilt_deg": 0.3716068833709924,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3684.5652905581737,
+      "min_N": 1118.8462424314018,
+      "peak_compression_mm": 12.2382751836323,
+      "peak_tilt_deg": 0.4322802507180087,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3865.83233899633,
+      "min_N": 1147.893371605039,
+      "peak_compression_mm": 12.686614328412917,
+      "peak_tilt_deg": 0.39855183301824876,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 3960.6141981274486,
+      "min_N": 905.6819784709145,
+      "peak_compression_mm": 13.180242767977358,
+      "peak_tilt_deg": 0.5940449946907997,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4051.2477223465266,
+      "min_N": 920.2055430577332,
+      "peak_compression_mm": 13.404412340367665,
+      "peak_tilt_deg": 0.574124634698165,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4080.1897221617287,
+      "min_N": 855.0966213623649,
+      "peak_compression_mm": 13.557023288977485,
+      "peak_tilt_deg": 0.6520426793590142,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4261.456770599885,
+      "min_N": 884.1437505360021,
+      "peak_compression_mm": 14.005362433758101,
+      "peak_tilt_deg": 0.6091995929657666,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4356.238629731003,
+      "min_N": 641.9323574018778,
+      "peak_compression_mm": 14.498990873322539,
+      "peak_tilt_deg": 0.8179272969422641,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4446.872153950082,
+      "min_N": 656.4559219886963,
+      "peak_compression_mm": 14.723160445712848,
+      "peak_tilt_deg": 0.7954713986535886,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4475.814153765285,
+      "min_N": 591.347000293328,
+      "peak_compression_mm": 14.875771394322669,
+      "peak_tilt_deg": 0.8803673976342432,
+      "time_of_peak_s": 0.292,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4657.081202203441,
+      "min_N": 620.3941294669653,
+      "peak_compression_mm": 15.324110539103284,
+      "peak_tilt_deg": 0.8337159880222914,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        1239.6717652144082,
+        1404.6856644783322,
+        2112.274120496577,
+        2277.2880197605014
+      ],
+      "static_factored_N": 3415.9320296407523,
+      "dynamic_factored_N": 3591.0015653891614,
+      "min_N": 1140.4868101805184,
+      "peak_compression_mm": 5.977157782592677,
+      "peak_tilt_deg": 0.20678539367191198,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        1239.6717652144082,
+        1404.6856644783322,
+        2112.274120496577,
+        2277.2880197605014
+      ],
+      "static_factored_N": 3415.9320296407523,
+      "dynamic_factored_N": 3738.5959418137777,
+      "min_N": 1160.6111506332752,
+      "peak_compression_mm": 6.181991492940497,
+      "peak_tilt_deg": 0.19745778183451757,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        1239.6717652144082,
+        1404.6856644783322,
+        2112.274120496577,
+        2277.2880197605014
+      ],
+      "static_factored_N": 3415.9320296407523,
+      "dynamic_factored_N": 3766.0711011375724,
+      "min_N": 1041.301855146628,
+      "peak_compression_mm": 6.261095515784101,
+      "peak_tilt_deg": 0.2625028777175562,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        1239.6717652144082,
+        1404.6856644783322,
+        2112.274120496577,
+        2277.2880197605014
+      ],
+      "static_factored_N": 3415.9320296407523,
+      "dynamic_factored_N": 4061.259853986804,
+      "min_N": 1081.5505360521418,
+      "peak_compression_mm": 6.670762936479739,
+      "peak_tilt_deg": 0.23777936600369876,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        994.0373341922597,
+        1420.65673980841,
+        2096.303045166499,
+        2522.92245078265
+      ],
+      "static_factored_N": 3784.383676173975,
+      "dynamic_factored_N": 3959.453211922385,
+      "min_N": 894.8523791583697,
+      "peak_compression_mm": 6.591243860148048,
+      "peak_tilt_deg": 0.3067941778845397,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        994.0373341922597,
+        1420.65673980841,
+        2096.303045166499,
+        2522.92245078265
+      ],
+      "static_factored_N": 3784.383676173975,
+      "dynamic_factored_N": 4107.047588347001,
+      "min_N": 914.9767196111263,
+      "peak_compression_mm": 6.796077570495869,
+      "peak_tilt_deg": 0.29504636259187045,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        994.0373341922597,
+        1420.65673980841,
+        2096.303045166499,
+        2522.92245078265
+      ],
+      "static_factored_N": 3784.383676173975,
+      "dynamic_factored_N": 4134.522747670794,
+      "min_N": 795.6674241244793,
+      "peak_compression_mm": 6.875181593339472,
+      "peak_tilt_deg": 0.36756047332429165,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        994.0373341922597,
+        1420.65673980841,
+        2096.303045166499,
+        2522.92245078265
+      ],
+      "static_factored_N": 3784.383676173975,
+      "dynamic_factored_N": 4429.711500520027,
+      "min_N": 835.9161050299933,
+      "peak_compression_mm": 7.28484901403511,
+      "peak_tilt_deg": 0.3409977444347699,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        748.4029031701112,
+        1436.627815138488,
+        2080.3319698364216,
+        2768.556881804798
+      ],
+      "static_factored_N": 4152.8353227071975,
+      "dynamic_factored_N": 4327.904858455608,
+      "min_N": 649.2179481362211,
+      "peak_compression_mm": 7.20532993770342,
+      "peak_tilt_deg": 0.41026251256702034,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        748.4029031701112,
+        1436.627815138488,
+        2080.3319698364216,
+        2768.556881804798
+      ],
+      "static_factored_N": 4152.8353227071975,
+      "dynamic_factored_N": 4475.499234880223,
+      "min_N": 669.342288588978,
+      "peak_compression_mm": 7.410163648051239,
+      "peak_tilt_deg": 0.3975048984477082,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        748.4029031701112,
+        1436.627815138488,
+        2080.3319698364216,
+        2768.556881804798
+      ],
+      "static_factored_N": 4152.8353227071975,
+      "dynamic_factored_N": 4502.974394204018,
+      "min_N": 550.0329931023308,
+      "peak_compression_mm": 7.489267670894844,
+      "peak_tilt_deg": 0.4734173228375555,
+      "time_of_peak_s": 0.2905,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    },
+    {
+      "stiffness_N_mm": 400,
+      "diagonal_N_mm": 400,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 5091.168824543141,
+      "initial_N": [
+        748.4029031701112,
+        1436.627815138488,
+        2080.3319698364216,
+        2768.556881804798
+      ],
+      "static_factored_N": 4152.8353227071975,
+      "dynamic_factored_N": 4798.16314705325,
+      "min_N": 590.2816740078447,
+      "peak_compression_mm": 7.898935091590483,
+      "peak_tilt_deg": 0.4459689041354545,
+      "time_of_peak_s": 0.248,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 3.0645781249999997,
+      "crate_delta_mm": 0.09193734375
+    }
+  ],
+  "linked": [
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3525.6701558202594,
+      "min_N": 1169.4315995399513,
+      "peak_compression_mm": 11.861494662632172,
+      "peak_tilt_deg": 0.38519674155411515,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3602.478136100829,
+      "min_N": 1181.0537386146193,
+      "peak_compression_mm": 12.085664235022481,
+      "peak_tilt_deg": 0.3716068833709924,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3605.9260691509044,
+      "min_N": 1118.8462424314018,
+      "peak_compression_mm": 12.2382751836323,
+      "peak_tilt_deg": 0.4322802507180087,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        0,
+        0.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        1220.0169566485006,
+        1404.6081577190737,
+        2112.3516272558354,
+        2296.9428283264087
+      ],
+      "static_factored_N": 3445.414242489613,
+      "dynamic_factored_N": 3759.5420297120445,
+      "min_N": 1142.090520580738,
+      "peak_compression_mm": 12.686614328412917,
+      "peak_tilt_deg": 0.39855183301824876,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 3921.294587423814,
+      "min_N": 905.6819784709145,
+      "peak_compression_mm": 13.180242767977358,
+      "peak_tilt_deg": 0.5940449946907997,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 3998.1025677043835,
+      "min_N": 917.3041175455822,
+      "peak_compression_mm": 13.404412340367665,
+      "peak_tilt_deg": 0.574124634698165,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4001.55050075446,
+      "min_N": 855.0966213623649,
+      "peak_compression_mm": 13.557023288977485,
+      "peak_tilt_deg": 0.6520426793590142,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": true,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4155.1664613156,
+      "min_N": 878.3408995117011,
+      "peak_compression_mm": 14.005362433758101,
+      "peak_tilt_deg": 0.6091995929657666,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4316.919019027369,
+      "min_N": 641.9323574018778,
+      "peak_compression_mm": 14.498990873322539,
+      "peak_tilt_deg": 0.8179272969422641,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 1.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4393.726999307939,
+      "min_N": 653.5544964765455,
+      "peak_compression_mm": 14.723160445712848,
+      "peak_tilt_deg": 0.7954713986535886,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.25,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4397.174932358015,
+      "min_N": 591.347000293328,
+      "peak_compression_mm": 14.875771394322669,
+      "peak_tilt_deg": 0.8803673976342432,
+      "time_of_peak_s": 0.725,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 40,
+      "offset_mm": [
+        80,
+        40.0
+      ],
+      "height_mm": 2.0,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        692.517714510427,
+        1462.393850239716,
+        2054.5659347351934,
+        2824.4420704644826
+      ],
+      "static_factored_N": 4236.6631056967235,
+      "dynamic_factored_N": 4550.790892919155,
+      "min_N": 614.5912784426642,
+      "peak_compression_mm": 15.324110539103284,
+      "peak_tilt_deg": 0.8337159880222914,
+      "time_of_peak_s": 0.246,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    }
+  ],
+  "convergence": [
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.001,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4261.424870900385,
+      "min_N": 884.1459586593057,
+      "peak_compression_mm": 14.005364636283483,
+      "peak_tilt_deg": 0.6091984063979965,
+      "time_of_peak_s": 0.25,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.0005,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4261.456770599885,
+      "min_N": 884.1437505360021,
+      "peak_compression_mm": 14.005362433758101,
+      "peak_tilt_deg": 0.6091995929657666,
+      "time_of_peak_s": 0.2495,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    },
+    {
+      "stiffness_N_mm": 200,
+      "diagonal_N_mm": 200,
+      "offset_mm": [
+        40,
+        20.0
+      ],
+      "height_mm": 2,
+      "speed_m_s": 0.5,
+      "span_m": 0.08,
+      "dt_s": 0.00025,
+      "damping_Ns_m": 3600.0,
+      "initial_N": [
+        956.2673355794637,
+        1433.501003979395,
+        2083.4587809955146,
+        2560.6924493954457
+      ],
+      "static_factored_N": 3841.0386740931685,
+      "dynamic_factored_N": 4261.459030520118,
+      "min_N": 884.1428627732707,
+      "peak_compression_mm": 14.005361883639791,
+      "peak_tilt_deg": 0.609200012176387,
+      "time_of_peak_s": 0.24975,
+      "contact_retained": true,
+      "below_reference": false,
+      "empty_to_gross_sag_mm": 6.129156249999999,
+      "crate_delta_mm": 0.1838746875
+    }
+  ]
+}

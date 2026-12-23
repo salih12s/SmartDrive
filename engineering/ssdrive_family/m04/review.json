@@ -1,0 +1,126 @@
+{
+  "shaft": {
+    "diameter_mm": 22,
+    "arm_mm": 44.0,
+    "bending_mpa": 107.66600053351002,
+    "torsion_mpa": 12.12835998902803,
+    "von_mises_mpa": 109.6962124184429
+  },
+  "sensor": {
+    "box_limited_half_angle_deg": 67.47943439710312,
+    "side_gap_deg": 45.04113120579376
+  },
+  "variants": {
+    "S_scan_margin_10mm_deg": 0.9093804491991477,
+    "L_side_2deg_15mm_mm": 6.704293831372908,
+    "L_outer_contact_15mm_mm": 30.0
+  },
+  "mass": {
+    "item_kg": 94.744,
+    "body_reserve_kg": 22.150000000000006,
+    "deck_reserve_kg": 3.1060000000000016
+  },
+  "normal": {
+    "kg": 620.0,
+    "cg_mm": [
+      -0.6451290322580648,
+      0.3997580645161285,
+      456.2776677419355
+    ],
+    "centre_mm": [
+      -0.6451290322580648,
+      0.3997580645161285
+    ],
+    "wheel_n": [
+      1519.5969682258526,
+      1513.2007097982212,
+      1526.8607902017789,
+      1520.464531774147
+    ],
+    "four_contacts": true,
+    "margin_mm": 189.6002419354839
+  },
+  "shifted": {
+    "kg": 620.0,
+    "cg_mm": [
+      58.70970967741936,
+      30.077177419354843,
+      604.664764516129
+    ],
+    "centre_mm": [
+      58.70970967741936,
+      30.077177419354843
+    ],
+    "wheel_n": [
+      2091.1736446391083,
+      1609.9290704220027,
+      1430.132429577997,
+      948.8878553608918
+    ],
+    "four_contacts": true,
+    "margin_mm": 159.92282258064517
+  },
+  "sweep": {
+    "cases": 108,
+    "min_n": 470.53260602197406,
+    "max_n": 2557.960542150865,
+    "min_margin_mm": 135.43575979224647,
+    "min_spring_n_mm_from_unloaded": 639.4901355377162,
+    "equal_drive_friction_required": 0.4631268492212964
+  },
+  "clearances": {
+    "bush_engagement_mm": 60.0,
+    "ram_engagement_mm": 38.0,
+    "ram_bottom_mm": 3.0,
+    "cell_gap_mm": 1.8999999999999986,
+    "cell_terminal_mm": 1.1999999999999886,
+    "cell_to_clamp_mm": 4.950000000000003,
+    "deck_to_cover_mm": 11.0,
+    "branch_to_cover_mm": 7.0
+  },
+  "rails": {
+    "load_n": 3824.5935,
+    "span_mm": 540.0,
+    "i_mm4": 156848.0,
+    "stress_mpa": 85.58810558630012,
+    "deflection_mm": 0.3809140962906763
+  },
+  "sill": {
+    "load_n": 7649.187,
+    "span_mm": 256,
+    "i_mm4": 31402.666666666668,
+    "stress_mpa": 124.7150054347826,
+    "deflection_mm": 0.40542274782608695
+  },
+  "deck": {
+    "deflection_mm": 0.839225088,
+    "stress_mpa": 22.947560999999997
+  },
+  "floor_sensitivity_mm": 21.922775567883264,
+  "actuator": {
+    "screw_euler_n": 51447.45167694192,
+    "screw_stress_mpa": 38.0439350526333,
+    "screw_design_nm": 8.695756583459039,
+    "offset_moment_nm": 403.4813829804889,
+    "equivalent_guide_couple_n": 6724.6897163414815
+  },
+  "drive": {
+    "comparison_nm": {
+      "turn": 16.90475,
+      "turn_mid": 18.48831,
+      "turn_fast": 19.47803
+    },
+    "hold_per_wheel_nm": 9.273558631087093,
+    "turn_peak_nm": 16.90475,
+    "turn_with_factor_nm": 25.357125,
+    "assumed_limit_nm": 27.056340325622205,
+    "turn_with_factor_within_limit": true,
+    "equivalent_rated_w": 234.29928710634732
+  },
+  "battery": {
+    "nominal_wh": 1638.4,
+    "usable_wh": 1310.7200000000003,
+    "drive_bus_w": 1300.0,
+    "drive_bus_a_at_nominal": 25.390625
+  }
+}

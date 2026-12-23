@@ -1,0 +1,30 @@
+{
+  "0": {
+    "solids": 114,
+    "gap_mm": 25.0,
+    "interferences": 0,
+    "rack_profiles_kg": 26.724,
+    "contact_slats": 0
+  },
+  "25": {
+    "solids": 114,
+    "gap_mm": 0.0,
+    "interferences": 0,
+    "rack_profiles_kg": 26.724,
+    "contact_slats": 7
+  },
+  "27.5": {
+    "solids": 114,
+    "gap_mm": 0.0,
+    "interferences": 0,
+    "rack_profiles_kg": 26.724,
+    "contact_slats": 7
+  },
+  "55": {
+    "solids": 114,
+    "gap_mm": 0.0,
+    "interferences": 0,
+    "rack_profiles_kg": 26.724,
+    "contact_slats": 7
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "solids": 118,
+  "rack": 19,
+  "cases": [
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        -4,
+        -4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 10.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 6.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 25,
+      "wheels_mm": [
+        -4,
+        -4,
+        -4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 10.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 36.0
+    },
+    {
+      "stroke_mm": 25,
+      "wheels_mm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 6.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 36.0
+    },
+    {
+      "stroke_mm": 25,
+      "wheels_mm": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 36.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        -4,
+        -4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 10.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 6.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        -4,
+        -4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        -4,
+        4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        -4,
+        4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        4,
+        -4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        4,
+        -4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        4,
+        4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        -4,
+        4,
+        4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        -4,
+        -4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        -4,
+        -4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        -4,
+        4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        -4,
+        4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        4,
+        -4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        4,
+        -4,
+        4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 0,
+      "wheels_mm": [
+        4,
+        4,
+        4,
+        -4
+      ],
+      "slats": 0,
+      "grip_gap_mm": 25.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.45,
+      "cover_deck_mm": 11.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        -4,
+        -4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        -4,
+        4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        -4,
+        4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        4,
+        -4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        4,
+        -4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        4,
+        4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        -4,
+        4,
+        4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        -4,
+        -4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        -4,
+        -4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        -4,
+        4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        -4,
+        4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        4,
+        -4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        4,
+        -4,
+        4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    },
+    {
+      "stroke_mm": 55,
+      "wheels_mm": [
+        4,
+        4,
+        4,
+        -4
+      ],
+      "slats": 7,
+      "grip_gap_mm": 0.0,
+      "bearing_rail_mm": 2.0,
+      "tyre_rail_mm": 4.0,
+      "rod_cell_mm": 9.5259,
+      "cover_deck_mm": 66.0
+    }
+  ]
+}

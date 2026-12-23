@@ -1,0 +1,21 @@
+Model,Adet,Parça,Aday veya çizim,Durum,Açık kontrol
+S,1,Kasa,bekuplast CL6422/5110,35 kg ürün örneği,Seri tabanı en çok 50 kg
+S,1,Alternatif kasa,BITO 43-19031 XL64221D,6 × 15 kg yerleşim denemesi,AKL 50 kg ve genel 100 kg koşulu ile gerçek dara
+S,1,Sabit adaptör,S02_Adapter,6.245 kg tahmin,Şasi karşı plaka ve kilit
+S,4,Tahrik tekeri,Blickle GEVN 160/25H7,Mevcut cepte elendi,Göbek ve kapakta 5 mm taşma
+M,4,Teker redüktörü,Bonfiglioli TQW 070 i40,Yerleşim adayı,1.5 çarpanlı 4348 N değeri 4100 N sınırını aşıyor
+M,4,Servo,Bonfiglioli BMD 65 500 W 48 V,Ölçü zarfı,Fren ve adaptörlü sipariş boyu
+M,4,Montaj plakası,M09-02,Delik şablonu,Merkezleme ve cıvata grubu
+M,16,Hücre,LF32,Boyut zarfı,Şarj sonu uyumu ve sıkıştırma
+M,1,Kaldırma,ZIMM ZE-10-SN Tr20x4,K01,Harici sınır ve bağımsız yük tutma
+M,4,Ray,HIWIN HGR20R 260 mm,K01,Hizalama ve uç payları
+M,8,Araba,HIWIN HGH20CA,K01,Ön yük ve yağlama
+M,1,Taşıyıcı,800 × 600 alt kot 559 mm,Yeni istasyon,Dara ve devrilme
+L,1,Palet,EPAL 1,Alt tahta yerleşimi,Temas ve hasar kontrolü
+L,6,Teker,Blickle GTHN 200/30H7,Aday,Kama ve mil omzu
+L,12,Yatak,SKF 6306,Aday,Ömür ve darbe dahil statik kontrol
+L,6,Motor,StepperOnline F55B120-48GU-30S/5GU50KB,Gövde zarfı,Çıkış kaçıklığı ve konsol yükü
+L,4,Kayış,470 mm bölüm boyu 5 mm adım,Geometrik deneme,Gergi ve diş kapasitesi
+L,2,Kayış,540 mm bölüm boyu 5 mm adım,Geometrik deneme,Gergi ve diş kapasitesi
+L,6,Kasnak çifti,18 ve 72 diş,Tasarım varsayımı,Flanş kama ve tutucu
+L,4,Kaldırma,ZIMM ZE-10-SN Tr20x4,70 mm strok denemesi,Senkronizasyon ve bağımsız düşme önleme

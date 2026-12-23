@@ -1,0 +1,408 @@
+{
+  "geometry": {
+    "chassis_mm": [
+      900,
+      460,
+      190
+    ],
+    "wheelbase_mm": 540,
+    "track_mm": 380,
+    "wheel_diameter_mm": 140,
+    "wheel_width_mm": 44,
+    "platform_mm": [
+      640,
+      400
+    ],
+    "lowered_top_mm": 225,
+    "stroke_mm": 55,
+    "rack_foot_mm": 40,
+    "rack_underside_mm": 250,
+    "rack_top_thickness_mm": 30,
+    "station_distance_mm": 6000,
+    "gross_cases_kg": [
+      40,
+      250,
+      440,
+      500,
+      520
+    ]
+  },
+  "assumptions": {
+    "body_kg": 92,
+    "wheel_kg": 2,
+    "moving_deck_kg": 20,
+    "speed_m_s": 0.5,
+    "accel_m_s2": 0.35,
+    "rolling_coefficient": 0.02,
+    "friction": 0.6,
+    "sizing_grade_deg": 5,
+    "sizing_factor": 1.5,
+    "drive_motor_w": 250,
+    "drive_ratio": 40,
+    "rated_motor_rpm": 3000,
+    "gear_efficiency": 0.85,
+    "motor_and_driver_efficiency": 0.8,
+    "lift_motor_w": 400,
+    "lift_speed_m_s": 0.02,
+    "lift_ratio": 10,
+    "lead_mm": 5,
+    "screw_efficiency": 0.7,
+    "pack_v": 51.2,
+    "pack_ah": 32,
+    "usable_fraction": 0.8,
+    "auxiliary_w": 50
+  },
+  "drive_options_nm": {
+    "200": 21.645072260497766,
+    "250": 27.056340325622205
+  },
+  "estimated_500_return_wh": 1.09006,
+  "excluded_kg": [
+    520
+  ],
+  "cases": {
+    "straight_40": {
+      "direction": 1,
+      "gross_kg": 40,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0,
+      "sizing": {
+        "total_kg": 160,
+        "rolling_n": 31.381279999999997,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 1.5536724000000002,
+        "grade_design_nm": 5.917138581216031,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 588.399,
+        "lift_design_n": 882.5985000000001,
+        "max_n": 9520.0,
+        "flat_design_nm": 2.3305086000000004,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.38081,
+        "min_clearance_mm": 29.80291,
+        "rack_xy_slip_mm": 0.0,
+        "placement_error_mm": 0.00053,
+        "wheel_odom_error_mm": 0.00133,
+        "peak_wheel_nm": 1.55367,
+        "min_wheel_n": 372.55951,
+        "max_wheel_n": 408.95234,
+        "peak_lift_n": 933.82563,
+        "peak_lift_motor_rpm": 2400.0,
+        "drive_positive_j": 197.05246,
+        "lift_positive_j": 22.43812,
+        "estimated_pack_wh": 0.39467,
+        "estimated_peak_pack_w": 113.06844,
+        "cruise_wheel_n": [
+          390.36,
+          380.83,
+          400.54,
+          397.07
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "straight_250": {
+      "direction": 1,
+      "gross_kg": 250,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0.5,
+      "sizing": {
+        "total_kg": 370,
+        "rolling_n": 72.56921,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 3.5607111750000002,
+        "grade_design_nm": 13.635148594062073,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 2647.7954999999997,
+        "lift_design_n": 3971.6932499999994,
+        "max_n": 9520.0,
+        "flat_design_nm": 5.341066762500001,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.41143,
+        "min_clearance_mm": 28.77406,
+        "rack_xy_slip_mm": 1e-05,
+        "placement_error_mm": 0.00124,
+        "wheel_odom_error_mm": 0.00166,
+        "peak_wheel_nm": 3.56071,
+        "min_wheel_n": 843.6011,
+        "max_wheel_n": 963.98051,
+        "peak_lift_n": 2855.45575,
+        "peak_lift_motor_rpm": 2448.4368,
+        "drive_positive_j": 453.58207,
+        "lift_positive_j": 81.107,
+        "estimated_pack_wh": 0.5337,
+        "estimated_peak_pack_w": 188.12577,
+        "cruise_wheel_n": [
+          903.38,
+          889.53,
+          917.2,
+          917.74
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "straight_440": {
+      "direction": 1,
+      "gross_kg": 440,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0.5,
+      "sizing": {
+        "total_kg": 560,
+        "rolling_n": 109.83447999999999,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 5.3766034,
+        "grade_design_nm": 20.618110034256105,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 4511.058999999999,
+        "lift_design_n": 6766.588499999999,
+        "max_n": 9520.0,
+        "flat_design_nm": 8.064905099999999,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.43911,
+        "min_clearance_mm": 27.84206,
+        "rack_xy_slip_mm": 1e-05,
+        "placement_error_mm": 0.0019,
+        "wheel_odom_error_mm": 0.00226,
+        "peak_wheel_nm": 5.37603,
+        "min_wheel_n": 1269.9238,
+        "max_wheel_n": 1468.21046,
+        "peak_lift_n": 4823.37591,
+        "peak_lift_motor_rpm": 2644.59,
+        "drive_positive_j": 684.31972,
+        "lift_positive_j": 130.80772,
+        "estimated_pack_wh": 0.65696,
+        "estimated_peak_pack_w": 258.99013,
+        "cruise_wheel_n": [
+          1367.54,
+          1349.78,
+          1384.64,
+          1388.84
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "straight_500": {
+      "direction": 1,
+      "gross_kg": 500,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0.5,
+      "sizing": {
+        "total_kg": 620,
+        "rolling_n": 121.60246,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 5.9500430500000006,
+        "grade_design_nm": 22.82325575221212,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 5099.458,
+        "lift_design_n": 7649.187,
+        "max_n": 9520.0,
+        "flat_design_nm": 8.925064575,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.44783,
+        "min_clearance_mm": 27.54812,
+        "rack_xy_slip_mm": 2e-05,
+        "placement_error_mm": 0.00213,
+        "wheel_odom_error_mm": 0.00295,
+        "peak_wheel_nm": 5.94858,
+        "min_wheel_n": 1404.59482,
+        "max_wheel_n": 1627.57201,
+        "peak_lift_n": 5441.40829,
+        "peak_lift_motor_rpm": 2700.3108,
+        "drive_positive_j": 756.93107,
+        "lift_positive_j": 145.82785,
+        "estimated_pack_wh": 0.69539,
+        "estimated_peak_pack_w": 291.22993,
+        "cruise_wheel_n": [
+          1514.13,
+          1495.12,
+          1532.25,
+          1537.61
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "offset_500": {
+      "direction": 1,
+      "gross_kg": 500,
+      "goods_offset_m": [
+        0.08,
+        0.04
+      ],
+      "goods_height_m": 0.5,
+      "sizing": {
+        "total_kg": 620,
+        "rolling_n": 121.60246,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 5.9500430500000006,
+        "grade_design_nm": 22.82325575221212,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 5099.458,
+        "lift_design_n": 7649.187,
+        "max_n": 9520.0,
+        "flat_design_nm": 8.925064575,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.44783,
+        "min_clearance_mm": 27.54805,
+        "rack_xy_slip_mm": 6e-05,
+        "placement_error_mm": 0.00207,
+        "wheel_odom_error_mm": 0.00293,
+        "peak_wheel_nm": 5.94858,
+        "min_wheel_n": 878.2524,
+        "max_wheel_n": 2180.09998,
+        "peak_lift_n": 5441.39647,
+        "peak_lift_motor_rpm": 2700.3012,
+        "drive_positive_j": 756.93107,
+        "lift_positive_j": 145.82782,
+        "estimated_pack_wh": 0.69539,
+        "estimated_peak_pack_w": 291.22908,
+        "cruise_wheel_n": [
+          2087.36,
+          1590.17,
+          1433.3,
+          968.27
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "high_500": {
+      "direction": 1,
+      "gross_kg": 500,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0.9,
+      "sizing": {
+        "total_kg": 620,
+        "rolling_n": 121.60246,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 5.9500430500000006,
+        "grade_design_nm": 22.82325575221212,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 5099.458,
+        "lift_design_n": 7649.187,
+        "max_n": 9520.0,
+        "flat_design_nm": 8.925064575,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.44783,
+        "min_clearance_mm": 27.54813,
+        "rack_xy_slip_mm": 2e-05,
+        "placement_error_mm": 0.00213,
+        "wheel_odom_error_mm": 0.00295,
+        "peak_wheel_nm": 5.94858,
+        "min_wheel_n": 1375.14797,
+        "max_wheel_n": 1657.00919,
+        "peak_lift_n": 5441.40865,
+        "peak_lift_motor_rpm": 2700.312,
+        "drive_positive_j": 756.93107,
+        "lift_positive_j": 145.82785,
+        "estimated_pack_wh": 0.69539,
+        "estimated_peak_pack_w": 291.22995,
+        "cruise_wheel_n": [
+          1514.13,
+          1495.12,
+          1532.25,
+          1537.61
+        ],
+        "passed": true,
+        "failed": []
+      }
+    },
+    "return_40": {
+      "direction": -1,
+      "gross_kg": 40,
+      "goods_offset_m": [
+        0,
+        0
+      ],
+      "goods_height_m": 0,
+      "sizing": {
+        "total_kg": 160,
+        "rolling_n": 31.381279999999997,
+        "wheel_rpm": 68.209261325098,
+        "drive_rpm": 2728.37045300392,
+        "flat_nm": 1.5536724000000002,
+        "grade_design_nm": 5.917138581216031,
+        "max_nm": 27.056340325622205,
+        "lift_rpm": 2400.0,
+        "lift_static_n": 588.399,
+        "lift_design_n": 882.5985000000001,
+        "max_n": 9520.0,
+        "flat_design_nm": 2.3305086000000004,
+        "usable_wh": 1310.7200000000003
+      },
+      "measured": {
+        "travel_m": 6.0,
+        "braking_m": 0.38081,
+        "min_clearance_mm": 29.80291,
+        "rack_xy_slip_mm": 0.0,
+        "placement_error_mm": 0.00053,
+        "wheel_odom_error_mm": 0.00133,
+        "peak_wheel_nm": 1.55367,
+        "min_wheel_n": 377.67931,
+        "max_wheel_n": 404.78464,
+        "peak_lift_n": 933.82563,
+        "peak_lift_motor_rpm": 2400.0,
+        "drive_positive_j": 197.05246,
+        "lift_positive_j": 22.43812,
+        "estimated_pack_wh": 0.39467,
+        "estimated_peak_pack_w": 113.06844,
+        "cruise_wheel_n": [
+          396.37,
+          386.71,
+          394.53,
+          391.19
+        ],
+        "passed": true,
+        "failed": []
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "protocol": "saydam.cell/1",
+  "station": "P01",
+  "model": "SSDrive RevF2",
+  "dock_m": [0.720, -0.355],
+  "table_m": [0.600, 0.160, 0.200, 0.180],
+  "deck_m": [0.864, 0.690],
+  "grip_m": [-0.075, 0.650, 0.654],
+  "tread_z_m": 0.3502,
+  "footprint_m": [0.978, 0.795],
+  "wheelbase_m": 0.540,
+  "track_m": 0.670,
+  "wheel_radius_m": 0.080,
+  "conveyor_offset_m": 0.800,
+  "end_conveyor_shift_m": 0.180,
+  "pad_face_y_m": 4.856,
+  "park_y_m": 4.15,
+  "rear_m": {"drive": 0.472, "vision": 0.327},
+  "inspection_bays": ["03", "06"]
+}

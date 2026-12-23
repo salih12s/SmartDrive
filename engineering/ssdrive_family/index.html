@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SSDrive S · M · L | Yük karşılaştırması ve mekanik çizimler</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0e1013;
+        color: #faf8f6;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 40px 5%;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #39404a;
+        padding-bottom: 18px;
+        letter-spacing: 0.09em;
+        font-size: 13px;
+      }
+      header strong {
+        font-size: 16px;
+      }
+      header b {
+        color: #ff5b49;
+      }
+      header span,
+      small {
+        color: #b9bec6;
+      }
+      h1 {
+        font-size: clamp(31px, 4.7vw, 59px);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 36px 0 8px;
+      }
+      h2 {
+        font-size: 24px;
+        margin: 0;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 6px 0 18px;
+        color: #c5cbd1;
+      }
+      section,
+      form {
+        display: grid;
+        gap: 14px;
+      }
+      section {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 28px 0;
+      }
+      article,
+      aside {
+        background: #191d22;
+        border: 1px solid #353b44;
+        border-radius: 12px;
+        padding: 18px;
+      }
+      article .target {
+        font-weight: bold;
+        color: #ffbf72;
+        font-size: 17px;
+      }
+      article p {
+        font-size: 14px;
+        margin: 10px 0 0;
+      }
+      svg {
+        width: 100%;
+        display: block;
+        margin: 8px auto;
+      }
+      nav {
+        margin: 18px 0;
+      }
+      button,
+      input {
+        font: inherit;
+        border: 1px solid #505863;
+        background: #101318;
+        color: inherit;
+        border-radius: 7px;
+        padding: 9px 12px;
+      }
+      button {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button[aria-pressed='true'] {
+        background: #b6261d;
+        border-color: #fd654f;
+      }
+      form {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 18px 0;
+      }
+      input {
+        display: block;
+        margin-top: 6px;
+        font-weight: 650;
+        font-size: 19px;
+        width: 100%;
+      }
+      label {
+        font-size: 14px;
+      }
+      output {
+        background: #0f1216;
+        display: block;
+        border-left: 3px solid #ffbe6e;
+        border-radius: 3px;
+        padding: 15px 18px;
+      }
+      output strong {
+        font-size: 21px;
+      }
+      output span {
+        margin-top: 6px;
+        display: block;
+        color: #d9dce2;
+      }
+      footer {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #b9bec6;
+      }
+      a {
+        color: #ffb675;
+      }
+      article.selected {
+        border-color: #f06a51;
+      }
+      input:invalid {
+        border-color: #ff7769;
+      }
+      #revc,
+      #m01 {
+        margin-top: 36px;
+      }
+      .views {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 9px;
+      }
+      figcaption {
+        padding: 8px 0 16px;
+        font-size: 14px;
+        color: #d9dce2;
+      }
+      @media (max-width: 760px) {
+        .views {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 25px 4%;
+        }
+        section {
+          grid-template-columns: 1fr;
+        }
+        form {
+          grid-template-columns: 1fr 1fr;
+        }
+        article {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          column-gap: 10px;
+          padding: 12px;
+        }
+        article svg {
+          grid-row: 1/4;
+          grid-column: 1;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        .row {
+          gap: 5px;
+        }
+        article p {
+          margin: 3px 0;
+        }
+        aside {
+          padding: 14px;
+        }
+      }
+      @media print {
+        body,
+        article,
+        aside,
+        output,
+        input,
+        button {
+          background: white !important;
+          color: black !important;
+        }
+        p,
+        small,
+        span,
+        footer,
+        a,
+        article .target {
+          color: #333 !important;
+        }
+        main {
+          padding: 0;
+        }
+        section {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><b>SS</b>DRIVE &nbsp; / &nbsp; SAYDAM ROBOTICS</strong><span>S &nbsp; / &nbsp; M &nbsp; / &nbsp; L</span>
+      </header>
+      <h1>Hangi yük, kaç sefer?</h1>
+      <p>
+        Taşıyıcı tabanları aynı ölçekte. Brüt hedefe ürün, ambalaj, taşıyıcı ve hareketli fikstür
+        dahil. Fiziksel kapasiteler henüz doğrulanmadı. <a href="#revc">Rev C teknik çizimlerine git</a>
+      </p>
+      <section aria-label="Taşıyıcı ölçüleri" id="cards"></section>
+      <aside>
+        <h2>Bir sevkiyatı planla</h2>
+        <p>
+          Bir model seç ve örnek değerleri kendi yükünle değiştir. Modeli değiştirince o taşıyıcının
+          örneği yüklenir.
+        </p>
+        <nav aria-label="Örnek yükler" id="examples"></nav>
+        <form id="form">
+          <label
+            >Toplam birim sayısı<input id="qty" type="number" step="1" min="1" max="100000" required
+          /></label>
+          <label
+            >Birim başına brüt kg<input
+              id="unit"
+              type="number"
+              step=".01"
+              min=".01"
+              max="100000"
+              required
+          /></label>
+          <label
+            >Sefer başına dara, kg<input
+              id="tare"
+              type="number"
+              step=".01"
+              min="0"
+              max="100000"
+              required
+          /></label>
+          <label
+            >Yerleşim sınırı, adet<input
+              id="slots"
+              type="number"
+              step="1"
+              min="1"
+              max="100000"
+              required
+          /></label>
+        </form>
+        <output id="answer" aria-live="polite"></output>
+        <footer>
+          Dara, ürünle hareket eden boş taşıyıcı ile fikstürün toplamıdır. Birim ağırlığı ambalajı
+          içerir. Yerleşim sınırını taşıyıcının gerçek yuva sayısına göre gir. Örnek yuva sayıları
+          varsayımsaldır. Ağırlık merkezi, dayanım, frenleme, yük sabitleme, istasyon uyumu ve enerji bu
+          hesapta sınanmaz.
+        </footer>
+      </aside>
+      <div id="revc">
+        <h2>Rev C · Mekanik yerleşimler</h2>
+        <p>
+          <a href="SSDrive_RevC.pdf">11 A3 paftayı aç</a> ·
+          <a href="parts-revc.csv" download>Parça adayları ve açık kontroller</a>
+        </p>
+        <p>Görseller CAD modellerinden üretildi. Brüt yük hedeflerinin fiziksel doğrulaması
+          ve imalat onayı açık. Sevkiyat hesabı bu parçaların yük koşullarını değerlendirmez.</p>
+        <div class="views">
+          <figure>
+            <img src="S02.jpg" width="1280" height="720" alt="RevF2 üstünde S-02 sabit kasa adaptörü" />
+            <figcaption><strong>S-02 · Sabit adaptör</strong><br />
+              İki ayrı kasa incelendi. Altı paketli 90 kg örneği için taşıma koşulu açık.<br />
+              <a href="s02/SSDrive_S02.pdf">3 pafta</a> ·
+              <a href="s02/SSDrive_S02.step" download>Montaj STEP</a> ·
+              <a href="s02/S02_6pack.step" download>Altı paket STEP</a> ·
+              <a href="s02/README.md">Rapor</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="M09-base.jpg" width="1280" height="720" alt="M-09 tahriki ve hücrelerin üstten görünümü" />
+            <figcaption><strong>M-09 · Tahrik ve hücreler</strong><br />
+              Motorlar 110 mm şaşırtıldı. Kaçık yükte katsayılı teker kuvveti aday sınırını aşıyor.<br />
+              <a href="m09/SSDrive_M09.pdf">3 pafta</a> ·
+              <a href="m09/M09-02.dxf" download>Plaka DXF</a> ·
+              <a href="m09/README.md">Rapor</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="M09.jpg" width="1280" height="720" alt="M-09 merkezi kriko, dört kılavuz ve hareketli tabla" />
+            <figcaption><strong>M-09 · Kaldırma</strong><br />
+              Tabla 534–589 mm arasında. Taşıyıcı altında 559 mm açıklık gerekiyor.<br />
+              <a href="m09/lift/K01.pdf">K01 paftası</a> ·
+              <a href="m09/SSDrive_M09.step" download>Montaj STEP</a> ·
+              <a href="m09/SSDrive_M09.FCStd" download>FreeCAD</a> ·
+              <a href="m09/lift/README.md">Rapor</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="L02.jpg" width="1280" height="720" alt="L-02 altı tekerli şasi, kayışlar ve krikolar" />
+            <figcaption><strong>L-02 · Ağır platform</strong><br />
+              Palet ve tabla gizli. İstasyon rayı 455 mm. Tahrik ve yük tutma kontrolleri açık.<br />
+              <a href="l02/L02.pdf">4 pafta</a> ·
+              <a href="l02/SSDrive_L02.step" download>Montaj STEP</a> ·
+              <a href="l02/README.md">Rapor</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div id="m01">
+        <h2>M-01 · Ayaklı taşıyıcının altına giriş</h2>
+        <p id="pilot"></p>
+        <div class="views">
+          <figure>
+            <img src="m01-lowered.jpg" width="1280" height="720"
+              alt="SSDrive M, hareketli tabla aşağıda ve taşıyıcı araçtan ayrı" />
+            <figcaption id="lowered"></figcaption>
+          </figure>
+          <figure>
+            <img src="m01-lifted.jpg" width="1280" height="720"
+              alt="SSDrive M, dört ayaklı taşıyıcı kaldırılmış durumda" />
+            <figcaption id="raised"></figcaption>
+          </figure>
+        </div>
+        <p>
+          Ölçüler ilk yerleşim için varsayıldı. Gerçek taşıyıcıda ayaklar arasındaki en dar açıklığı
+          ve zeminden en alçak kirişe kadar olan yüksekliği ölçmek gerekiyor.
+        </p>
+        <a href="SSDrive_M01.FCStd" download>FreeCAD</a> ·
+        <a href="SSDrive_M01.step" download>STEP</a> ·
+        <a href="m01.json">Varsayılan ölçüler</a>
+      </div>
+      <h2>M-04 ve M-07 · Şasiden fabrikaya</h2>
+      <div class="views">
+        <figure>
+          <img src="m04/internal.jpg" width="1280" height="720" alt="Üst plaka ve tabla kaldırıldığında görünen iç yerleşim" />
+          <figcaption><a href="m04/viewer.html">118 katılı iç yerleşimi 3B incele</a> ·
+            <a href="m04/SSDrive_M04.step" download>STEP</a> · <a href="m05/system.svg">Elektrik şeması</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="m07/factory.png" width="1280" height="800" alt="Isaac Sim fabrika koridorunda taşıyıcıyla hareket eden SSDrive M" />
+          <figcaption>Depodan hatta 7,5 m yüklü hareket ·
+            <a href="m07/M07.usdc" download>Isaac Sim sahnesi</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p>M-08 ön tasarım dosyaları · <a href="m08/SSDrive_M08.pdf">5 A3 pafta</a> ·
+        <a href="m08/M08-02.dxf" download>Plaka DXF</a> ·
+        <a href="m08/bom.csv" download>Parça listesi</a> ·
+        <a href="m08/acceptance.csv" download>Açık kabul maddeleri</a>
+      </p>
+      <h2>S ve L · Kasa ve palet yerleşimleri</h2>
+      <div class="views">
+        <figure>
+          <img src="S01.jpg" width="1280" height="720" alt="RevF2 sabit tablasında enine yerleştirilen kasa" />
+          <figcaption>S-01 · 600 × 400 mm kasa · <a href="SSDrive_S01.FCStd" download>FreeCAD</a> ·
+            <a href="SSDrive_S01.step" download>STEP</a></figcaption>
+        </figure>
+        <figure>
+          <img src="L01.jpg" width="1280" height="720" alt="Altı tekerlekli ağır yük platformu ve palet" />
+          <figcaption>L-01 · 1.200 × 800 mm palet · <a href="SSDrive_L01.FCStd" download>FreeCAD</a> ·
+            <a href="SSDrive_L01.step" download>STEP</a></figcaption>
+        </figure>
+      </div>
+      <footer>
+        <a href="review.md">Rev B hesapları</a> · <a href="M03-M08.md">Deneyler ve sınırlar</a> ·
+        <a href="README.md">Araştırma ve kaynaklar</a> · Bu araç fiziksel robotlara komut göndermez.
+        Hesaplar tarayıcıda yerel olarak yapılır.
+      </footer>
+    </main>
+    <script src="study.js"></script>
+    <script>
+      const { models, m01, gaps } = study
+      const sizes = Object.entries(models).map(([id, model]) => ({ id, ...model }))
+      const el = (id) => document.getElementById(id)
+      const form = el('form')
+      const fields = ['qty', 'unit', 'tare', 'slots'].map(el)
+      const fmt = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 })
+      let selected
+      for (const m of sizes) {
+        const article = document.createElement('article')
+        const [w, h] = m.carrier_mm
+        const x = (1400 - w) / 2, y = (900 - h) / 2
+        article.innerHTML = `
+          <div class="row"><h2>SSDrive ${m.id}</h2><span class="target">${fmt(m.target_kg)} kg</span></div>
+          <svg role="img" aria-label="${m.carrier}, üst görünüş" viewBox="0 0 1400 900">
+            <defs>
+              <pattern id="grid${m.id}" width="100" height="100" patternUnits="userSpaceOnUse">
+                <path d="M100 0H0V100" stroke="#414853" stroke-width="5" fill="none"/>
+              </pattern>
+            </defs>
+            <rect width="1400" height="900" fill="url(#grid${m.id})"/>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#89342f" stroke="#ff6a56" stroke-width="7" rx="12"/>
+            <path d="M${x} 450h${w} M700 ${y}v${h}" stroke="#ffa992" stroke-width="3" stroke-dasharray="15 13"/>
+            <circle cx="700" cy="450" r="24" stroke="#fff" stroke-width="5" fill="none"/>
+          </svg>
+          <strong>${fmt(w)} × ${fmt(h)} mm</strong>
+          <p>${m.carrier}<br/>${m.mechanism} · ${m.chassis}</p>`
+        el('cards').append(article)
+        const button = document.createElement('button')
+        button.textContent = m.id + ' · ' + m.application
+        button.onclick = () => choose(m)
+        el('examples').append(button)
+      }
+      el('pilot').textContent =
+        `Ayaklar arasında ${gaps.opening_mm} mm açıklık var. ${m01.chassis_mm[1]} mm genişliğindeki ` +
+        `şasi düz ve ortalı girdiğinde her iki yanda ${gaps.side_mm} mm kalıyor.`
+      el('lowered').textContent =
+        `Giriş · Tabla ${m01.lowered_top_mm} mm yüksekte. Taşıyıcı altında ${gaps.entry_mm} mm boşluk kalıyor.`
+      el('raised').textContent =
+        `Taşıma · ${m01.stroke_mm} mm hareket sonunda taşıyıcının ayakları zeminden ${gaps.ground_mm} mm ayrılıyor.`
+      function choose(m) {
+        selected = m
+        sizes.forEach((item, i) => {
+          el('cards').children[i].classList.toggle('selected', item === m)
+          el('examples').children[i].setAttribute('aria-pressed', item === m)
+        })
+        const { qty, unit_kg, tare_kg, slots } = m.example
+        const values = [qty, unit_kg, tare_kg, slots]
+        fields.forEach((f, i) => (f.value = values[i]))
+        calculate()
+      }
+      function calculate() {
+        const answer = el('answer')
+        if (!form.checkValidity()) {
+          answer.textContent =
+            'Adetleri pozitif tam sayı, ağırlıkları en fazla iki ondalık basamakla gir.'
+          return
+        }
+        const [qty, unit, tare, slots] = fields.map((f) => f.valueAsNumber)
+        // Integer hundredths of a kg avoid rounding at class boundaries.
+        const u = Math.round(unit * 100),
+          t = Math.round(tare * 100),
+          cap = selected.target_kg * 100
+        const byMass = Math.floor((cap - t) / u)
+        if (byMass < 1) {
+          answer.textContent =
+            'Dara ve tek birim toplamı ' +
+            fmt((u + t) / 100) +
+            ' kg. ' +
+            fmt(selected.target_kg) +
+            ' kg hedefi aşılıyor. Bu kombinasyon elendi.'
+          return
+        }
+        const max = Math.min(slots, byMass)
+        const trips = Math.ceil(qty / max)
+        const full = t + u * Math.min(qty, max),
+          last = t + u * (qty - max * (trips - 1))
+        const reason = byMass === slots ? 'Kütle ve yerleşim' : byMass < slots ? 'Kütle' : 'Yerleşim'
+        const total = t + qty * u
+        const warnings = []
+        if (total > cap) warnings.push(`Hedef ${fmt((total - cap) / 100)} kg aşılıyor.`)
+        if (qty > slots) warnings.push(`Yerleşim sınırı ${fmt(qty - slots)} adet aşılıyor.`)
+        answer.innerHTML = `
+          <strong>SSDrive ${selected.id} · En az ${fmt(trips)} sefer</strong>
+          <span>${reason} sınırıyla en fazla ${fmt(max)} birim/sefer.
+          İlk sefer ${fmt(full / 100)} kg, hedefin %${fmt((100 * full) / cap)}’i.
+          ${trips > 1 ? 'Son sefer ' + fmt(last / 100) + ' kg.' : ''}</span>
+          <span>Dara hariç sefer başına ürün ve ambalaj bütçesi ${fmt((cap - t) / 100)} kg.</span>
+          ${trips > 1 ? `<span>Tek sefer varsayımıyla ${fmt(total / 100)} kg. ${warnings.join(' ')}</span>` : ''}`
+      }
+      form.oninput = calculate
+      form.onsubmit = (e) => e.preventDefault()
+      choose(sizes.find((m) => m.id === 'M'))
+    </script>
+  </body>
+</html>

@@ -1,5 +1,11 @@
 # SmartDrive — İlerleme
 
+## 22 Aralık 2026 · RevF2 P01
+
+- SLAM üst sınırı sanal LiDAR’a göre 10 m olarak güncellendi. RevF2 sürüş kontrolünde altı ölçüt geçti.
+- [P01 sanal istasyon arayüzü](engineering/revf2/README.md) ve odometri, duruş, yük, model sürümü kontrolleri eklendi.
+- 102 birim ve entegrasyon testi ile V2 kurulumu yeniden derlendikten sonra 31 mobil kol testi geçti. Mevcut firmware arayüzü korunuyor.
+
 ## Milestone 1 — Fiziksel model ve Gazebo temeli
 
 ### Tamamlanan kapsam

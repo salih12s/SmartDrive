@@ -22,6 +22,14 @@ class NavigationConfigTests(unittest.TestCase):
     def params(self, node):
         return self.config[node]['ros__parameters']
 
+    def test_slam_stays_inside_revf_lidar_range(self):
+        sensor = ROOT / 'src/smartdrive_description/urdf/components/revf_sensors.xacro'
+        limits = ElementTree.parse(sensor).find('.//lidar/range')
+        slam = read_yaml(NAV / 'config/slam.yaml')['slam_toolbox']['ros__parameters']
+        self.assertLessEqual(slam['max_laser_range'], float(limits.findtext('max')))
+        self.assertGreaterEqual(slam['min_laser_range'], float(limits.findtext('min')))
+        self.assertLess(slam['min_laser_range'], slam['max_laser_range'])
+
     def test_nav2_uses_filtered_velocity_and_stamped_drive(self):
         for name in ('bt_navigator', 'controller_server'):
             self.assertEqual(self.params(name)['odom_topic'], '/odometry/filtered')

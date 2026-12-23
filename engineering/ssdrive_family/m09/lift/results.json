@@ -1,0 +1,67 @@
+{
+  "state": "concept_only",
+  "inputs": {
+    "gross_kg": 500,
+    "offset_load_kg": 460,
+    "offset_mm": [
+      80,
+      40
+    ],
+    "factor": 1.5,
+    "g_m_s2": 9.80665,
+    "moving_allocation_kg": 40,
+    "speed_mm_s": 20.0
+  },
+  "static_moment_Nm": 403.4813829804889,
+  "factored_moment_Nm": 605.2220744707333,
+  "M04": {
+    "required_N": 7649.187,
+    "space_mm": 155.0,
+    "ZE_min_seat_without_protection_mm": 221,
+    "ZE_min_seat_protected_mm": 241,
+    "LMF20_pair_60mm_each_N": 2521.758643628056,
+    "C0_N": 1370,
+    "LMF20_required_rod_mm": 157,
+    "rod_mm": 126,
+    "rejected": true
+  },
+  "M09": {
+    "rack_underside_mm": 559,
+    "rack_clearance_up_mm": 30,
+    "top_mm": [
+      534,
+      589
+    ],
+    "partial_moving_mass_kg": 25.311280000000004,
+    "design_N": 7943.3865,
+    "static_catalogue_difference_N": 2056.6135000000004,
+    "power_out_W": 158.86773,
+    "min_efficiency_400W": 0.39716932499999996,
+    "input_rpm": 1200.0,
+    "ideal_seconds": 2.75,
+    "screw_travel_mm": [
+      5,
+      60
+    ],
+    "tube_end_mm": 231,
+    "tube_bottom_gap_mm": 3,
+    "seat_mm": 487,
+    "tip_clearance_mm": 3,
+    "rail_end_margin_mm": 13.75,
+    "C0_N": 27760,
+    "guide_per_block_by_active_pairs": {
+      "1": {
+        "N": 6052.220744707333,
+        "C0_over_load": 4.586746116997817
+      },
+      "2": {
+        "N": 3026.1103723536667,
+        "C0_over_load": 9.173492233995635
+      },
+      "4": {
+        "N": 1513.0551861768333,
+        "C0_over_load": 18.34698446799127
+      }
+    }
+  }
+}

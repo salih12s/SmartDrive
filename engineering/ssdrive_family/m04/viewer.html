@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSDrive M · İç yerleşim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101620;color:#edf3fa;font:16px/1.5 system-ui}
+main{max-width:1440px;margin:auto;padding:3vw}header,nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{justify-content:space-between}header b{color:#ffad54;letter-spacing:.13em;font-size:14px}
+h1{font-size:clamp(24px,3vw,42px);margin:22px 0 18px}h2{font-size:21px;margin:12px 0}
+a{color:#ffd598;text-underline-offset:4px}button,select{cursor:pointer;background:#273443;color:inherit;
+border:1px solid #526478;border-radius:7px;padding:9px 12px;font:inherit;font-size:14px}
+button:hover,select:hover{border-color:#ffb253}select{width:100%;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;margin:18px 0}
+#stage,aside{border-radius:14px;overflow:hidden}#stage{position:relative;min-height:440px;background:#dfe6ee}
+canvas,#fallback{position:absolute;inset:0;width:100%;height:100%;display:block}#fallback{object-fit:contain}
+#help{position:absolute;bottom:10px;left:14px;right:14px;font-size:13px;color:#273747;pointer-events:none}
+aside{background:#192432;padding:24px}small,footer,dt{color:#b2c3d7;font-size:14px}
+#detail{min-height:152px}dl{display:grid;grid-template-columns:auto 1fr;gap:8px;margin:0}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+input{accent-color:#ffae52}input[type=range]{width:100%;margin:14px 0}
+output{color:#ffbd79;float:right}hr{border:0;border-top:1px solid #344456;margin:19px 0}
+#layers{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:8px}
+#layers label{cursor:pointer}footer{padding:8px 0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#stage{min-height:340px}aside{padding:18px}#detail{min-height:126px}#help{font-size:12px}}
+</style>
+<main>
+<header><b>SSDRIVE &nbsp; / &nbsp; M-04 &nbsp; · &nbsp; REV B</b><a href="../index.html">Aile karşılaştırması</a></header>
+<h1>İç yerleşim ve kaldırma</h1>
+<nav><button id="inside">İç yerleşim</button><button id="full">Tüm montaj</button><button id="top">Üstten</button><button id="side">Yandan</button><button id="home">Görünümü sıfırla</button></nav>
+<div class="grid">
+<div id="stage"><img id="fallback" src="internal.jpg" alt="SSDrive M iç yerleşimi"><div id="help">3B görünüm yükleniyor…</div></div>
+<aside>
+<label for="part">Parça veya ayrılmış alan</label><select id="part"></select>
+<div id="detail" aria-live="polite"></div>
+<hr>
+<label for="stroke">Kaldırma <output id="travel">55 mm</output></label>
+<input type="range" id="stroke" min="0" max="55" value="55">
+<dl><dt>Tabla üstü</dt><dd id="height"></dd><dt>Kılavuz kavraması</dt><dd id="engage"></dd></dl>
+<hr>
+<div id="layers"></div>
+</aside>
+</div>
+<footer>Ön tasarım · Ölçüler mm cinsinden. X ileri, Y sol, Z yukarı. Kütleler tahminidir. Ayrılmış kablo hacimleri gerçek güzergâhı göstermez.</footer>
+<nav><a href="SSDrive_M04.FCStd">FreeCAD</a><a href="SSDrive_M04.step">STEP</a><a href="../m08/SSDrive_M08.pdf">Paftalar</a><a href="../m08/coordinates.csv">Koordinatlar</a><a href="../review.md">Hesaplar ve sınırlar</a></nav>
+</main>
+<script src="geometry.js"></script>
+<script src="viewer.bundle.js"></script>
+</html>
